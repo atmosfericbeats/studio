@@ -4291,7 +4291,7 @@ const fmt=s=>{s=Math.max(0,s);return Math.floor(s/60)+':'+String(Math.floor(s%60
 /* dibujo de un cuadro */
 function draw(g,t,dur,A,meta,img){const f=Math.min(A.bands.length-1,Math.max(0,Math.floor(t*FPS))),bd=A.bands[f];
   const bass=(bd[0]+bd[1]+bd[2]+bd[3])/4,mid=bd.slice(10,26).reduce((a,b)=>a+b,0)/16;
-  const fin=Math.min(1,t/.6),fout=Math.min(1,(dur-t)/.5),al=Math.max(0,Math.min(fin,fout));
+  const fin=1,fout=Math.min(1,(dur-t)/.5),al=Math.max(0,Math.min(fin,fout));
   g.setTransform(1,0,0,1,0,0);g.globalAlpha=1;g.fillStyle='#000';g.fillRect(0,0,W,H);
   let gr=g.createRadialGradient(W/2,810,40,W/2,810,900);gr.addColorStop(0,'rgba(255,255,255,'+(0.07+bass*.07)+')');gr.addColorStop(1,'rgba(0,0,0,0)');g.fillStyle=gr;g.fillRect(0,0,W,H);
   g.globalAlpha=al;
