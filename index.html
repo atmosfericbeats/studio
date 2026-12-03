@@ -4247,7 +4247,7 @@ window._statsPanel=panel;})();
 /* grupo de WhatsApp ATM STUDIO (por ahora abre el WhatsApp de ATMOSFERIC con el pedido) */
 (()=>{const a=document.getElementById('grpWa');if(!a)return;
 const TX={es:['Unite al grupo ATM STUDIO','Beats nuevos cada semana, promos y comunidad','Hola! Quiero entrar al grupo ATM STUDIO de WhatsApp 🎤'],en:['Join the ATM STUDIO group','New beats every week, promos and community','Hi! I want to join the ATM STUDIO WhatsApp group 🎤'],pt:['Entre no grupo ATM STUDIO','Beats novos toda semana, promos e comunidade','Olá! Quero entrar no grupo ATM STUDIO do WhatsApp 🎤'],fr:['Rejoins le groupe ATM STUDIO','Nouveaux beats chaque semaine, promos et communauté','Salut ! Je veux rejoindre le groupe WhatsApp ATM STUDIO 🎤'],it:['Entra nel gruppo ATM STUDIO','Beat nuovi ogni settimana, promo e community','Ciao! Voglio entrare nel gruppo WhatsApp ATM STUDIO 🎤'],de:['Tritt der ATM STUDIO Gruppe bei','Jede Woche neue Beats, Promos und Community','Hi! Ich möchte der WhatsApp-Gruppe ATM STUDIO beitreten 🎤']};
-const paint=()=>{const t=TX[(document.documentElement.lang||'es').slice(0,2)]||TX.es;document.getElementById('grpT').textContent=t[0];document.getElementById('grpS').textContent=t[1];a.href='https://wa.me/5492233547059?text='+encodeURIComponent(t[2]);};
+const paint=()=>{const t=TX[(document.documentElement.lang||'es').slice(0,2)]||TX.es;document.getElementById('grpT').textContent=t[0];document.getElementById('grpS').textContent=t[1];a.href='https://chat.whatsapp.com/JOQYaeggTEd8FZDVj2DMhj';a.target='_blank';a.rel='noopener';};
 new MutationObserver(paint).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});paint();})();
 
 /* cuenta regresiva de 1 compás antes de grabar */
