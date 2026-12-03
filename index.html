@@ -1777,11 +1777,16 @@ body.pg[data-swd="r"] main.wrap,body.pg[data-swd="r"] .wrap.tail{animation:swInR
 #stPanel .sth{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}#stPanel .sth b{font:400 28px Anton,sans-serif;letter-spacing:.5px}
 #stPanel .sth button{all:unset;cursor:pointer;width:34px;height:34px;border-radius:10px;border:1px solid #333;text-align:center;line-height:34px}
 #stPanel .sts{color:#999;font-size:13px;margin:0 0 12px}
-#stPanel ol{margin:0;padding-left:26px;display:flex;flex-direction:column;gap:7px}
-#stPanel li{display:grid;grid-template-columns:1fr 70px 1.3fr 42px;align-items:center;gap:8px;font-size:13px}
-#stPanel li .stn{font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#stPanel li em{font-style:normal;font-size:10px;color:#888;letter-spacing:1px}
-#stPanel li i{height:8px;border-radius:4px;background:#1c1c1c;overflow:hidden}#stPanel li s{display:block;height:100%;background:#fff;text-decoration:none}
-#stPanel li.bb s{background:#b5835a}#stPanel li b{text-align:right;font-variant-numeric:tabular-nums}
+#stPanel ol{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+#stPanel li{display:grid;grid-template-columns:30px 1fr auto;align-items:center;gap:4px 10px;padding:10px 12px;border:1px solid #1f1f1f;border-radius:12px;background:#121212}
+#stPanel li .strk{grid-column:1;grid-row:1/3;font:800 15px Inter,sans-serif;color:#777;text-align:center}
+#stPanel li .stbn{grid-column:2;grid-row:1;text-align:left;font:800 17px Inter,sans-serif;letter-spacing:.5px;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+#stPanel li .stbn a{color:inherit;text-decoration:none}
+#stPanel li .stbc{grid-column:3;grid-row:1/3;font:800 22px Inter,sans-serif;font-variant-numeric:tabular-nums;text-align:right;min-width:36px}
+#stPanel li .stbc small{display:block;font:600 9.5px Inter,sans-serif;letter-spacing:1px;color:#777}
+#stPanel li .stbm{grid-column:2;grid-row:2;display:flex;align-items:center;gap:8px;min-width:0}#stPanel li em{font-style:normal;font-size:10.5px;font-weight:700;color:#999;letter-spacing:1px;white-space:nowrap}
+#stPanel li i{flex:1;height:6px;border-radius:3px;background:#222;overflow:hidden}#stPanel li s{display:block;height:100%;background:#fff;text-decoration:none}
+#stPanel li.bb s{background:#b5835a}#stPanel li.top{border-color:#444;background:#181818}#stPanel li.top .strk{color:#fff}
 
 .grpwa{display:flex;align-items:center;gap:12px;margin:12px 0 4px;padding:10px 14px;border:1px solid #25d36655;border-radius:14px;background:linear-gradient(90deg,rgba(37,211,102,.10),rgba(37,211,102,.02));color:#fff;text-decoration:none}
 .grpwa i{width:36px;height:36px;border-radius:11px;background:#25d366;display:grid;place-items:center;flex:none}
@@ -4247,7 +4252,11 @@ async function panel(){const all=[];Object.keys(BEATS).forEach(k=>BEATS[k].forEa
   const vals=[];for(let i=0;i<all.length;i+=8){const part=await Promise.all(all.slice(i,i+8).map(b=>get(key(b.id))));part.forEach((v,j)=>vals[i+j]=v);}
   const users=await get('usuarios-unicos');all.forEach((b,i)=>b.v=vals[i]);all.sort((a,b)=>b.v-a.v);const mx=Math.max(1,all[0].v),tot=all.reduce((a,b)=>a+b.v,0);
   d.querySelector('.sts').textContent=users+' raperos únicos · '+tot+' escuchas de beats (cuenta 1 vez por beat por visita, después de 4 s)';
-  const ol=d.querySelector('ol');all.forEach(b=>{const li=document.createElement('li');li.innerHTML='<span class="stn"></span><em></em><i><s></s></i><b></b>';li.querySelector('.stn').textContent=b.n;li.querySelector('em').textContent=LBL[b.k]||'';li.querySelector('s').style.width=(b.v/mx*100)+'%';li.querySelector('b').textContent=b.v;if(b.k==='bb')li.classList.add('bb');ol.appendChild(li);});}
+  const ol=d.querySelector('ol');all.forEach((b,ix)=>{const li=document.createElement('li');li.innerHTML='<span class="strk"></span><span class="stbn"><a target="_blank" rel="noopener"></a></span><span class="stbc"><span></span><small>ESCUCHAS</small></span><span class="stbm"><em></em><i><s></s></i></span>';
+  li.querySelector('.strk').textContent='#'+(ix+1);const an=li.querySelector('.stbn a');an.textContent=b.n;an.href=window._buyUrl?_buyUrl(b.id):'https://atmosfericbeats.beatstars.com';
+  let bpm='';try{const f=ALLB_().find(x=>x.slug===b.id);if(f&&f.bpm)bpm=' · '+Math.round(f.bpm)+' BPM';}catch(e){}
+  li.querySelector('em').textContent=(LBL[b.k]||'').toUpperCase()+bpm;li.querySelector('s').style.width=(b.v/mx*100)+'%';li.querySelector('.stbc span').textContent=b.v;
+  if(b.k==='bb')li.classList.add('bb');if(ix<3&&b.v>0)li.classList.add('top');ol.appendChild(li);});}
 if(/(^|[?&#])stats\b/.test(location.search+location.hash))setTimeout(panel,900);
 window._statsPanel=panel;})();
 
