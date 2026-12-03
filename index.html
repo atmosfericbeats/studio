@@ -78,7 +78,7 @@ footer a{color:#aaa}
 .pbtn svg{width:18px;height:18px;fill:currentColor}
 .dm{flex:1;min-width:0}
 .dm b{display:block;font-family:'Inter',sans-serif;font-weight:700;font-size:19px;letter-spacing:1px;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.dm span{display:block;font-size:14px;color:var(--mut);letter-spacing:1px;white-space:nowrap}
+.dm span{display:block;font-size:14px;color:var(--mut);letter-spacing:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .nx{width:36px;height:36px;border-radius:50%;border:1px solid #444;background:transparent;color:var(--fg);display:grid;place-items:center;cursor:pointer;flex:none}
 .nx svg{width:14px;height:14px;fill:currentColor}
 canvas#eq{width:78px;height:34px;flex:none}
@@ -1834,9 +1834,9 @@ body.pg[data-swd="r"] main.wrap,body.pg[data-swd="r"] .wrap.tail{animation:swInR
 .buyb{display:flex;align-items:center;gap:7px;flex:0 0 auto;height:42px;padding:0 13px 0 10px;margin:0 6px;border-radius:999px;background:#fff;color:#000;text-decoration:none;box-shadow:0 0 0 1px rgba(255,255,255,.25),0 4px 14px rgba(0,0,0,.4);transition:transform .15s}
 .buyb[hidden]{display:none!important}.buyb:active{transform:scale(.95)}
 .buyb svg{width:19px;height:19px;fill:none;stroke:#000;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.buyb span{display:flex;flex-direction:column;line-height:1.05}.buyb b{font:800 13px Inter,sans-serif;letter-spacing:1px}.buyb small{font:700 9.5px Inter,sans-serif;letter-spacing:.8px;color:#555}
+.buyb span{display:flex;flex-direction:column;line-height:1.05}.buyb b{font:800 13px Inter,sans-serif;letter-spacing:1px}.buyb small{font:900 13px Inter,sans-serif;letter-spacing:.5px;color:#000}
 @media (max-width:420px){.buyb{padding:0 10px 0 8px;margin:0 4px;gap:5px;height:38px!important;min-height:38px}.buyb b{font-size:12px;letter-spacing:.5px}}
-@media (max-width:340px){.buyb small{display:none}}
+@media (max-width:480px){.buyb b{display:none}.buyb small{font-size:15px;letter-spacing:.3px}.buyb{padding:0 11px 0 9px;gap:4px}}
 </style>
 </head>
 <body>
@@ -2121,7 +2121,7 @@ body.pg[data-swd="r"] main.wrap,body.pg[data-swd="r"] .wrap.tail{animation:swInR
       <button class="pbtn" id="play" aria-hidden="true" tabindex="-1"><svg viewBox="0 0 24 24" id="ico"><path d="M7 4l13 8-13 8z"/></svg></button>
     </div>
     <div class="dm"><b id="bt"></b><span id="bs"></span></div>
-    <a class="buyb" id="buyB" href="https://atmosfericbeats.beatstars.com/music/tracks" target="_blank" rel="noopener" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.5L21 8H6"/><circle cx="10" cy="20" r="1.4"/><circle cx="17" cy="20" r="1.4"/></svg><span><b id="buyT">COMPRAR</b><small>1+1 FREE</small></span></a>
+    <a class="buyb" id="buyB" href="https://atmosfericbeats.beatstars.com/music/tracks" target="_blank" rel="noopener" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.5L21 8H6"/><circle cx="10" cy="20" r="1.4"/><circle cx="17" cy="20" r="1.4"/></svg><span><b id="buyT">COMPRAR</b><small>2x1</small></span></a>
     <button class="nx" id="prv" aria-label="Previous"><svg viewBox="0 0 24 24"><path d="M18 5l-9 7 9 7zM7 5h2v14H7z"/></svg></button>
     <button class="nx nxp" id="pp" aria-label="Play / Pause"><svg viewBox="0 0 24 24" id="ico2"><path d="M7 4l13 8-13 8z"/></svg></button>
     <button class="nx" id="nxt" aria-label="Next"><svg viewBox="0 0 24 24"><path d="M6 5l9 7-9 7zM17 5h2v14h-2z"/></svg></button>
@@ -4415,7 +4415,10 @@ const upd=()=>{let b=null;try{b=BEATS[cs]&&BEATS[cs][ci];}catch(e){}const bt=doc
   btn.hidden=!on;if(!on)return;const t=TX[(document.documentElement.lang||'es').slice(0,2)]||TX.en;document.getElementById('buyT').textContent=t[0];
   btn.href=window._buyUrl(b[0]);btn.title=t[1](b[1]);btn.setAttribute('aria-label',t[1](b[1]));};
 const bt=document.getElementById('bt');if(bt)new MutationObserver(upd).observe(bt,{childList:true,characterData:true,subtree:true});
-new MutationObserver(upd).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});upd();})();
+new MutationObserver(upd).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});upd();
+/* que el nombre del beat entre completo: achica la letra si hace falta (mín. 13px) */
+let fz=0;const fit=()=>{const e=document.getElementById('bt');if(!e)return;e.style.fontSize='';e.style.letterSpacing='';const rg=document.createRange();const tw=()=>{rg.selectNodeContents(e);return rg.getBoundingClientRect().width;};let f=parseFloat(getComputedStyle(e).fontSize)||19;let n=0;const sc=()=>(e.getBoundingClientRect().width/(e.offsetWidth||1))||1;while((tw()/sc()>e.clientWidth-4||e.scrollWidth>e.clientWidth)&&f>13&&n++<12){f-=1;e.style.fontSize=f+'px';e.style.letterSpacing='.3px';}};
+let fzt=0;const fitL=()=>{cancelAnimationFrame(fz);fz=requestAnimationFrame(fit);clearTimeout(fzt);fzt=setTimeout(fit,400);};try{document.fonts.ready.then(fitL);}catch(e){}try{let lw=0;new ResizeObserver(en=>{const w=Math.round(en[0].contentRect.width);if(w!==lw){lw=w;fitL();}}).observe(bt.parentNode);}catch(e){}if(bt)new MutationObserver(fitL).observe(bt,{childList:true,characterData:true,subtree:true});addEventListener('resize',fitL);btn.addEventListener('transitionend',fitL);fitL();})();
 </script>
 </body>
 </html>
