@@ -1826,6 +1826,12 @@ body.pg[data-swd="r"] main.wrap,body.pg[data-swd="r"] .wrap.tail{animation:swInR
 .edvid svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round}
 @media(max-width:700px){body.pg[data-pg="edit"] #s-edit .edvid{height:38px!important;padding:0 10px!important}body.pg[data-pg="edit"] #s-edit .edvid span{display:none}}
 @media (max-width:700px){#s-edit .edhd.ghost small{display:none}#s-edit .edhd.ghost b{overflow:visible!important;text-overflow:clip!important;letter-spacing:.5px!important;white-space:nowrap}}
+.buyb{display:flex;align-items:center;gap:7px;flex:0 0 auto;height:42px;padding:0 13px 0 10px;margin:0 6px;border-radius:999px;background:#fff;color:#000;text-decoration:none;box-shadow:0 0 0 1px rgba(255,255,255,.25),0 4px 14px rgba(0,0,0,.4);transition:transform .15s}
+.buyb[hidden]{display:none!important}.buyb:active{transform:scale(.95)}
+.buyb svg{width:19px;height:19px;fill:none;stroke:#000;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.buyb span{display:flex;flex-direction:column;line-height:1.05}.buyb b{font:800 13px Inter,sans-serif;letter-spacing:1px}.buyb small{font:700 9.5px Inter,sans-serif;letter-spacing:.8px;color:#555}
+@media (max-width:420px){.buyb{padding:0 10px 0 8px;margin:0 4px;gap:5px;height:38px!important;min-height:38px}.buyb b{font-size:12px;letter-spacing:.5px}}
+@media (max-width:340px){.buyb small{display:none}}
 </style>
 </head>
 <body>
@@ -2110,6 +2116,7 @@ body.pg[data-swd="r"] main.wrap,body.pg[data-swd="r"] .wrap.tail{animation:swInR
       <button class="pbtn" id="play" aria-hidden="true" tabindex="-1"><svg viewBox="0 0 24 24" id="ico"><path d="M7 4l13 8-13 8z"/></svg></button>
     </div>
     <div class="dm"><b id="bt"></b><span id="bs"></span></div>
+    <a class="buyb" id="buyB" href="https://atmosfericbeats.beatstars.com/music/tracks" target="_blank" rel="noopener" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.5L21 8H6"/><circle cx="10" cy="20" r="1.4"/><circle cx="17" cy="20" r="1.4"/></svg><span><b id="buyT">COMPRAR</b><small>1+1 FREE</small></span></a>
     <button class="nx" id="prv" aria-label="Previous"><svg viewBox="0 0 24 24"><path d="M18 5l-9 7 9 7zM7 5h2v14H7z"/></svg></button>
     <button class="nx nxp" id="pp" aria-label="Play / Pause"><svg viewBox="0 0 24 24" id="ico2"><path d="M7 4l13 8-13 8z"/></svg></button>
     <button class="nx" id="nxt" aria-label="Next"><svg viewBox="0 0 24 24"><path d="M6 5l9 7-9 7zM17 5h2v14h-2z"/></svg></button>
@@ -4376,7 +4383,7 @@ window._afterExport=({blob,title,beat})=>{const want=!!window._wantVideo;window.
   const t=L();document.getElementById('axM')?.remove();const m=document.createElement('div');m.id='axM';
   m.innerHTML='<div class="axb"><button type="button" class="axx">✕</button><h3></h3><div class="axp"><b></b><p></p><div class="axbt"><button type="button" class="axs"></button><a class="axw" target="_blank" rel="noopener"></a></div></div><div class="axv"><div class="axvh"><span class="axi"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="13" height="14" rx="2"/><path d="M16 10l5-3v10l-5-3z"/></svg></span><span><b></b><small></small></span></div><div class="axst"></div><button type="button" class="axgo"></button></div><button type="button" class="axno"></button></div>';
   document.body.appendChild(m);const q=x=>m.querySelector(x);q('h3').textContent=t.h;q('.axp b').textContent=t.p1;q('.axp p').textContent=t.p2(beat);q('.axs').textContent=t.st;q('.axw').textContent=t.wa;
-  q('.axw').href='https://wa.me/5492233547059?text='+encodeURIComponent(t.wam(beat));q('.axs').onclick=()=>{window._openStore?_openStore('https://atmosfericbeats.beatstars.com'):open('https://atmosfericbeats.beatstars.com','_blank');};
+  q('.axw').href='https://wa.me/5492233547059?text='+encodeURIComponent(t.wam(beat));q('.axs').onclick=()=>{const u=window._buyUrl?_buyUrl(null,beat):'https://atmosfericbeats.beatstars.com';window._openStore?_openStore(u):open(u,'_blank');};
   q('.axvh b').textContent=t.vt;q('.axvh small').textContent=t.vs;q('.axgo').textContent=t.vb;q('.axno').textContent=t.no;
   const close=()=>m.remove();q('.axx').onclick=close;q('.axno').onclick=close;m.addEventListener('click',e=>{if(e.target===m)close();});
   const go=async()=>{const st=q('.axst'),bt=q('.axgo');bt.disabled=true;st.innerHTML='<div class="axpv"></div><div class="axbar"><i></i></div><small></small>';st.querySelector('small').textContent=t.gen;
@@ -4389,6 +4396,17 @@ window._afterExport=({blob,title,beat})=>{const want=!!window._wantVideo;window.
   q('.axgo').onclick=go;if(want){m.classList.add('vidonly');go();}};
 const vb=document.getElementById('edVid');if(vb)vb.onclick=()=>{window._wantVideo=true;document.getElementById('edExp').click();};
 })();
+
+/* botón COMPRAR del beat que suena (link directo a su página en BeatStars) */
+(()=>{const BSU={"new-era":"new-era-boom-bap-type-beat-26673490","bardo":"bardo-boom-bap-type-beat-26641847","past":"past-boom-bap-type-beat-26608260","turned":"turned-boom-bap-type-beat-26576158","rude":"rude-boom-bap-type-beat-26575738","one-cypher":"one-cypher-boom-bap-type-beat-26565200","latest":"latest-boom-bap-type-beat-26565118","deals":"deals-boom-bap-type-beat-26554406","lurk":"lurk-boom-bap-type-beat-26526491","sinister":"sinister-boom-bap-type-beat-26526443","cold-world":"cold-world-boom-bap-type-beat-26514045","dusty-dollars":"dusty-dollars-boom-bap-type-beat-26496269","hustle":"hustle-boom-bap-type-beat-26496170","thug-life":"thug-life-boom-bap-type-beat-26495290","clandestino":"clandestino-boom-bap-type-beat-26488505","blessed":"blessed-boom-bap-type-beat-26479109","danger":"danger-boom-bap-type-beat-26478954","ups-and-downs":"ups-and-downs-boom-bap-type-beat-26468967","usd-bars":"usd-bars-boom-bap-type-beat-26454395","street-codes":"street-codes-boom-bap-type-beat-26503458","boss":"boss-boom-bap-type-beat-26479037","winner":"winner-boom-bap-type-beat-26524061","nostalgia":"nostalgia-boom-bap-type-beat-26583870","murder":"murder-boom-bap-type-beat-26524233","villain-era":"villain-era-boom-bap-type-beat-26461298","pandilla":"pandilla-boom-bap-type-beat-26515269","street-on":"street-on-boom-bap-type-beat-26549317","puro":"puro-boom-bap-type-beat-26602309","barrio":"barrio-trap-type-beat-26617095","breaker":"breaker-trap-type-beat-26348737","no-limit":"no-limit-trap-type-beat-26348705","one-leader":"one-leader-trap-type-beat-26348753","bando":"bando-boom-bap-type-beat-26549288","high":"high-trap-type-beat-26348722","no-mercy":"no-mercy-boom-bap-type-beat-26264339","pj":"street-trap-type-beat-25845964"};const B='https://atmosfericbeats.beatstars.com';
+window._buyUrl=(slug,name)=>{if(!slug&&name){try{const f=ALLB_().find(x=>String(x.name).toLowerCase()===String(name).toLowerCase());slug=f&&f.slug;}catch(e){}}return slug&&BSU[slug]?B+'/beat/'+BSU[slug]:B+'/music/tracks';};
+const btn=document.getElementById('buyB');if(!btn)return;
+const TX={es:['COMPRAR',n=>'Comprar la licencia de '+n+' · BUY 1 GET 1 FREE'],en:['BUY',n=>'Buy the license for '+n+' · BUY 1 GET 1 FREE'],pt:['COMPRAR',n=>'Comprar a licença de '+n+' · BUY 1 GET 1 FREE'],fr:['ACHETER',n=>'Acheter la licence de '+n+' · BUY 1 GET 1 FREE'],it:['COMPRA',n=>'Compra la licenza di '+n+' · BUY 1 GET 1 FREE'],de:['KAUFEN',n=>'Lizenz für '+n+' kaufen · BUY 1 GET 1 FREE']};
+const upd=()=>{let b=null;try{b=BEATS[cs]&&BEATS[cs][ci];}catch(e){}const bt=document.getElementById('bt');const on=!!(b&&bt&&bt.textContent.trim().toUpperCase()===String(b[1]).toUpperCase());
+  btn.hidden=!on;if(!on)return;const t=TX[(document.documentElement.lang||'es').slice(0,2)]||TX.en;document.getElementById('buyT').textContent=t[0];
+  btn.href=window._buyUrl(b[0]);btn.title=t[1](b[1]);btn.setAttribute('aria-label',t[1](b[1]));};
+const bt=document.getElementById('bt');if(bt)new MutationObserver(upd).observe(bt,{childList:true,characterData:true,subtree:true});
+new MutationObserver(upd).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});upd();})();
 </script>
 </body>
 </html>
