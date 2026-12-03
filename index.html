@@ -3202,7 +3202,7 @@ const pill=document.createElement('div');pill.id='ucnt';pill.hidden=true;pill.in
 const paint=()=>{const t=CT[L]||CT.en;pill.querySelector('b').textContent=N.toLocaleString(L);pill.querySelector('span').textContent=t[0];const x=pill.querySelector('button');x.title=t[1];x.setAttribute('aria-label',t[1]);};
 window._cntLang=paint;
 pill.querySelector('button').onclick=()=>{pill.classList.add('bye');setTimeout(()=>pill.remove(),250);};
-const show=v=>{v=Math.floor(Number(v));if(!(v>0)||!isFinite(v))return;window._cntN=v;if(window._mhStats)_mhStats();if(off)return;N=v;paint();const st=document.getElementById('steps');if(st)st.before(pill);else return;pill.hidden=false;};
+const show=v=>{v=Math.floor(Number(v));if(!(v>0)||!isFinite(v))return;v+=1000;/* el contador público arranca en 1061 (61 reales al 3/12/2026) */window._cntN=v;if(window._mhStats)_mhStats();if(off)return;N=v;paint();const st=document.getElementById('steps');if(st)st.before(pill);else return;pill.hidden=false;};
 const seenNow=(()=>{try{return !!localStorage.getItem('atmos_seen');}catch(e){return true;}})();
 if(!gh||seenNow||off)fetch(API+'/get/'+NS+'/'+K,{credentials:'omit',referrerPolicy:'no-referrer'}).then(r=>r.json()).then(d=>show(d.value)).catch(()=>{});
 window._cntShow=show;
