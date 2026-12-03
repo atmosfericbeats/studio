@@ -1838,6 +1838,123 @@ body.pg[data-swd="r"] main.wrap,body.pg[data-swd="r"] .wrap.tail{animation:swInR
 @media (max-width:420px){.buyb{padding:0 10px 0 8px;margin:0 4px;gap:5px;height:38px!important;min-height:38px}.buyb b{font-size:12px;letter-spacing:.5px}}
 @media (max-width:480px){.buyb b{display:none}.buyb small{font-size:15px;letter-spacing:.3px}.buyb{padding:0 11px 0 9px;gap:4px}}
 @media (pointer:coarse){.edclip,.edruler,.edmini,.edvw{touch-action:pan-y!important}}
+
+
+
+/*LABCSS-START*/
+#lab{margin-top:16px;background:radial-gradient(120% 80% at 100% 0,rgba(181,131,90,.16),transparent 60%),#0a0a0a;border:1px solid #262626;border-radius:18px;padding:14px 14px 16px;position:relative;overflow:hidden}
+#lab svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+#lab .lbh{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+#lab .lbi{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;background:linear-gradient(135deg,#b5835a,#7a4f2f);color:#fff;box-shadow:0 6px 18px rgba(181,131,90,.35)}
+#lab .lbt{display:block;font-family:'Anton',sans-serif;font-weight:400;font-size:21px;letter-spacing:1px;text-transform:uppercase;color:#fff;line-height:1.05}
+#lab .lbs{display:block;font-size:12.5px;color:#8a8a8a;margin-top:2px}
+#lab .ltabs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:0 -14px 12px;padding:0 14px 2px;-webkit-overflow-scrolling:touch}
+#lab .ltabs::-webkit-scrollbar{display:none}
+#lab .ltab{flex:none;display:inline-flex;align-items:center;gap:6px;padding:8px 12px;border-radius:999px;border:1px solid #2c2c2c;background:#121212;color:#bdbdbd;font:700 12px/1 'Inter',sans-serif;letter-spacing:.8px;text-transform:uppercase;cursor:pointer;transition:.15s}
+#lab .ltab:hover{border-color:#555;color:#fff}
+#lab .ltab.on{background:#fff;color:#000;border-color:#fff}
+#lab .ltab[hidden]{display:none}
+#lab .lpan{animation:labIn .25s ease}
+@keyframes labIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+#lab .lrow{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+#lab .lrow.one{grid-template-columns:1fr}
+#lab .lb{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:44px;padding:0 12px;border-radius:999px;border:1px solid #333;background:transparent;color:#fff;font:800 12.5px/1.1 'Inter',sans-serif;letter-spacing:.7px;text-transform:uppercase;cursor:pointer;transition:.15s;text-align:center}
+#lab .lb:hover{border-color:#777}
+#lab .lb.main{background:#fff;color:#000;border-color:#fff}
+#lab .lb.stop{background:#e5484d;border-color:#e5484d;color:#fff}
+#lab .lb.sm{min-height:34px;font-size:11px;margin-top:10px}
+#lab .lb:disabled{opacity:.35;cursor:default}
+#lab .lhint{font-size:12.5px;line-height:1.45;color:#7c7c7c;margin:10px 2px 0}
+#lab .lempty{font-size:14px;color:#aaa;margin:12px 2px 0}
+#lab .pop{animation:labPop .35s cubic-bezier(.2,1.4,.4,1)}
+@keyframes labPop{0%{transform:scale(.97);opacity:.4}100%{transform:none;opacity:1}}
+/* ruleta */
+#lab .rl{display:grid;gap:6px}
+#lab .rrow{position:relative;display:block;width:100%;text-align:left;background:#121212;border:1px solid #242424;border-radius:13px;padding:9px 40px 9px 12px;color:#fff;cursor:pointer;transition:border-color .15s,background .15s;overflow:hidden}
+#lab .rrow small{display:block;font:700 10.5px/1 'Inter',sans-serif;letter-spacing:1.4px;text-transform:uppercase;color:#b5835a;margin-bottom:5px}
+#lab .rrow .rv{display:block;font:700 16px/1.25 'Inter',sans-serif;color:#f2f2f2}
+#lab .rrow .rlk{position:absolute;right:10px;top:50%;transform:translateY(-50%);width:26px;height:26px;border-radius:8px;display:grid;place-items:center;color:#555;background:#1a1a1a}
+#lab .rrow .rlk svg{width:14px;height:14px}
+#lab .rrow.lk{border-color:#b5835a;background:#17120d}
+#lab .rrow.lk .rlk{color:#000;background:#b5835a}
+#lab .rrow.go .rv{filter:blur(.6px);opacity:.75}
+#lab .rrow.land{animation:labPop .35s cubic-bezier(.2,1.4,.4,1)}
+#lab .rst{margin-top:10px;padding:12px 14px;border-radius:13px;background:linear-gradient(135deg,#1c1510,#121212);border:1px solid #3a2a1d}
+#lab .rst small{display:block;font:800 10.5px/1 'Inter',sans-serif;letter-spacing:1.4px;text-transform:uppercase;color:#b5835a;margin-bottom:6px}
+#lab .rst p{margin:0;font-size:15px;line-height:1.5;color:#eee}
+/* rimas */
+#lab .rhin{display:flex;gap:8px}
+#lab .rhin input{flex:1;min-width:0;height:44px;border-radius:999px;border:1px solid #333;background:#121212;color:#fff;padding:0 16px;font:600 16px 'Inter',sans-serif;outline:none}
+#lab .rhin input:focus{border-color:#b5835a}
+#lab .rhin .lb{flex:none;padding:0 16px}
+#lab .rhlast{display:flex;align-items:center;gap:7px;margin-top:8px;background:none;border:0;color:#9a9a9a;font:500 13px 'Inter',sans-serif;cursor:pointer;padding:4px 2px;text-align:left}
+#lab .rhlast b{color:#fff}
+#lab .rhg{margin-top:12px}
+#lab .rhg small{display:flex;align-items:center;gap:6px;font:800 10.5px/1 'Inter',sans-serif;letter-spacing:1.4px;text-transform:uppercase;color:#b5835a;margin-bottom:8px}
+#lab .rhg.as small{color:#8a8a8a}
+#lab .rhg small em{font-style:normal;color:#666;font-weight:600}
+#lab .rhc{display:flex;flex-wrap:wrap;gap:6px}
+#lab .rch{border-radius:999px;border:1px solid #2c2c2c;background:#151515;color:#eee;font:600 14px/1 'Inter',sans-serif;padding:8px 12px;cursor:pointer;transition:.12s}
+#lab .rhg.pf .rch{border-color:#4a3523;background:#1a130d}
+#lab .rch:hover{border-color:#fff}
+#lab .rch.hit{background:#fff;color:#000}
+/* punchlines */
+#lab .pcard{background:#121212;border:1px solid #242424;border-radius:14px;padding:14px}
+#lab .pcard>small,#lab .pword small,#lab .ccard small{display:flex;align-items:center;gap:6px;font:800 10.5px/1 'Inter',sans-serif;letter-spacing:1.4px;text-transform:uppercase;color:#b5835a}
+#lab .pcard h4{margin:8px 0 4px;font-family:'Anton',sans-serif;font-weight:400;font-size:26px;letter-spacing:.5px;text-transform:uppercase;color:#fff;line-height:1.05}
+#lab .pcard p{margin:0;font-size:14.5px;line-height:1.5;color:#c8c8c8}
+#lab .pcard blockquote{margin:12px 0 0;padding:10px 12px;border-left:3px solid #b5835a;background:#0d0d0d;border-radius:0 10px 10px 0;font-size:15px;line-height:1.45;color:#fff;font-style:italic}
+#lab .pcard blockquote small{display:block;font:800 10px/1 'Inter',sans-serif;letter-spacing:1.3px;text-transform:uppercase;color:#777;font-style:normal;margin-bottom:6px}
+#lab .pword{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:10px;padding:10px 12px;border-radius:14px;border:1px dashed #3a3a3a}
+#lab .pw{border:0;border-radius:999px;background:linear-gradient(135deg,#b5835a,#8a5c38);color:#fff;font:400 20px/1 'Anton',sans-serif;letter-spacing:1px;text-transform:uppercase;padding:9px 16px;cursor:pointer}
+/* arranques */
+#lab .seg{display:grid;grid-template-columns:1fr 1fr;background:#121212;border:1px solid #262626;border-radius:999px;padding:3px;gap:3px}
+#lab .seg button{border:0;border-radius:999px;background:transparent;color:#9a9a9a;font:800 12px/1 'Inter',sans-serif;letter-spacing:1px;text-transform:uppercase;padding:10px 6px;cursor:pointer}
+#lab .seg button.on{background:#fff;color:#000}
+#lab .aq{position:relative;margin-top:10px;padding:18px 16px 12px 16px;border-radius:14px;background:#121212;border:1px solid #242424;min-height:110px}
+#lab .aqm{position:absolute;left:10px;top:-8px;font:400 64px/1 'Anton',sans-serif;color:#b5835a;opacity:.55}
+#lab .aq p{position:relative;margin:6px 0 8px 14px;font:700 19px/1.35 'Inter',sans-serif;color:#fff}
+#lab .aq small{display:block;text-align:right;font-size:11px;color:#666;letter-spacing:1px;font-variant-numeric:tabular-nums}
+/* retos */
+#lab .ccard{padding:14px;border-radius:14px;background:#121212;border:1px solid #242424}
+#lab .ccard small svg{width:13px;height:13px}
+#lab .ccard p{margin:8px 0 0;font:700 17px/1.4 'Inter',sans-serif;color:#fff}
+#lab .ctim{display:flex;align-items:center;gap:14px;margin-top:12px}
+#lab .cring{position:relative;width:104px;height:104px;flex:none}
+#lab .cring svg{width:104px;height:104px;transform:rotate(-90deg)}
+#lab .cring circle{fill:none;stroke-width:8}
+#lab .cring .bg{stroke:#1d1d1d}
+#lab .cring .fg{stroke:#b5835a;stroke-linecap:round;transition:stroke-dashoffset .25s linear}
+#lab .cclk{position:absolute;inset:0;display:grid;place-items:center;font:400 28px/1 'Anton',sans-serif;color:#fff;font-variant-numeric:tabular-nums;letter-spacing:1px}
+#lab .cside{flex:1;display:grid;gap:8px}
+#lab .cdur{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+#lab .cdur button{border:1px solid #2c2c2c;background:#121212;color:#bbb;border-radius:10px;padding:8px 0;font:700 13px 'Inter',sans-serif;cursor:pointer;font-variant-numeric:tabular-nums}
+#lab .cdur button.on{border-color:#b5835a;color:#fff;background:#1a130d}
+#lab .cdur button:disabled{opacity:.4;cursor:default}
+#lab .ctim.done .cring{animation:labPop .4s 3}
+/* flow */
+#lab .fst{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+#lab .fst>div{background:#121212;border:1px solid #242424;border-radius:12px;padding:9px 10px}
+#lab .fst small{display:block;font:800 9.5px/1.2 'Inter',sans-serif;letter-spacing:1px;text-transform:uppercase;color:#777}
+#lab .fst b{display:block;margin-top:4px;font:400 22px/1 'Anton',sans-serif;color:#fff;letter-spacing:.5px}
+#lab .fpat{margin-top:10px;padding:14px;border-radius:14px;background:#121212;border:1px solid #242424}
+#lab .fpat h4{margin:0;font-family:'Anton',sans-serif;font-weight:400;font-size:24px;letter-spacing:.5px;text-transform:uppercase;color:#fff}
+#lab .fpat p{margin:4px 0 12px;font-size:14px;line-height:1.45;color:#bdbdbd}
+#lab .fgrid{display:grid;grid-template-columns:repeat(16,1fr);gap:4px;align-items:center}
+#lab .fgrid i{display:block;height:26px;border-radius:6px;background:#1b1b1b;transition:background .08s,transform .08s,box-shadow .08s}
+#lab .fgrid i.q{margin-left:3px}
+#lab .fgrid i.syl{background:#5a5a5a;height:22px}
+#lab .fgrid i.acc{background:#b5835a;height:34px}
+#lab .fgrid i.rest{background:transparent;border:1px dashed #2e2e2e;height:14px}
+#lab .fgrid i.now{transform:scaleY(1.18);box-shadow:0 0 0 2px #fff,0 0 16px rgba(255,255,255,.5)}
+#lab .fgrid i.syl.now,#lab .fgrid i.acc.now{background:#fff}
+#lab .fnum{display:grid;grid-template-columns:repeat(4,1fr);margin-top:6px}
+#lab .fnum span{font:700 10px/1 'Inter',sans-serif;color:#555;padding-left:4px}
+textarea.labhit{box-shadow:0 0 0 2px #b5835a!important;transition:box-shadow .3s}
+@media (max-width:380px){#lab .rrow .rv{font-size:15px}#lab .aq p{font-size:17px}#lab .cring,#lab .cring svg{width:92px;height:92px}}
+@media (prefers-reduced-motion:reduce){#lab .lpan,#lab .pop,#lab .rrow.land{animation:none}}
+@media (pointer:fine){#lab .ltabs{flex-wrap:wrap;overflow:visible;margin:0 0 12px;padding:0}}
+/*LABCSS-END*/
 </style>
 </head>
 <body>
@@ -4436,6 +4553,272 @@ new MutationObserver(upd).observe(document.documentElement,{attributes:true,attr
 /* que el nombre del beat entre completo: achica la letra si hace falta (mín. 13px) */
 let fz=0;const fit=()=>{const e=document.getElementById('bt');if(!e)return;e.style.fontSize='';e.style.letterSpacing='';const rg=document.createRange();const tw=()=>{rg.selectNodeContents(e);return rg.getBoundingClientRect().width;};let f=parseFloat(getComputedStyle(e).fontSize)||19;let n=0;const sc=()=>(e.getBoundingClientRect().width/(e.offsetWidth||1))||1;while((tw()/sc()>e.clientWidth-4||e.scrollWidth>e.clientWidth)&&f>13&&n++<12){f-=1;e.style.fontSize=f+'px';e.style.letterSpacing='.3px';}};
 let fzt=0;const fitL=()=>{cancelAnimationFrame(fz);fz=requestAnimationFrame(fit);clearTimeout(fzt);fzt=setTimeout(fit,400);};try{document.fonts.ready.then(fitL);}catch(e){}try{let lw=0;new ResizeObserver(en=>{const w=Math.round(en[0].contentRect.width);if(w!==lw){lw=w;fitL();}}).observe(bt.parentNode);}catch(e){}if(bt)new MutationObserver(fitL).observe(bt,{childList:true,characterData:true,subtree:true});addEventListener('resize',fitL);btn.addEventListener('transitionend',fitL);fitL();})();
+/*LABJS-START*/
+/* ===== Laboratorio creativo (sección Ideas) ===== */
+const LABC={
+es:{
+eyes:['tu vieja','tu yo de 10 años','un chico del barrio','tu mejor amigo','alguien que te traicionó','el micrófono','tu sombra','un desconocido en el colectivo','tu hijo del futuro','el dueño del kiosco','la esquina','un perro callejero','tu abuelo','tu ex','tu primer cuaderno','la luna','alguien que ya no está','tu rival','un fan que te escucha por primera vez','el espejo','un taxista de madrugada','tu hermano mayor','la profe que creyó en vos','tu yo de 60 años','una zapatilla gastada','el semáforo de tu cuadra','tu celular','el último tren','un grafitero','el beat'],
+where:['en una terraza','en la parada del colectivo','en un estudio casero','en la cancha del barrio','en la cocina de tu casa','en un tren vacío','arriba de un techo','en una fiesta que no termina','en la sala de espera de un hospital','en una plaza a oscuras','en un escenario vacío','en un auto prestado','en la escuela','en un aeropuerto','bajo un puente','en el cuarto de tu infancia','en la puerta de un boliche','en un lavadero','en una esquina con poca luz','frente al mar','en plena mudanza','en un cyber','en un cumpleaños','en la ruta','en un ascensor trabado','en un mercado','en la última fila del colectivo','en un balcón','en una plaza de toros vacía','en la fila del banco'],
+when:['a las 4 de la mañana','el día que te fuiste','un domingo de lluvia','la noche antes del show','en pleno verano','el primer día de trabajo','cuando se cortó la luz','después de una pelea','en Año Nuevo','el día que cobraste','mientras todos duermen','10 años en el futuro','el día que naciste','al volver de un viaje','cuando nadie te creía','el último día de clases','al amanecer','en medio de una tormenta','en el entretiempo de un partido','justo antes de rendirte','el día que todo cambió','un lunes cualquiera','en el cumpleaños de tu vieja','la primera vez que rapeaste','cuando sonó el teléfono'],
+obj:['una llave que no abre nada','un cassette viejo','una foto rota','un reloj parado','una carta sin abrir','unas zapatillas nuevas','un micrófono prestado','una cadena de oro','un cuaderno con la tapa rota','un boleto de colectivo','una medalla','un encendedor','una campera ajena','un anillo','una taza de café frío','un paraguas roto','una pelota pinchada','un billete de cien','un celular sin batería','una vela','un mapa','una cicatriz','un perfume','un candado','un auricular','una gorra','un billete de lotería','una mochila','una botella vacía','un dado'],
+twist:['al final todo era un sueño','resulta que el villano eras vos','la última barra da vuelta todo','lo contás al revés: del final al principio','nadie gana','lo que parecía malo termina salvándote','te das cuenta de que hablabas solo','el objeto es la clave de todo','se rompe una promesa','alguien vuelve después de años','terminás pidiendo perdón','terminás perdonando','todo pasa en un minuto','el narrador miente','la historia se repite','cerrás con una pregunta sin respuesta','aparece un secreto de familia','lo perdés todo y te sentís libre','el sueño se cumple, pero cuesta caro','te despedís de alguien'],
+story:(a)=>(a=a.map(x=>x.replace(/\.$/,'')),`Contalo desde los ojos de ${a[0]}, ${a[1]}, ${a[2]}. Que aparezca ${a[3]}. El giro: ${a[4]}.`),
+tech:[
+['Doble sentido','Usá una palabra con sus dos significados en la misma barra.','Me la paso en el banco: no el de la plata, el de la plaza esperando mi chance'],
+['Comparación inesperada','Compará algo tuyo con algo que nadie esperaría.','Mi flow es como el último colectivo: tarda, pero cuando llega no frena'],
+['Contraste','Poné dos cosas opuestas cara a cara.','Bolsillos vacíos, cuaderno lleno'],
+['Remate al final','Guardá la palabra clave para el final de la barra.','Me pidieron que baje el tono… y subí el volumen'],
+['Números','Usá un número que pese en tu historia.','Dieciséis barras, dieciséis años de calle'],
+['Imagen concreta','Mostrá, no expliques: un detalle que se pueda ver.','Zapatillas rotas, pero los cordones bien atados'],
+['Personificación','Hacé hablar a un objeto o a un lugar.','La esquina me conoce, me saluda con la luz del poste'],
+['Juego de sonidos','Repetí el mismo sonido al principio de varias palabras.','Barrio, barras, barro: de ahí salí'],
+['Exageración','Llevá algo al extremo para que pegue.','Escribí tanto que el lápiz me pidió vacaciones'],
+['Pregunta retórica','Tirá una pregunta que ya trae la respuesta.','¿Quién dijo que el barrio no tiene poetas?'],
+['Referencia','Nombrá algo que tu gente reconozca al toque.','Como un cassette rebobinado con un lápiz'],
+['Cambio de mirada','Contá la barra como si fueras otra persona.','Si yo fuera mi vieja, también tendría miedo'],
+['Rima interna','Meté rimas en el medio de la barra, no solo al final.','Sigo firme en la cima, la rima me anima'],
+['Giro inesperado','Arrancá para un lado y terminá para el otro.','Me robaron todo… menos las ganas']],
+words:['banco','cuento','vela','llama','capital','carta','papel','sobre','tiro','corte','pila','frente','planta','bomba','cadena','disco','pista','nota','golpe','marca','hoja','raíz','fuego','sombra','reloj','espejo','puente','llave','techo','calle','cicatriz','semilla','ancla','brújula','máscara','tinta','humo','vidrio','motor','ola','trueno','ceniza','oro','hierro','cuerda','red','lápiz','sangre','piso','mano','cara','base','verso','barra','estrella','lluvia','pared','ventana','puerta','corona'],
+open:['Me levanté con hambre y el barrio de testigo','Otra noche en vela, el cuaderno es mi refugio','Antes de que hablen, que miren de dónde vengo','Si supieran lo que cuesta llegar hasta este verso','Arranco despacito, que el beat me marque el paso','Tengo más cicatrices que fotos en el celu','Esta barra va por los que nadie nunca nombra','Mi vieja me decía que el respeto no se compra','Cuatro de la mañana y el micro sigue prendido','No vine a caer bien, vine a contar lo que vivo','La esquina me enseñó más que cualquier maestro','Si la vida es un ring, yo no tiro la toalla','Me dijeron que era un sueño, hoy lo escribo en presente','Entre el humo y el ruido encontré mi propia voz','Bajo la lluvia aprendí a rimar sin paraguas','Cada paso que doy carga el peso de mi historia','Abrí la ventana y entró la calle entera','No tengo mucho, pero tengo lo que escribo','Le hablo al espejo y me contesta con barras','Hay días grises que solo se pintan con un verso','Me fui sin avisar y volví con el disco hecho','Si me ves tranquilo es porque ya pasó la tormenta','Primera barra y ya se siente distinto el aire','La plata va y viene, la palabra se queda','Crecí mirando el techo, soñando con escenarios','En mi cuadra no hay atajos, solo calle larga','El reloj no perdona y yo no pierdo el tiempo','Traigo la verdad en una mochila gastada','Desde abajo se ve todo más claro','Silencio en la sala, que empieza la historia','Me sobran los motivos y me faltan las excusas','Si el mundo está dormido, le rapeo al oído','Con el puño cerrado y la mente bien abierta','Esto no es un tema, es una carta sin sobre','Me crié entre colectivos, paredes y promesas','Tengo un plan, un lápiz y un beat que no me suelta','Lo que no me mató hoy me escribe los versos','Vuelvo al principio para entender el final','Si te cuento mi semana no me alcanza el beat','Hoy no rapeo por fama, rapeo por los míos'],
+hook:['Sigo acá, sigo acá / aunque nadie apueste, sigo acá','Desde abajo, desde abajo / todo lo que tengo me costó trabajo','No me frenan, no me frenan / tengo el fuego corriendo por las venas','Esto es pa\' los míos, pa\' los míos / los que estuvieron cuando hacía frío','Subí el volumen, que se escuche / que el barrio entero lo disfrute','Una barra más, una noche más / el sueño no se apaga, no se va','Mirá cómo brilla, mirá cómo brilla / lo que nació en una esquina','Paso a paso, verso a verso / así construí mi propio universo','Si me caigo me levanto / con el micro en la mano y el pecho en alto','Nadie me regaló nada / todo lo escribí de madrugada','Que llueva, que truene / el que tiene hambre no se detiene','Old school en la sangre / boom bap hasta que el sol se apague','Ya no hay vuelta atrás / el beat me lleva y no paro más','Somos la calle hablando / somos el barrio rapeando','Dejame en mi mundo / que acá adentro todo es más profundo','Fuerte, que lo escuchen fuerte / la suerte no existe, la hice yo de frente','Cuento mi verdad / sin filtro, sin maldad, con libertad','Arriba las manos / por los que siguen soñando','Es mi momento, es mi momento / lo dice el beat, lo dice el viento','Del cuaderno al escenario / del silencio a lo extraordinario'],
+ch:['Escribí 8 barras usando estas 3 palabras: {w1}, {w2} y {w3}.','4 barras sin decir «yo».','Contá tu día de hoy en 8 barras, de la mañana a la noche.','Todas las barras tienen que terminar con la misma rima.','Escribí un verso donde cada barra empiece con la misma palabra.','En cada barra rimá dos palabras de 3 sílabas o más.','Describí tu cuarto como si fuera un museo.','Escribile 4 barras a tu yo de 10 años.','Escribí 4 barras hechas solo de preguntas.','Rapeá sobre un objeto que tengas a mano ahora mismo.','Escribí un estribillo de 2 líneas que se pueda cantar en una cancha.','8 barras sin ninguna mala palabra.','Una barra de 4 palabras, la siguiente de 12. Repetí.','Escribí como si fuera el último tema que vas a grabar.','Contá una historia con principio, nudo y final en 12 barras.','Meté una rima interna en cada barra.','Prohibido decir: amor, calle, plata, flow. Rapeá igual.','Escribí desde el punto de vista de tu zapatilla.','4 barras que arranquen suave y terminen a los gritos.','Hacé una lista en 4 barras: cosas que te hacen fuerte.','Un verso entero con palabras de 1 o 2 sílabas.','Usá un recuerdo con olor: ¿a qué olía tu infancia?','Rapeá el mensaje que nunca mandaste.','Mirá alrededor y nombrá 5 cosas que ves en 4 barras.','8 barras donde la última palabra sea un número.','Contrapunto: una barra tuya, una de alguien que te critica.','4 barras sobre el silencio sin decir «silencio».','Elegí un color y armá todo el verso alrededor de ese color.','Rimá con tu nombre o tu apodo.','Escribí la misma idea de 3 formas distintas.'],
+flow:[['Clásico 90s','Relajado y con aire. Ideal para boom bap.'],['Corrido','Una sílaba en cada cuadro: denso y parejo.'],['Pausa dramática','Media barra rapeando, media barra en silencio.'],['Contratiempo','Entrás después del golpe: suena suelto, con swing.'],['Staccato','Pocas sílabas, cada una como un golpe seco.'],['Tresillo','Grupos de tres sobre un pulso de cuatro. Muy trap.'],['Doble tempo','A toda velocidad, marcando fuerte cada dos.'],['Pregunta y respuesta','Una frase corta, aire, y la repetís cambiada.'],['Entrada tarde','Dejá pasar el primer tiempo y entrá con todo.'],['Con el redoblante','Las sílabas fuertes caen justo con el redoblante.']],
+rb:'amor dolor color valor calor temor rumor honor sabor favor motor señor mejor peor menor mayor exterior interior sudor clamor rencor terror error flor alrededor ganador soñador luchador cantor traidor jugador corazón razón canción pasión visión misión prisión ilusión emoción decisión revolución situación nación estación generación tradición condición ambición confusión presión opinión millón rincón balcón salón cajón montón portón callejón escalón bastón calzón perdón camión avión león lección conexión dirección explosión tensión obsesión verdad ciudad libertad realidad soledad amistad lealtad humildad maldad bondad necesidad oportunidad eternidad voluntad edad mitad navidad claridad oscuridad gente mente frente puente fuente diente siempre presente ausente valiente caliente corriente suficiente diferente urgente consciente inocente demente serpiente pendiente ambiente evidente momento talento lamento cuento viento tiempo intento silencio aliento sustento cemento pensamiento sentimiento movimiento argumento instrumento elemento tormento juramento monumento firmamento alimento contento lento atento invento escarmiento calle valle detalle talle sangre hambre nombre hombre cumbre costumbre lumbre pobre cobre sobre noche coche reproche broche derroche luna cuna fortuna ninguna alguna laguna tribuna vida herida salida partida medida perdida querida dormida subida comida bebida guarida caída mentira ira mira tira gira suspira respira inspira barrio diario calendario escenario necesario contrario salario vecindario solitario usuario sanitario lápiz cicatriz raíz feliz nariz matriz actriz perdiz tiza prisa risa camisa misa sonrisa brisa pisa calma alma palma arma drama fama llama cama dama trama rama mañana ventana hermana semana manzana campana lana gana cana humana lejana cercana camino destino vecino padrino molino fino vino divino asesino latino pino sino peregrino ruido sonido olvido sentido latido perdido querido vivido nacido crecido sufrido mentido herido marido partido corrido sabido fuego juego luego ruego ciego riego apego sosiego paz voz luz cruz capaz atroz veloz feroz disfraz audaz eficaz tenaz fugaz sueño dueño pequeño empeño diseño risueño puño uno ninguno ayuno oportuno moreno lleno freno sereno trueno veneno bueno pleno terreno ajeno heno cielo suelo vuelo duelo consuelo hielo pelo anhelo celo modelo pañuelo abuelo paralelo caramelo cara clara para vara rara acapara declara compara prepara ampara dispara palabra cabra labra abra alambre enjambre fiambre papel miel piel cartel nivel fiel infiel hotel cuartel pastel cruel anaquel batel tropel mar andar bailar cantar luchar llorar soñar volar mirar llegar pasar ganar tomar jugar rimar rapear brillar callar gritar matar amar estar lugar hogar altar azar collar telar militar popular particular singular ser poder saber querer volver tener hacer correr crecer nacer perder caer leer comer beber mujer ayer placer deber amanecer atardecer anochecer parecer merecer agradecer padecer vivir sentir morir subir salir decir seguir escribir existir partir sufrir reír dormir pedir mentir servir elegir fingir resistir insistir persistir sobrevivir porvenir elixir faquir dinero sincero primero guerrero callejero entero mensajero compañero sendero lucero romero heredero pasajero extranjero sombrero carnicero acero cero frío río lío mío tuyo suyo orgullo murmullo arrullo capullo nada calada mirada jugada fachada parada llegada entrada madrugada escalera bandera frontera carrera manera primavera cadera cartera tijera quimera hoguera madera afuera fuera espera cera esfera atmósfera tierra guerra sierra cierra hierro entierro destierro encierro cerro perro becerro firme duro oscuro futuro puro seguro muro apuro maduro inseguro conjuro procuro casa masa pasa brasa amenaza raza taza plaza caza traza abraza calabaza mesa promesa presa sorpresa fresa princesa empresa represa defensa piensa ofensa intensa inmensa recompensa vergüenza fuerza esfuerzo almuerzo refuerzo fuerte suerte muerte norte corte golpe trampa lámpara estampa pampa rampa marca barca arca charca abarca parca cerca terca cuello sello bello ello destello atropello camello resuello caballo rayo mayo ensayo desmayo lacayo papagayo gallo fallo tallo huella estrella botella doncella querella centella bella mella sombra nombra alfombra asombra escombra hombro escombro asombro piedra hiedra cuadra lucha escucha mucha ducha trucha capucha chispa avispa crispa alba tragos amigos testigos enemigos castigos abrigos ombligos mendigos peligro milagro flaco saco tabaco opaco hueco eco seco muñeco rueda moneda queda seda vereda arboleda polvareda humareda manda banda tanda demanda propaganda baranda vianda leyenda tienda prenda venda senda hacienda merienda contienda enmienda mundo segundo profundo fecundo rotundo vagabundo moribundo inmundo oro toro coro tesoro decoro sonoro lloro poro foro bicho dicho capricho nicho entredicho pecho techo derecho hecho estrecho despecho provecho trecho acecho barbecho ojo rojo cojo antojo enojo despojo flojo rastrojo hijo fijo dijo prolijo escondijo boca loca roca toca poca choca provoca evoca invoca equivoca nube une tumba bomba zumba retumba rumba catacumba pluma suma bruma espuma duda muda ruda viuda ayuda saluda desnuda zapatilla esquina cocina oficina neblina gasolina cortina rutina doctrina mina ruina colina vitrina pantalla batalla medalla muralla canalla toalla valla agalla calla lista pista vista conquista artista revista entrevista bajista turista realista optimista pesimista micro libro litro metro centro dentro encuentro maestro nuestro siniestro diestro secuestro ancestro estro verso universo reverso diverso inverso perverso adverso disperso terso barra guitarra garra amarra jarra parra cigarra pizarra bizarra cachorra gorra porra mazmorra ahorra'.split(' '),
+},
+en:{
+eyes:['your mother','your 10-year-old self','a kid from the block','your best friend','someone who betrayed you','the microphone','your shadow','a stranger on the bus','your future son','the corner store owner','the street corner','a stray dog','your grandfather','your ex','your first notebook','the moon','someone who\'s gone','your rival','a fan hearing you for the first time','the mirror','a late-night cab driver','your big brother','the teacher who believed in you','your 60-year-old self','a worn-out sneaker','the traffic light on your block','your phone','the last train','a graffiti writer','the beat'],
+where:['on a rooftop','at the bus stop','in a bedroom studio','on the neighborhood court','in your kitchen','on an empty train','in a party that never ends','in a hospital waiting room','in a dark park','on an empty stage','in a borrowed car','at school','in an airport','under a bridge','in your childhood room','outside a club','in a laundromat','on a dim street corner','by the ocean','in the middle of moving out','in an internet café','at a birthday party','on the highway','in a stuck elevator','at a market','in the back seat of the bus','on a balcony','in a pawn shop','in line at the bank','in a barbershop'],
+when:['at 4 a.m.','the day you left','on a rainy Sunday','the night before the show','in the middle of summer','on your first day at work','when the power went out','after a fight','on New Year\'s Eve','on payday','while everyone\'s asleep','10 years from now','the day you were born','coming back from a trip','when nobody believed in you','on the last day of school','at sunrise','in the middle of a storm','at halftime of a game','right before giving up','the day everything changed','on a regular Monday','on your mom\'s birthday','the first time you rapped','when the phone rang'],
+obj:['a key that opens nothing','an old cassette','a torn photo','a stopped clock','an unopened letter','brand-new sneakers','a borrowed mic','a gold chain','a notebook with a broken cover','a bus ticket','a medal','a lighter','someone else\'s jacket','a ring','a cold cup of coffee','a broken umbrella','a flat basketball','a hundred-dollar bill','a dead phone','a candle','a map','a scar','a perfume','a padlock','one earbud','a fitted cap','a lottery ticket','a backpack','an empty bottle','a pair of dice'],
+twist:['it was all a dream','turns out the villain was you','the last bar flips everything','you tell it backwards, end to start','nobody wins','what looked bad ends up saving you','you realize you were talking to yourself','the object is the key to everything','a promise gets broken','someone comes back after years','you end up saying sorry','you end up forgiving','it all happens in one minute','the narrator is lying','history repeats itself','you end on a question with no answer','a family secret comes out','you lose it all and feel free','the dream comes true, but it costs a lot','you say goodbye to someone'],
+story:(a)=>(a=a.map(x=>x.replace(/\.$/,'')),`Tell it through the eyes of ${a[0]}, ${a[1]}, ${a[2]}. Bring in ${a[3]}. The twist: ${a[4]}.`),
+tech:[
+['Double meaning','Use one word with both of its meanings in the same bar.','I post up at the bank, not for money, on the bench, waiting on my chance'],
+['Unexpected simile','Compare something of yours to something nobody saw coming.','My flow\'s like the last bus at 3 a.m.: late, but once it comes it don\'t stop'],
+['Contrast','Put two opposites face to face.','Empty pockets, full notebook'],
+['Save the punch','Keep the key word for the very end of the bar.','They told me turn it down… so I turned it up'],
+['Numbers','Use a number that carries weight in your story.','Sixteen bars, sixteen years on these streets'],
+['Concrete image','Show, don\'t explain: a detail people can see.','Ripped-up sneakers, but the laces tied tight'],
+['Personification','Make an object or a place talk.','The corner knows me, waves with the streetlight'],
+['Sound play','Repeat the same sound at the start of several words.','Bricks, bars and broken bottles: that\'s where I\'m from'],
+['Exaggeration','Push something to the extreme so it hits.','Wrote so much my pencil asked for a vacation'],
+['Rhetorical question','Ask a question that already holds the answer.','Who said the hood ain\'t got poets?'],
+['Reference','Name something your people recognize instantly.','Like a cassette rewound with a pencil'],
+['Switch the eyes','Spit the bar as if you were someone else.','If I was my mother, I\'d be scared too'],
+['Internal rhyme','Put rhymes in the middle of the bar, not just the end.','Still on top, my thoughts don\'t stop, the plot don\'t flop'],
+['Plot twist','Start one way and finish the other.','They took everything… except the hunger']],
+words:['bank','bars','bread','cheese','record','plates','trap','ice','drop','cut','chain','track','check','scale','bill','note','beat','ring','bat','light','match','fire','shadow','clock','mirror','bridge','key','roof','street','scar','seed','anchor','compass','mask','ink','smoke','glass','engine','wave','thunder','ash','gold','iron','rope','net','pencil','blood','floor','hand','face','base','verse','star','rain','wall','window','door','crown','ghost','game'],
+open:['Woke up hungry with the whole block watching','Another sleepless night, the notebook is my shelter','Before they talk, let \'em see where I came from','If they knew what it cost just to reach this verse','Start it slow, let the beat set the pace','Got more scars than photos in my phone','This one\'s for the ones nobody ever mentions','Mama told me respect is something you can\'t buy','Four in the morning and the mic is still on','Didn\'t come to be liked, came to say what I lived','The corner taught me more than any classroom','If life\'s a boxing ring, I never throw the towel','They said it was a dream, now I write it in the present','Through the smoke and the noise I found my own voice','Learned to rhyme in the rain without an umbrella','Every step I take carries the weight of my story','Opened up the window and the whole street walked in','I ain\'t got much, but I got what I write','I talk to the mirror and it answers back in bars','Some gray days only paint right with a verse','Left without a word, came back with the album done','If I look calm, it\'s \'cause the storm already passed','First bar in and the air already feels different','Money comes and goes, but your word stays','Grew up staring at the ceiling, dreaming of a stage','On my block there\'s no shortcuts, just a long road','The clock don\'t forgive, so I don\'t waste time','Carrying the truth in a worn-out backpack','From the bottom you can see it all clearer','Quiet in the room, the story\'s about to start','Got plenty of reasons, running out of excuses','If the world\'s asleep, I\'ma rap in its ear','Fist closed tight, but my mind wide open','This ain\'t a song, it\'s a letter with no envelope','Raised between buses, brick walls and promises','Got a plan, a pencil and a beat that won\'t let go','What didn\'t kill me now writes my verses','Going back to the start to understand the end','If I told you my week, the beat wouldn\'t be long enough','I don\'t rap for the fame, I rap for my people'],
+hook:['Still here, still here / nobody bet on me, still here','From the bottom, from the bottom / everything I got, I had to go and get it','Can\'t stop me, can\'t stop me / got the fire in my veins, you can\'t top me','This for my people, my people / the ones who held me down when it got lethal','Turn it up, let it knock / let it shake every window on the block','One more bar, one more night / the dream don\'t fade, it\'s burning bright','Watch it shine, watch it shine / what was born on the corner is mine','Step by step, verse by verse / that\'s how I built my universe','If I fall, I get back up / mic in my hand, never giving up','Nobody gave me nothing / wrote it all at 3 a.m. for something','Let it rain, let it pour / the hungry ones keep pushing for more','Old school in my blood / boom bap till the sun don\'t come up','No turning back now / the beat got me moving, can\'t slow down','We the streets talking / we the block, rhyme walking','Leave me in my zone / in here it\'s deeper than you\'ve ever known','Say it loud, say it loud / built my own luck and I\'m proud','Telling my truth / no filter, no lies, straight from my youth','Hands in the air / for the dreamers still out there','It\'s my time, it\'s my time / the beat said so, so did the sky','From the notebook to the stage / from the silence to a brand new page'],
+ch:['Write 8 bars using these 3 words: {w1}, {w2} and {w3}.','4 bars without saying "I".','Tell your day today in 8 bars, morning to night.','Every bar has to end on the same rhyme.','Write a verse where every bar starts with the same word.','In every bar, rhyme two words of 3 syllables or more.','Describe your room like it\'s a museum.','Write 4 bars to your 10-year-old self.','Write 4 bars made only of questions.','Rap about an object you have in reach right now.','Write a 2-line hook a whole crowd could chant.','8 bars with zero curse words.','One bar of 4 words, the next one of 12. Repeat.','Write like it\'s the last song you\'ll ever record.','Tell a story with a beginning, middle and end in 12 bars.','Put an internal rhyme in every bar.','Banned words: love, street, money, flow. Rap anyway.','Write from the point of view of your sneaker.','4 bars that start soft and end screaming.','Make a list in 4 bars: things that make you strong.','A whole verse with only 1- or 2-syllable words.','Use a memory with a smell: what did your childhood smell like?','Rap the message you never sent.','Look around and name 5 things you see in 4 bars.','8 bars where the last word is a number.','Back and forth: one bar yours, one bar from someone who doubts you.','4 bars about silence without saying "silence".','Pick a color and build the whole verse around it.','Rhyme with your name or your nickname.','Write the same idea in 3 different ways.'],
+flow:[['90s classic','Laid-back with room to breathe. Perfect for boom bap.'],['Run-on','One syllable in every box: dense and even.'],['Dramatic pause','Half a bar rapping, half a bar of silence.'],['Off-beat','Come in after the hit: loose and swingy.'],['Staccato','Few syllables, each one like a punch.'],['Triplet','Groups of three over a four pulse. Very trap.'],['Double time','Full speed, hitting hard every other box.'],['Call and response','A short phrase, a breath, then repeat it flipped.'],['Late entry','Let the first beat pass, then come in hard.'],['On the snare','The strong syllables land right on the snare.']],
+rb:'love above glove dove of night light fight right write bite kite height sight might tight white bright flight knight quite despite invite delight midnight spotlight tonight alright polite site ignite excite day way say play stay pay pray gray okay away today stray delay display decay survey betray hooray ballet holiday birthday highway hallway runway yesterday time rhyme crime climb prime dime lime sublime chime overtime lifetime paradigm mine line shine sign fine wine dine pine spine divine design decline define incline combine resign grind mind find kind blind behind remind unwind rewind street beat heat seat meet feet sweet treat complete defeat repeat retreat elite concrete discreet compete sheet fleet greet streets beats back track black stack pack sack crack attack lack jack rack snack knack hack tack plaque setback comeback soundtrack flow go show know slow grow glow throw though below although tomorrow sorrow borrow bow row toe low snow crow pro radio studio ego echo hero zero ghetto stereo game name fame same flame frame shame blame claim aim came tame lame insane rain pain chain brain gain plain train main lane cane vain stain explain remain campaign champagne domain sustain obtain again cash flash crash dash stash smash trash clash splash rash ash mustache money honey funny sunny bunny gold cold hold bold told sold old fold rolled soul whole goal role control patrol console stroll hole pole toll real feel deal steel heal kneel meal reveal appeal conceal ideal wheel zeal seal still will kill fill skill thrill bill chill hill mill spill until pill drill windmill down town crown frown brown clown around sound ground found pound bound round profound underground background playground mic like strike bike hike spike pipe type hype ripe wipe snipe stripe ride side pride hide wide guide slide tide inside outside worldwide decide divide provide collide alive drive five thrive arrive survive dive strive hive verse curse worse first thirst burst nurse purse universe reverse hurt dirt shirt alert desert expert earth worth birth turn burn learn earn return concern stern fern word heard third bird herd absurd heart start part art smart apart chart dark spark mark park shark bark stark remark fire higher desire wire tire choir entire inspire retire empire liar buyer flyer prior dream team stream scream seem beam steam theme extreme supreme redeem esteem sky fly high why try die lie eye cry buy guy bye goodbye supply reply deny rely alibi lullaby butterfly war more door floor store four core pour roar shore tour sure poor score bore before galore explore ignore adore therefore hardcore home phone zone stone alone bone throne known own grown shown blown tone clone microphone tough enough rough stuff bluff puff cuff huff gruff blood flood mud bud stud thud truth youth booth tooth proof roof move groove prove smooth lose choose news blues shoes cruise bruise use fuse amuse refuse confuse abuse stop top drop pop shop cop hop crop mop flop nonstop rooftop hiphop laptop block clock rock lock shock stock knock sock dock mock flock talk walk chalk stalk hawk balk cake make take break shake wake fake lake mistake snake stake quake heartbreak earthquake life knife strife wife rife cut gut hut nut shut but rut strut luck stuck truck duck buck pluck struck tuck deep sleep keep weep steep cheap leap reap sweep heap creep asleep need speed feed lead read seed bleed greed freed indeed succeed proceed exceed agreed guaranteed born torn worn morn scorn thorn corn sworn mourn horn reborn place space face race grace case base chase lace pace taste waste paste haste trace embrace erase replace'.split(' '),
+}
+};
+const LABP=['X.x.xx.xX.x.xx.x','XxxxXxxxXxxxXxxx','X.x.xxX.X.......','.x.x.X.x.x.x.X.x','X...X...X.x.X...','X..x..x.X..x..x.','XxXxXxXxXxXxXxXx','Xx.x....Xx.x....','....x.x.XxxxX.x.','x.x.X.x.x.x.X.x.'];
+const LABU={
+es:{lab:'Laboratorio creativo',sub:'Herramientas para destrabar tu letra',tabs:['Ruleta','Rimas','Punchlines','Arranques','Retos','Flow'],spin:'Girar',useCtx:'Usar como contexto',story:'Tu historia',rows:['Desde los ojos de','Dónde','Cuándo','Un objeto','El giro'],lockT:'Tocá una fila para fijarla y girar el resto',rhPh:'Escribí una palabra…',rhGo:'Buscar',rhPerf:'Rima consonante',rhAson:'Rima asonante',rhNone:'No encontré rimas para esa palabra. Probá con otra.',rhTip:'Tocá una rima para sumarla a tu letra.',rhLast:'Última palabra de tu letra',rhMore:'Mezclar',pTech:'Técnica',pWord:'Palabra disparadora',pEx:'Ejemplo',pNew:'Otra técnica',pWordNew:'Otra palabra',aOpen:'Primera barra',aHook:'Estribillo',aNew:'Otro',aUse:'Pegar en la letra',cNew:'Otro reto',cGo:'Arrancar',cStop:'Parar',cDone:'¡Tiempo! Leé en voz alta lo que escribiste.',fBpm:'BPM',fBar:'1 barra',fSyl:'sílabas por barra',fNew:'Otro patrón',fTip:'Una sílaba por cada cuadro lleno. Los grandes van con fuerza.',fNoBeat:'Elegí un beat para que el patrón siga el tempo.',fPlay:'Dale play al beat y seguí la luz.',ctxOk:'Listo, quedó como contexto',lineOk:'Sumado a tu letra',noPad:'Abrí una sección de tu letra primero'},
+en:{lab:'Creative lab',sub:'Tools to unlock your lyrics',tabs:['Roulette','Rhymes','Punchlines','Openers','Challenges','Flow'],spin:'Spin',useCtx:'Use as context',story:'Your story',rows:['Through the eyes of','Where','When','An object','The twist'],lockT:'Tap a row to lock it and spin the rest',rhPh:'Type a word…',rhGo:'Search',rhPerf:'Perfect rhymes',rhAson:'Near rhymes',rhNone:'No rhymes found for that word. Try another.',rhTip:'Tap a rhyme to add it to your lyrics.',rhLast:'Last word of your lyrics',rhMore:'Shuffle',pTech:'Technique',pWord:'Trigger word',pEx:'Example',pNew:'New technique',pWordNew:'New word',aOpen:'First bar',aHook:'Hook',aNew:'Another',aUse:'Add to lyrics',cNew:'Another challenge',cGo:'Start',cStop:'Stop',cDone:'Time! Read what you wrote out loud.',fBpm:'BPM',fBar:'1 bar',fSyl:'syllables per bar',fNew:'Another pattern',fTip:'One syllable per filled box. Big ones hit hard.',fNoBeat:'Pick a beat so the pattern follows the tempo.',fPlay:'Press play on the beat and follow the light.',ctxOk:'Done, it\'s now your context',lineOk:'Added to your lyrics',noPad:'Open a lyrics section first'},
+pt:{lab:'Laboratório criativo',sub:'Ferramentas para destravar sua letra',tabs:['Roleta','Rimas','Punchlines','Aberturas','Desafios','Flow'],spin:'Girar',useCtx:'Usar como contexto',story:'Sua história',rows:['Pelos olhos de','Onde','Quando','Um objeto','A virada'],lockT:'Toque numa linha para fixá-la e girar o resto',rhPh:'Digite uma palavra…',rhGo:'Buscar',rhPerf:'Rimas perfeitas',rhAson:'Rimas próximas',rhNone:'Nenhuma rima encontrada. Tente outra.',rhTip:'Toque numa rima para adicioná-la à letra.',rhLast:'Última palavra da sua letra',rhMore:'Misturar',pTech:'Técnica',pWord:'Palavra-gatilho',pEx:'Exemplo',pNew:'Outra técnica',pWordNew:'Outra palavra',aOpen:'Primeira barra',aHook:'Refrão',aNew:'Outro',aUse:'Colar na letra',cNew:'Outro desafio',cGo:'Começar',cStop:'Parar',cDone:'Tempo! Leia em voz alta o que escreveu.',fBpm:'BPM',fBar:'1 barra',fSyl:'sílabas por barra',fNew:'Outro padrão',fTip:'Uma sílaba por quadro cheio. Os grandes vão com força.',fNoBeat:'Escolha um beat para o padrão seguir o tempo.',fPlay:'Dê play no beat e siga a luz.',ctxOk:'Pronto, virou seu contexto',lineOk:'Adicionado à letra',noPad:'Abra uma seção da letra primeiro'},
+fr:{lab:'Labo créatif',sub:'Des outils pour débloquer ton texte',tabs:['Roulette','Rimes','Punchlines','Ouvertures','Défis','Flow'],spin:'Lancer',useCtx:'Utiliser comme contexte',story:'Ton histoire',rows:['À travers les yeux de','Où','Quand','Un objet','Le twist'],lockT:'Touche une ligne pour la bloquer et relancer le reste',rhPh:'Écris un mot…',rhGo:'Chercher',rhPerf:'Rimes parfaites',rhAson:'Rimes proches',rhNone:'Aucune rime trouvée. Essaie un autre mot.',rhTip:'Touche une rime pour l\'ajouter au texte.',rhLast:'Dernier mot de ton texte',rhMore:'Mélanger',pTech:'Technique',pWord:'Mot déclencheur',pEx:'Exemple',pNew:'Autre technique',pWordNew:'Autre mot',aOpen:'Première mesure',aHook:'Refrain',aNew:'Autre',aUse:'Coller dans le texte',cNew:'Autre défi',cGo:'Lancer',cStop:'Arrêter',cDone:'Temps écoulé ! Lis ton texte à voix haute.',fBpm:'BPM',fBar:'1 mesure',fSyl:'syllabes par mesure',fNew:'Autre motif',fTip:'Une syllabe par case pleine. Les grandes cases frappent fort.',fNoBeat:'Choisis un beat pour que le motif suive le tempo.',fPlay:'Lance le beat et suis la lumière.',ctxOk:'C\'est fait, c\'est ton contexte',lineOk:'Ajouté au texte',noPad:'Ouvre d\'abord une section du texte'},
+it:{lab:'Laboratorio creativo',sub:'Strumenti per sbloccare il testo',tabs:['Roulette','Rime','Punchline','Attacchi','Sfide','Flow'],spin:'Gira',useCtx:'Usa come contesto',story:'La tua storia',rows:['Con gli occhi di','Dove','Quando','Un oggetto','La svolta'],lockT:'Tocca una riga per bloccarla e girare il resto',rhPh:'Scrivi una parola…',rhGo:'Cerca',rhPerf:'Rime perfette',rhAson:'Rime vicine',rhNone:'Nessuna rima trovata. Prova un\'altra parola.',rhTip:'Tocca una rima per aggiungerla al testo.',rhLast:'Ultima parola del testo',rhMore:'Mescola',pTech:'Tecnica',pWord:'Parola chiave',pEx:'Esempio',pNew:'Altra tecnica',pWordNew:'Altra parola',aOpen:'Prima barra',aHook:'Ritornello',aNew:'Un altro',aUse:'Incolla nel testo',cNew:'Altra sfida',cGo:'Inizia',cStop:'Ferma',cDone:'Tempo! Leggi ad alta voce quello che hai scritto.',fBpm:'BPM',fBar:'1 battuta',fSyl:'sillabe per battuta',fNew:'Altro schema',fTip:'Una sillaba per ogni casella piena. Quelle grandi vanno forti.',fNoBeat:'Scegli un beat perché lo schema segua il tempo.',fPlay:'Fai partire il beat e segui la luce.',ctxOk:'Fatto, ora è il tuo contesto',lineOk:'Aggiunto al testo',noPad:'Apri prima una sezione del testo'},
+de:{lab:'Kreativ-Labor',sub:'Tools gegen Schreibblockaden',tabs:['Roulette','Reime','Punchlines','Einstiege','Challenges','Flow'],spin:'Drehen',useCtx:'Als Kontext nutzen',story:'Deine Story',rows:['Aus der Sicht von','Wo','Wann','Ein Gegenstand','Die Wendung'],lockT:'Tippe auf eine Zeile, um sie festzuhalten, und dreh den Rest',rhPh:'Wort eingeben…',rhGo:'Suchen',rhPerf:'Reine Reime',rhAson:'Ähnliche Reime',rhNone:'Keine Reime gefunden. Versuch ein anderes Wort.',rhTip:'Tippe auf einen Reim, um ihn einzufügen.',rhLast:'Letztes Wort deines Texts',rhMore:'Mischen',pTech:'Technik',pWord:'Trigger-Wort',pEx:'Beispiel',pNew:'Andere Technik',pWordNew:'Anderes Wort',aOpen:'Erste Zeile',aHook:'Hook',aNew:'Noch einer',aUse:'In den Text einfügen',cNew:'Andere Challenge',cGo:'Start',cStop:'Stopp',cDone:'Zeit um! Lies laut vor, was du geschrieben hast.',fBpm:'BPM',fBar:'1 Takt',fSyl:'Silben pro Takt',fNew:'Anderes Muster',fTip:'Eine Silbe pro gefülltem Kästchen. Große Kästchen betonen.',fNoBeat:'Wähl einen Beat, damit das Muster dem Tempo folgt.',fPlay:'Starte den Beat und folge dem Licht.',ctxOk:'Fertig, das ist jetzt dein Kontext',lineOk:'Zum Text hinzugefügt',noPad:'Öffne zuerst einen Textabschnitt'}
+};
+
+const LABR=(()=>{
+const V='aeiouáéíóú',SG='aeoáéóíú';
+function esParts(w){
+  let s=(w||'').toLowerCase().normalize('NFC').replace(/[^a-záéíóúüñ]/g,'');if(!s)return null;
+  s=s.replace(/^h/,'').replace(/qu(?=[eiéí])/g,'k').replace(/gu(?=[eiéí])/g,'g').replace(/ü/g,'u').replace(/y$/,'i').replace(/ch/g,'X').replace(/h/g,'');
+  const nuc=[];let i=0;
+  while(i<s.length){if(V.includes(s[i])){let j=i+1;while(j<s.length&&V.includes(s[j])){if(SG.includes(s[j-1])&&SG.includes(s[j]))break;j++;}nuc.push([i,j]);i=j;}else i++;}
+  if(!nuc.length)return null;
+  let k=nuc.findIndex(([a,b])=>/[áéíóú]/.test(s.slice(a,b)));
+  if(k<0)k=(/[aeiouns]$/.test(s)&&nuc.length>1)?nuc.length-2:nuc.length-1;
+  const [a,b]=nuc[k],seg=s.slice(a,b);let off=seg.search(/[áéíóú]/);if(off<0)off=seg.search(/[aeo]/);if(off<0)off=seg.length-1;
+  const plain=x=>x.replace(/[áéíóú]/g,c=>'aeiou'['áéíóú'.indexOf(c)]);
+  const main=x=>{x=plain(x);const m=x.match(/[aeo]/);return m?m[0]:x[x.length-1];};
+  let tail=plain(s.slice(a+off)).replace(/v/g,'b').replace(/z/g,'s').replace(/c(?=[ei])/g,'s').replace(/ll/g,'y').replace(/c/g,'k');
+  const vow=[plain(seg[off])];for(let q=k+1;q<nuc.length;q++)vow.push(main(s.slice(nuc[q][0],nuc[q][1])));
+  const as=vow.length>2?vow[0]+vow[vow.length-1]+vow.length:vow.join('')+vow.length;
+  return {t:tail,a:as};
+}
+const EX={love:'uv',height:'Yt',rewind:'Ynd',unwind:'Ynd',mourn:'orn',above:'uv',glove:'uv',dove:'uv',of:'uv',move:'Uv',prove:'Uv',groove:'Uv',come:'um',some:'um',done:'un',one:'un',none:'un',gone:'on',give:'iv',live:'iv',have:'av',were:'er',where:'Er',there:'Er',their:'Er',are:'ar',sure:'Or',door:'Or',floor:'Or',poor:'Or',four:'Or',pour:'Or',your:'Or',tour:'Or',more:'Or',though:'O',although:'O',tough:'uf',enough:'uf',rough:'uf',through:'U',blood:'ud',flood:'ud',friend:'end',said:'ed',heart:'art',word:'erd',world:'erld',work:'erk',worse:'ers',worth:'erth',bear:'Er',wear:'Er',swear:'Er',heard:'erd',earth:'erth',learn:'ern',earn:'ern',again:'en',eye:'Y',buy:'Y',guy:'Y',bye:'Y',goodbye:'Y',choir:'Yr',liar:'Yr',buyer:'Yr',flyer:'Yr',prior:'Yr',fire:'Yr',higher:'Yr',desire:'Yr',wire:'Yr',tire:'Yr',entire:'Yr',inspire:'Yr',retire:'Yr',empire:'Yr',lose:'Uz',choose:'Uz',news:'Uz',blues:'Uz',shoes:'Uz',cruise:'Uz',bruise:'Uz',use:'Uz',fuse:'Uz',amuse:'Uz',refuse:'Uz',confuse:'Uz',abuse:'Uz',truth:'Uth',youth:'Uth',booth:'Uth',tooth:'Uth',smooth:'Uth',proof:'Uf',roof:'Uf',rooftop:'op',soul:'Ol',whole:'Ol',goal:'Ol',role:'Ol',control:'Ol',patrol:'Ol',console:'Ol',stroll:'Ol',hole:'Ol',pole:'Ol',toll:'Ol',rolled:'Old',known:'On',own:'On',grown:'On',shown:'On',blown:'On',bow:'O',row:'O',low:'O',snow:'O',crow:'O',show:'O',know:'O',slow:'O',grow:'O',glow:'O',throw:'O',below:'O',tomorrow:'O',sorrow:'O',borrow:'O',pro:'O',go:'O',radio:'O',studio:'O',ego:'O',echo:'O',hero:'O',zero:'O',ghetto:'O',stereo:'O',toe:'O',flow:'O',walk:'ok',talk:'ok',chalk:'ok',stalk:'ok',hawk:'ok',balk:'ok',war:'Or',mic:'Yk',sky:'Y',fly:'Y',why:'Y',try:'Y',cry:'Y',supply:'Y',reply:'Y',deny:'Y',rely:'Y',alibi:'Y',lullaby:'Y',butterfly:'Y',high:'Y',die:'Y',lie:'Y',ballet:'A',okay:'A',survey:'A',hooray:'A',they:'A',grey:'A',decay:'A',betray:'A',delay:'A',display:'A',quite:'Yt',despite:'Yt',polite:'Yt',build:'ild',built:'ilt',island:'Ylend',mustache:'ash',plaque:'ak',champagne:'An',campaign:'An',sign:'Yn',design:'Yn',resign:'Yn',paradigm:'Ym',climb:'Ym',prime:'Ym',dead:'ed',head:'ed',read:'Ed',bread:'ed',lead:'Ed',dread:'ed',great:'At',break:'Ak',steak:'Ak',heartbreak:'Ak',ocean:'Oshen',people:'Epel',money:'E',honey:'E',funny:'E',sunny:'E',bunny:'E',hardcore:'Or',before:'Or',galore:'Or',explore:'Or',ignore:'Or',adore:'Or',therefore:'Or',core:'Or',store:'Or',roar:'Or',shore:'Or',score:'Or',bore:'Or',alive:'Yv',drive:'Yv',five:'Yv',thrive:'Yv',arrive:'Yv',survive:'Yv',dive:'Yv',strive:'Yv',hive:'Yv'};
+function enParts(w){
+  const o=(w||'').toLowerCase().replace(/[^a-z']/g,'').replace(/'/g,'');if(!o)return null;
+  let k=EX[o];
+  if(!k){let s=o;
+    s=s.replace(/qu/g,'kw').replace(/gu(?=[aeiouy])/g,'g').replace(/([aeiou])ce$/,'$1se').replace(/([^w])ind$/,'$1Ynd').replace(/old$/,'Old').replace(/aste$/,'Ast').replace(/y([^aeiou])e$/,'Y$1').replace(/([^aeiou])le$/,'$1el').replace(/([^aeiouy][^aeiouy])e$/,'$1');s=s.replace(/ph/g,'f').replace(/ck/g,'k').replace(/igh/g,'Y').replace(/ie$/,'Y').replace(/ue$/,'U');
+    s=s.replace(/([aeiou])([^aeiouAEYOU])e$/,(m,v,c)=>({a:'A',e:'E',i:'Y',o:'O',u:'U'}[v])+c);
+    s=s.replace(/ee|ea|ie/g,'E').replace(/ai|ay|ei/g,'A').replace(/oo|ew|ue|ui/g,'U').replace(/oa|oe/g,'O').replace(/ow(?=n|$)/g,'au').replace(/ou/g,'au').replace(/oy|oi/g,'oy');
+    s=s.replace(/([^aeiouAEYOU])y$/,(m,c)=>/[aeiouAEYOU]/.test(s.slice(0,-1))?c+'E':c+'Y');
+    s=s.replace(/ey$/,'E');
+    s=s.replace(/[eiu]r(?=[^aeiouAEYOU]*$)/,'er');
+    const m=s.match(/(?:er|[aeiouAEYOU]+)[^aeiouAEYOU]*$/);k=m?m[0]:s;
+    k=k.replace(/c$/,'k').replace(/([^aeiouAEYOU])\1/g,'$1');}
+  const vm=k.match(/^(er|[aeiouAEYOU]+)/);return {t:k,a:(vm?vm[0]:k)+'|'};
+}
+function find(lang,word,bank){
+  const P=lang==='es'?esParts:enParts;const me=P(word);if(!me)return {perf:[],near:[]};
+  const lw=(word||'').toLowerCase();const perf=[],near=[];
+  bank.forEach(b=>{if(b.toLowerCase()===lw)return;const p=P(b);if(!p)return;if(p.t===me.t)perf.push(b);else if(p.a===me.a)near.push(b);});
+  return {perf,near};
+}
+return {find,esParts,enParts};
+})();
+
+(()=>{
+const th=document.getElementById('s-theme');if(!th||document.getElementById('lab'))return;
+const lg=()=>{const l=(document.documentElement.lang||(typeof L!=='undefined'?L:'es')).slice(0,2);return LABU[l]?l:'en';};
+const U=()=>LABU[lg()];
+const C=()=>LABC[lg()==='es'?'es':'en'];
+const hasRh=()=>lg()==='es'||lg()==='en';
+const rnd=n=>Math.floor(Math.random()*n);
+const pickI=(n,avoid)=>{if(n<2)return 0;let i;do{i=rnd(n);}while(i===avoid);return i;};
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=rnd(i+1);[a[i],a[j]]=[a[j],a[i]];}return a;};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const say=m=>{try{toast(m);}catch(e){}};
+const ICO={
+ r:'<path d="M12 3a9 9 0 1 0 9 9"/><path d="M12 7v5l3 2"/><path d="M21 3v6h-6"/>',
+ h:'<path d="M4 7h10M4 12h7M4 17h10"/><path d="M17 9l3 3-3 3"/>',
+ p:'<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>',
+ o:'<path d="M5 5h14v10H8l-3 3z"/><path d="M9 9h6M9 12h4"/>',
+ c:'<circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2M10 2h4"/>',
+ f:'<path d="M3 12h2l2-5 3 10 3-14 3 12 2-3h3"/>'};
+const svg=k=>'<svg viewBox="0 0 24 24" aria-hidden="true">'+ICO[k]+'</svg>';
+const KEYS=['r','h','p','o','c','f'];
+let tab=0;try{tab=Math.min(5,Math.max(0,parseInt(localStorage.getItem('atmos_lab_tab')||'0',10)||0));}catch(e){}
+const box=document.createElement('div');box.id='lab';
+box.innerHTML='<div class="lbh"><span class="lbi">'+svg('p')+'</span><div><b class="lbt"></b><small class="lbs"></small></div></div><div class="ltabs" role="tablist"></div><div class="lpans"></div>';
+th.appendChild(box);
+const tabs=box.querySelector('.ltabs'),pans=box.querySelector('.lpans');
+KEYS.forEach((k,i)=>{const b=document.createElement('button');b.type='button';b.className='ltab';b.setAttribute('role','tab');b.dataset.t=i;b.innerHTML=svg(k)+'<span></span>';b.onclick=()=>show(i);tabs.appendChild(b);
+  const p=document.createElement('div');p.className='lpan';p.dataset.p=i;p.hidden=true;pans.appendChild(p);});
+const P=i=>pans.children[i];
+
+/* ---------- pegar en la letra ---------- */
+function addLines(txt){let p=null;try{p=curTA();}catch(e){}
+  if(!p){say(U().noPad);return false;}
+  const v=p.value,lines=txt.split(' / ').join('\n');const sep=v&&!/\n$/.test(v)?'\n':'';
+  p.value=v+sep+lines;try{secs[act].x=p.value;fit(p);save();stat();renderCount(act);}catch(e){}
+  p.classList.add('labhit');setTimeout(()=>p.classList.remove('labhit'),600);say(U().lineOk);return true;}
+function addWord(w){try{insert(w);}catch(e){say(U().noPad);}}
+
+/* ---------- 0 · Ruleta ---------- */
+const RK=['eyes','where','when','obj','twist'];
+let rv=RK.map(k=>rnd(LABC.es[k].length)),rlock=[0,0,0,0,0],spinning=false;
+function rStory(){const c=C();return c.story(RK.map((k,i)=>c[k][rv[i]]));}
+function rBuild(){const p=P(0),u=U(),c=C();
+  p.innerHTML='<div class="rl">'+RK.map((k,i)=>'<button type="button" class="rrow'+(rlock[i]?' lk':'')+'" data-r="'+i+'"><small>'+esc(u.rows[i])+'</small><span class="rv">'+esc(c[k][rv[i]])+'</span><i class="rlk" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0'+(rlock[i]?'v4':'')+'"/></svg></i></button>').join('')+'</div>'
+   +'<div class="rst"><small>'+esc(u.story)+'</small><p>'+esc(rStory())+'</p></div>'
+   +'<p class="lhint">'+esc(u.lockT)+'</p>'
+   +'<div class="lrow"><button type="button" class="lb main" data-a="spin">'+svg('r')+esc(u.spin)+'</button><button type="button" class="lb" data-a="use">'+esc(u.useCtx)+'</button></div>';
+  p.querySelectorAll('.rrow').forEach(b=>b.onclick=()=>{if(spinning)return;const i=+b.dataset.r;rlock[i]=rlock[i]?0:1;rBuild();});
+  p.querySelector('[data-a=spin]').onclick=rSpin;
+  p.querySelector('[data-a=use]').onclick=()=>{const t=document.getElementById('ctx');if(!t)return;t.value=rStory();t.dispatchEvent(new Event('input',{bubbles:true}));say(U().ctxOk);};}
+function rSpin(){if(spinning)return;const p=P(0),c=C();const rows=[...p.querySelectorAll('.rrow')];if(rlock.every(Boolean)){rlock=[0,0,0,0,0];rBuild();return rSpin();}
+  spinning=true;p.classList.add('spin');let done=0,todo=0;
+  RK.forEach((k,i)=>{if(rlock[i])return;todo++;const el=rows[i].querySelector('.rv');rows[i].classList.add('go');const n=c[k].length;const end=Date.now()+420+i*170;
+    const tick=()=>{if(Date.now()<end){el.textContent=c[k][rnd(n)];setTimeout(tick,55);}else{rv[i]=pickI(n,rv[i]);el.textContent=c[k][rv[i]];rows[i].classList.remove('go');rows[i].classList.add('land');setTimeout(()=>rows[i].classList.remove('land'),350);
+      if(++done===todo){spinning=false;p.classList.remove('spin');const s=p.querySelector('.rst p');s.textContent=rStory();s.parentElement.classList.remove('pop');void s.offsetWidth;s.parentElement.classList.add('pop');}}};tick();});}
+
+/* ---------- 1 · Rimas ---------- */
+let rhQ='',rhSeed=0;
+function lastWord(){let t='';try{const p=curTA();t=(p&&p.value)||'';if(!t&&Array.isArray(secs))t=secs.map(s=>s.x||'').join('\n');}catch(e){}
+  const m=t.trim().match(/([A-Za-zÁÉÍÓÚÜÑáéíóúüñ']+)[^A-Za-zÁÉÍÓÚÜÑáéíóúüñ']*$/);return m?m[1]:'';}
+function rhBuild(){const p=P(1),u=U();const lw=lastWord();
+  p.innerHTML='<form class="rhin"><input type="search" enterkeyhint="search" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="40"><button type="submit" class="lb main">'+esc(u.rhGo)+'</button></form>'
+   +(lw?'<button type="button" class="rhlast">'+svg('h')+'<span>'+esc(u.rhLast)+': <b>'+esc(lw)+'</b></span></button>':'')
+   +'<div class="rhout"></div>';
+  const inp=p.querySelector('input');inp.placeholder=u.rhPh;inp.value=rhQ;
+  p.querySelector('form').onsubmit=e=>{e.preventDefault();rhQ=inp.value.trim();rhSeed=0;rhRun();inp.blur();};
+  const lb=p.querySelector('.rhlast');if(lb)lb.onclick=()=>{rhQ=lw;inp.value=lw;rhSeed=0;rhRun();};
+  rhRun();}
+function rhRun(){const p=P(1),u=U(),o=p.querySelector('.rhout');if(!o)return;
+  const w=(rhQ.split(/\s+/).filter(Boolean).pop()||'');if(!w){o.innerHTML='<p class="lhint">'+esc(u.rhTip)+'</p>';return;}
+  const r=LABR.find(lg()==='es'?'es':'en',w,C().rb);
+  if(!r.perf.length&&!r.near.length){o.innerHTML='<p class="lempty">'+esc(u.rhNone)+'</p>';return;}
+  const grp=(lab,arr,cls)=>arr.length?'<div class="rhg '+cls+'"><small>'+esc(lab)+' <em>'+arr.length+'</em></small><div class="rhc">'+shuf(arr).slice(0,cls==='pf'?36:24).map(x=>'<button type="button" class="rch">'+esc(x)+'</button>').join('')+'</div></div>':'';
+  o.innerHTML='<p class="lhint">'+esc(u.rhTip)+'</p>'+grp(u.rhPerf,r.perf,'pf')+grp(u.rhAson,r.near,'as')+((r.perf.length>36||r.near.length>24)?'<button type="button" class="lb sm" data-a="mix">'+svg('r')+esc(u.rhMore)+'</button>':'');
+  o.querySelectorAll('.rch').forEach(b=>b.onclick=()=>{addWord(b.textContent);b.classList.add('hit');setTimeout(()=>b.classList.remove('hit'),400);});
+  const mx=o.querySelector('[data-a=mix]');if(mx)mx.onclick=rhRun;}
+
+/* ---------- 2 · Punchlines ---------- */
+let pt=rnd(LABC.es.tech.length),pw=rnd(LABC.es.words.length);
+function pBuild(){const p=P(2),u=U(),c=C();const t=c.tech[pt%c.tech.length],w=c.words[pw%c.words.length];
+  p.innerHTML='<div class="pcard"><small>'+esc(u.pTech)+' · '+String(pt%c.tech.length+1).padStart(2,'0')+'/'+c.tech.length+'</small><h4>'+esc(t[0])+'</h4><p>'+esc(t[1])+'</p><blockquote><small>'+esc(u.pEx)+'</small>«'+esc(t[2])+'»</blockquote></div>'
+   +'<div class="pword"><small>'+esc(u.pWord)+'</small><button type="button" class="pw">'+esc(w)+'</button></div>'
+   +'<div class="lrow"><button type="button" class="lb main" data-a="t">'+svg('p')+esc(u.pNew)+'</button><button type="button" class="lb" data-a="w">'+svg('r')+esc(u.pWordNew)+'</button></div>';
+  p.querySelector('[data-a=t]').onclick=()=>{pt=pickI(c.tech.length,pt%c.tech.length);pBuild();pop(p.querySelector('.pcard'));};
+  p.querySelector('[data-a=w]').onclick=()=>{pw=pickI(c.words.length,pw%c.words.length);pBuild();pop(p.querySelector('.pword'));};
+  p.querySelector('.pw').onclick=()=>addWord(w);}
+const pop=el=>{if(!el)return;el.classList.remove('pop');void el.offsetWidth;el.classList.add('pop');};
+
+/* ---------- 3 · Arranques ---------- */
+let am=0,ai=[rnd(40),rnd(20)];
+function aBuild(){const p=P(3),u=U(),c=C();const list=am?c.hook:c.open;const i=ai[am]%list.length;const txt=list[i];
+  p.innerHTML='<div class="seg"><button type="button" data-m="0"'+(am?'':' class="on"')+'>'+esc(u.aOpen)+'</button><button type="button" data-m="1"'+(am?' class="on"':'')+'>'+esc(u.aHook)+'</button></div>'
+   +'<div class="aq"><span class="aqm">“</span><p>'+txt.split(' / ').map(esc).join('<br>')+'</p><small>'+String(i+1).padStart(2,'0')+' / '+list.length+'</small></div>'
+   +'<div class="lrow"><button type="button" class="lb main" data-a="n">'+svg('r')+esc(u.aNew)+'</button><button type="button" class="lb" data-a="u">'+svg('o')+esc(u.aUse)+'</button></div>';
+  p.querySelectorAll('.seg button').forEach(b=>b.onclick=()=>{am=+b.dataset.m;aBuild();pop(P(3).querySelector('.aq'));});
+  p.querySelector('[data-a=n]').onclick=()=>{ai[am]=pickI(list.length,i);aBuild();pop(P(3).querySelector('.aq'));};
+  p.querySelector('[data-a=u]').onclick=()=>addLines(txt);}
+
+/* ---------- 4 · Retos ---------- */
+let ci2=rnd(30),cw=[0,0,0],cT=180,cLeft=0,cEnd=0,cRaf=0;
+function cWords(){const n=C().words.length;const s=new Set();while(s.size<3)s.add(rnd(n));cw=[...s];}
+cWords();
+function cText(){const c=C();const w=c.words;return c.ch[ci2%c.ch.length].replace('{w1}',w[cw[0]%w.length]).replace('{w2}',w[cw[1]%w.length]).replace('{w3}',w[cw[2]%w.length]);}
+const fmt=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');
+function cBuild(){const p=P(4),u=U();const run=cEnd>0;
+  p.innerHTML='<div class="ccard"><small>'+svg('c')+String(ci2%C().ch.length+1).padStart(2,'0')+' / '+C().ch.length+'</small><p>'+esc(cText())+'</p></div>'
+   +'<div class="ctim"><div class="cring"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" class="bg"/><circle cx="60" cy="60" r="52" class="fg"/></svg><b class="cclk">'+fmt(run?cLeft:cT)+'</b></div>'
+   +'<div class="cside"><div class="cdur">'+[60,180,300].map(s=>'<button type="button" data-s="'+s+'"'+(s===cT?' class="on"':'')+(run?' disabled':'')+'>'+fmt(s)+'</button>').join('')+'</div>'
+   +'<button type="button" class="lb '+(run?'stop':'main')+'" data-a="go">'+esc(run?u.cStop:u.cGo)+'</button></div></div>'
+   +'<div class="lrow one"><button type="button" class="lb" data-a="n"'+(run?' disabled':'')+'>'+svg('r')+esc(u.cNew)+'</button></div>';
+  p.querySelectorAll('.cdur button').forEach(b=>b.onclick=()=>{cT=+b.dataset.s;cBuild();});
+  p.querySelector('[data-a=n]').onclick=()=>{ci2=pickI(C().ch.length,ci2%C().ch.length);cWords();cBuild();pop(P(4).querySelector('.ccard'));};
+  p.querySelector('[data-a=go]').onclick=()=>{if(cEnd){cStop();}else{cEnd=Date.now()+cT*1000;cLeft=cT;cBuild();cTick();}};
+  cRing();}
+function cRing(){const fg=P(4).querySelector('.cring .fg');if(!fg)return;const C2=2*Math.PI*52;fg.style.strokeDasharray=C2;fg.style.strokeDashoffset=cEnd?C2*(1-cLeft/cT):0;}
+function cTick(){cancelAnimationFrame(cRaf);if(!cEnd)return;cLeft=Math.max(0,(cEnd-Date.now())/1000);const k=P(4).querySelector('.cclk');if(k)k.textContent=fmt(Math.ceil(cLeft));cRing();
+  if(cLeft<=0){cEnd=0;cBuild();say(U().cDone);try{navigator.vibrate&&navigator.vibrate([120,80,120]);}catch(e){}const t=P(4).querySelector('.ctim');if(t){t.classList.add('done');setTimeout(()=>t.classList.remove('done'),1600);}return;}
+  cRaf=requestAnimationFrame(()=>setTimeout(cTick,200));}
+function cStop(){cEnd=0;cancelAnimationFrame(cRaf);cBuild();}
+
+/* ---------- 5 · Flow ---------- */
+let fi=0,fRaf=0,fStep=-1;
+function beatNow(){try{if(!started||!BEATS[cs]||!BEATS[cs][ci])return null;const b=BEATS[cs][ci];const a=(window.ANA_||{})[b[0]];return {name:b[1],bpm:a&&a[0]?a[0]:0};}catch(e){return null;}}
+function fBuild(){const p=P(5),u=U(),c=C();const pat=LABP[fi%LABP.length],nm=c.flow[fi%c.flow.length];const b=beatNow();const bpm=b&&b.bpm;const syl=(pat.match(/x/gi)||[]).length;
+  p.innerHTML='<div class="fst"><div><small>'+esc(u.fBpm)+'</small><b>'+(bpm||'—')+'</b></div><div><small>'+esc(u.fBar)+'</small><b>'+(bpm?(240/bpm).toFixed(2).replace('.',lg()==='en'?'.':',')+' s':'—')+'</b></div><div><small>'+esc(u.fSyl)+'</small><b>'+syl+'</b></div></div>'
+   +'<div class="fpat"><h4>'+esc(nm[0])+'</h4><p>'+esc(nm[1])+'</p><div class="fgrid">'+[...pat].map((ch,i)=>'<i class="'+(ch==='X'?'acc':ch==='x'?'syl':'rest')+(i%4===0?' q':'')+'"></i>').join('')+'</div><div class="fnum">'+[1,2,3,4].map(n=>'<span>'+n+'</span>').join('')+'</div></div>'
+   +'<p class="lhint fstat">'+esc(b?(playing?u.fPlay:u.fPlay):u.fNoBeat)+'</p><p class="lhint">'+esc(u.fTip)+'</p>'
+   +'<div class="lrow one"><button type="button" class="lb main" data-a="n">'+svg('f')+esc(u.fNew)+'</button></div>';
+  p.querySelector('[data-a=n]').onclick=()=>{fi=pickI(LABP.length,fi%LABP.length);fBuild();pop(P(5).querySelector('.fpat'));};
+  fStep=-1;fLoop();}
+function fLoop(){cancelAnimationFrame(fRaf);if(tab!==5||P(5).hidden||!box.isConnected)return;
+  const cells=P(5).querySelectorAll('.fgrid i');let st=-1;
+  try{const b=beatNow();if(b&&b.bpm&&playing&&ctx){const pos=ctx.currentTime-t0;if(pos>=0)st=Math.floor(pos*b.bpm/60*4)%16;}}catch(e){}
+  if(st!==fStep){if(fStep>=0&&cells[fStep])cells[fStep].classList.remove('now');if(st>=0&&cells[st])cells[st].classList.add('now');fStep=st;}
+  fRaf=requestAnimationFrame(fLoop);}
+
+/* ---------- tabs / idioma ---------- */
+const B=[rBuild,rhBuild,pBuild,aBuild,cBuild,fBuild];
+function show(i){if(i===1&&!hasRh())i=0;tab=i;try{localStorage.setItem('atmos_lab_tab',String(i));}catch(e){}
+  [...tabs.children].forEach((b,k)=>{b.classList.toggle('on',k===i);b.setAttribute('aria-selected',k===i?'true':'false');});
+  [...pans.children].forEach((p,k)=>p.hidden=k!==i);B[i]();
+  const tb=tabs.children[i];if(tb&&tabs.scrollWidth>tabs.clientWidth){const l=tb.offsetLeft-(tabs.clientWidth-tb.offsetWidth)/2;tabs.scrollTo({left:Math.max(0,l),behavior:'smooth'});}}
+function paint(){const u=U();box.querySelector('.lbt').textContent=u.lab;box.querySelector('.lbs').textContent=u.sub;
+  [...tabs.children].forEach((b,k)=>{b.querySelector('span').textContent=u.tabs[k];b.hidden=(k===1&&!hasRh());});
+  show(tab===1&&!hasRh()?0:tab);}
+window._labLang=paint;
+new MutationObserver(paint).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&tab===5)fLoop();});
+let lastBeat='';setInterval(()=>{if(tab!==5||P(5).hidden)return;const b=beatNow();const k=b?b.name+'|'+b.bpm:'';if(k!==lastBeat){lastBeat=k;fBuild();}else{const s=P(5).querySelector('.fstat');if(s)s.textContent=b?U().fPlay:U().fNoBeat;}if(!fRaf)fLoop();},1500);
+paint();
+})();
+
+/*LABJS-END*/
 </script>
 </body>
 </html>
