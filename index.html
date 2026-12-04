@@ -2230,6 +2230,11 @@ html.fsopen,html.fsopen body{overflow:hidden!important}
 #fss .fsdone[hidden]{display:none}
 @media(min-width:900px){#fss .fsin{padding-top:20px}#fss .fsstage{min-height:330px}}
 @media(max-height:700px){#fss .fsstage{min-height:190px}#fss .fsclock .tm b{font-size:32px}#fss .fstr .fpl{width:70px;height:70px}}
+#fss .fsbeat .pk em.fms{background:#ff2d2d;color:#fff}
+#fss .fssh .ls .fmsb{margin-left:6px;padding:3px 7px;border-radius:6px;background:#ff2d2d;color:#fff;font:400 12px/1 Anton,Impact,sans-serif;letter-spacing:1px}
+#fss .fssh .ls button.fms{background:linear-gradient(90deg,rgba(255,45,45,.16),#121212 70%)}
+#fss .fssh .bx>input,#fss .fssh .bx>.fsseg,#fss .fssh .bx>.hd{flex:none}
+#fss .fssh .ls{flex:1 1 auto;min-height:0}
 /*FSCSS-END*/
 </style>
 </head>
@@ -5310,7 +5315,8 @@ const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(
 const fmt=s=>{s=Math.max(0,Math.ceil(s));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0');};
 let FL=null;
 function flist(){const RI=window._RANKI||{};const out=[];['bb','tr'].forEach(g=>{(BEATS[g]||[]).forEach(x=>{out.push({slug:x[0],name:x[1],g});});});
-  out.sort((a,b)=>(RI[a.slug]??1e9)-(RI[b.slug]??1e9));FL=out;return out;}
+  const FM=s=>FSFMS.includes(s)?0:1;out.sort((a,b)=>FM(a.slug)-FM(b.slug)||(RI[a.slug]??1e9)-(RI[b.slug]??1e9));FL=out;return out;}
+const FSFMS=['joseo','sangre','juego'];const isFms=s=>FSFMS.includes(s);
 const gname=g=>g==='tr'?'Trap':'Boom Bap';
 const bpmOf=s=>{try{const A=window.ANA_;if(A&&A[s]&&A[s][0])return A[s][0];}catch(e){}return 90;};
 /* estado */
@@ -5359,15 +5365,15 @@ function labels(){if(!root)return;root.querySelectorAll('[data-k]').forEach(e=>e
   const lock=phase!=='idle';E.mode.classList.toggle('lock',lock);E.dur.classList.toggle('lock',lock);
   beatView();transport();renderTakes();if(phase==='idle')idleView();}
 function cur(){if(!FL)flist();return FL[idx]||FL[0];}
-function beatView(){const b=cur();if(!b)return;E.bn.textContent=b.name;E.bg.textContent=gname(b.g);root.style.setProperty('--bpm',bpmOf(b.slug));try{window._prefetch&&_prefetch(b.slug);}catch(e){}}
+function beatView(){const b=cur();if(!b)return;E.bn.textContent=b.name;E.bg.textContent=isFms(b.slug)?'FMS · '+gname(b.g):gname(b.g);E.bg.classList.toggle('fms',isFms(b.slug));root.style.setProperty('--bpm',bpmOf(b.slug));try{window._prefetch&&_prefetch(b.slug);}catch(e){}}
 function stepBeat(d){if(!FL)flist();idx=(idx+d+FL.length)%FL.length;changeBeat();}
 async function changeBeat(){beatView();if(phase==='run'||phase==='count'){const p=prev;try{const nb=await getBuf(cur().slug);buf=nb;stopBeat();if(phase==='count')startAligned(dropT(cur().slug,nb));else startBeat(dropT(cur().slug,nb));}catch(e){toast(u('loadErr'));}}else if(phase==='pause'){buf=null;pausePos=0;}}
 function openSheet(){if(!FL)flist();E.q.value='';E.sh.hidden=false;renderList();setTimeout(()=>{const on=E.ls.querySelector('.on');if(on)on.scrollIntoView({block:'center'});},30);}
 function renderList(){const q=(E.q.value||'').trim().toLowerCase(),g=E._g();E.ls.textContent='';
   FL.forEach((b,i)=>{if(g!=='all'&&b.g!==g)return;if(q&&!b.name.toLowerCase().includes(q))return;
     const r=document.createElement('button');r.type='button';if(i===idx)r.className='on';
-    const n=document.createElement('i');n.textContent=i+1;const t=document.createElement('b');t.textContent=b.name;r.append(n,t);
-    try{if(isFms(b.slug)){r.classList.add('fms');r.append(fmsTag(b.slug));}const h=typeof hotTag==='function'&&hotTag(b.slug);if(h)r.append(h);}catch(e){}
+    const n=document.createElement('i');n.textContent=i+1;const t=document.createElement('b');t.textContent=b.name;r.append(n,t);if(isFms(b.slug)){r.classList.add('fms');let f=null;try{f=typeof fmsTag==='function'&&fmsTag(b.slug);}catch(e){}if(!f){f=document.createElement('span');f.className='fmsb';f.textContent='FMS';}r.append(f);}
+    try{const h=typeof hotTag==='function'&&hotTag(b.slug);if(h)r.append(h);}catch(e){}
     const em=document.createElement('em');em.textContent=gname(b.g);r.append(em);
     r.onclick=()=>{idx=i;E.sh.hidden=true;changeBeat();};E.ls.appendChild(r);});}
 function idleView(){if(!root)return;E.w.className='fsword idle';E.w.textContent=phase==='done'?u('again'):u('ready');E.lb.textContent='';E.nx.textContent=u('readyS');E.wb.style.width='0';E.t.textContent=fmt(dur);E.t.classList.remove('low');E.rb.style.width='0';E.md.textContent=u(mode)+' · '+fmt(dur);}
