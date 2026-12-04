@@ -3192,6 +3192,10 @@ applyLang();
       try{
         const join=(arr,n)=>{const o=new Float32Array(n);let p=0;arr.forEach(x=>{for(let i=0;i<x.length&&p<n;i++)o[p++]=x[i]/32767;});return o;};
         const vl=join(VL,nS),vr=join(VR,nS);VL.length=VR.length=0;
+        /* nivel de voz automático: si el mic grabó bajo (ej. sin auriculares con cancelación de eco), se sube la voz */
+        try{const W=2048,lv=[];for(let i=0;i+W<=nS;i+=W){let q=0;for(let j=i;j<i+W;j+=2){const v=(vl[j]+vr[j])*.5;q+=v*v;}lv.push(Math.sqrt(q/(W/2)));}
+          const act=lv.filter(x=>x>.0025).sort((a,b)=>a-b);if(act.length>8){const p=act[Math.floor(act.length*.9)];const tgt=.16;let g=tgt/Math.max(1e-4,p);g=Math.min(16,g);
+            if(g>1.25){let pk=0;for(let i=0;i<nS;i++){const a=Math.abs(vl[i]),b=Math.abs(vr[i]);if(a>pk)pk=a;if(b>pk)pk=b;}g=Math.min(g,.98/Math.max(1e-4,pk)*2.2);if(g>1.25){for(let i=0;i<nS;i++){vl[i]*=g;vr[i]*=g;}}}}}catch(e){}
         let bufB=null,bStart=0;
         if(recBeat){const bid=BEATS[recBeat[0]][recBeat[1]][0];bufB=cache[bid]||await getBuf(bid).catch(()=>null);
           if(bufB){const ref=new Float32Array(Math.min(refN,refMax));let p=0;BR.forEach(x=>{for(let i=0;i<x.length&&p<ref.length;i++)ref[p++]=x[i];});
@@ -3498,7 +3502,7 @@ window.MIX={get:()=>S,
     r(n.dl.delayTime,Math.min(1.9,60/bpm()/2*1.5));r(n.fb.gain,.18+S.dly/100*.3);r(n.dg.gain,S.dly/100*.55);r(n.out.gain,db(S.vox));};
   upd();n.upd=upd;n.stop=()=>{try{src.disconnect(n.in);}catch(e){}Object.values(n).forEach(x=>{try{x&&x.disconnect&&x.disconnect();}catch(e){}});};
   return n;},
- constraints(){return {audio:Object.assign({echoCancellation:!!S.nohp,noiseSuppression:false,autoGainControl:false},S.dev?{deviceId:{exact:S.dev}}:{})};},
+ constraints(){return {audio:Object.assign({echoCancellation:!!S.nohp,noiseSuppression:false,autoGainControl:!!S.nohp},S.dev?{deviceId:{exact:S.dev}}:{})};},
  beatGain:()=>db(S.beat),lat:()=>S.lat/1000,live:null,beatNode:null,apply:()=>apply()};
 /* ventana */
 const L=k=>T(k);
@@ -4388,7 +4392,7 @@ async function recToggle(){if(erec){erec.finish();return;}
   let wantMon=!!(window.MIX&&MIX.get().mon);
   const hpE=await hpKnow();if(hpE!=='1')wantMon=false;
   window._edRecOn=true;if(window._monPre)_monPre.stop();window._edCinBpm=bpm();
-  let stream;try{stream=await getMic({audio:{echoCancellation:hpE!=='1',noiseSuppression:false,autoGainControl:false}});}catch(e){toast(rl(2));return;}
+  let stream;try{stream=await getMic({audio:{echoCancellation:hpE!=='1',noiseSuppression:false,autoGainControl:hpE!=='1'}});}catch(e){toast(rl(2));return;}
   if(eplay)stop();
   let mr;try{mr=new MediaRecorder(stream);}catch(e){stream.getTracks().forEach(x=>x.stop());toast(rl(2));return;}
   const chunks=[];mr.ondataavailable=e=>{if(e.data&&e.data.size)chunks.push(e.data);};
@@ -5407,7 +5411,7 @@ async function begin(withRec){if(busy)return;busy=true;
   E.md.textContent=u(mode)+' · '+fmt(dur);lockWake(true);transport();busy=false;loop();}
 let lastCd=0;
 function loop(){cancelAnimationFrame(raf);if(phase!=='count'&&phase!=='run')return;raf=requestAnimationFrame(loop);const now=ctx.currentTime;
-  if(rec){const dt=Math.max(0,Math.min(.25,now-lastT));recSec+=dt;try{rec.an.getFloatTimeDomainData(rec.td);let q=0;for(let i=0;i<rec.td.length;i++)q+=rec.td[i]*rec.td[i];if(Math.sqrt(q/rec.td.length)>.0178)rec.vsec+=dt;}catch(e){}E.rt.textContent=fmt(recSec).replace(/^(\d+):/,'$1:');}lastT=now;
+  if(rec){const dt=Math.max(0,Math.min(.25,now-lastT));recSec+=dt;try{rec.an.getFloatTimeDomainData(rec.td);let q=0;for(let i=0;i<rec.td.length;i++)q+=rec.td[i]*rec.td[i];const rm=Math.sqrt(q/rec.td.length),gn=rec.mg.gain.value/1.5;if(rm*gn>.0178)rec.vsec+=dt;if(rm>.002){rec.lv=rec.lv*.97+rm*.03;}const want=Math.max(1.5,Math.min(10,.09/Math.max(1e-4,rec.lv)*1.5));rec.mg.gain.setTargetAtTime(want,ctx.currentTime,.6);}catch(e){}E.rt.textContent=fmt(recSec).replace(/^(\d+):/,'$1:');}lastT=now;
   if(phase==='count'){const left=cdEnd-now;if(left<=0){phase='run';runFrom=cdEnd;E.cd.hidden=true;}else{const n=Math.min(3,Math.ceil(left));if(n!==lastCd){lastCd=n;const b=E.cd.querySelector('b');b.className='';b.textContent=n;void b.offsetWidth;b.className='pop';try{navigator.vibrate&&navigator.vibrate(30);}catch(e){}}return;}}
   const el=acc+(now-runFrom);if(el>=dur){finish();return;}
   E.t.textContent=fmt(dur-el);E.t.classList.toggle('low',dur-el<=5);E.rb.style.width=(el/dur*100)+'%';
@@ -5441,7 +5445,7 @@ async function startRec(){let stream;try{stream=await getMic({audio:{echoCancell
   const an=ctx.createAnalyser();an.fftSize=2048;ms.connect(an);dl.connect(dg);dg.connect(cp);ms.connect(mg);mg.connect(cp);cp.connect(dest);
   const types=['audio/mp4;codecs=mp4a.40.2','audio/mp4','audio/webm;codecs=opus','audio/webm','audio/ogg;codecs=opus'];const mt=types.find(t=>{try{return MediaRecorder.isTypeSupported(t);}catch(e){return false;}})||'';
   let mr;try{mr=new MediaRecorder(dest.stream,mt?{mimeType:mt,audioBitsPerSecond:160000}:undefined);}catch(e){try{mr=new MediaRecorder(dest.stream);}catch(e2){stream.getTracks().forEach(t=>t.stop());toast(u('micErr'));return false;}}
-  const r={stream,dest,dl,dg,ms,mg,cp,an,td:new Float32Array(2048),vsec:0,mr,chunks:[],beat:cur().name,mime:mt};
+  const r={stream,dest,dl,dg,ms,mg,cp,an,td:new Float32Array(2048),vsec:0,lv:.06,mr,chunks:[],beat:cur().name,mime:mt};
   mr.ondataavailable=e=>{if(e.data&&e.data.size)r.chunks.push(e.data);};
   mr.onstop=()=>{const type=(mr.mimeType||mt||'audio/webm').split(';')[0];const blob=new Blob(r.chunks,{type});
     [dl,dg,ms,mg,cp,an].forEach(n=>{try{n.disconnect();}catch(e){}});
