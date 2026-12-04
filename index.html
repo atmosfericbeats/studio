@@ -5346,7 +5346,7 @@ function labels(){if(!root)return;root.querySelectorAll('[data-k]').forEach(e=>e
 function cur(){if(!FL)flist();return FL[idx]||FL[0];}
 function beatView(){const b=cur();if(!b)return;E.bn.textContent=b.name;E.bg.textContent=gname(b.g);root.style.setProperty('--bpm',bpmOf(b.slug));try{window._prefetch&&_prefetch(b.slug);}catch(e){}}
 function stepBeat(d){if(!FL)flist();idx=(idx+d+FL.length)%FL.length;changeBeat();}
-async function changeBeat(){beatView();if(phase==='run'||phase==='count'){const p=prev;try{const nb=await getBuf(cur().slug);buf=nb;const o=0;stopBeat();startBeat(o);}catch(e){toast(u('loadErr'));}}else if(phase==='pause'){buf=null;pausePos=0;}}
+async function changeBeat(){beatView();if(phase==='run'||phase==='count'){const p=prev;try{const nb=await getBuf(cur().slug);buf=nb;stopBeat();if(phase==='count')startBeat(leadOf(nb),cdEnd);else startBeat(leadOf(nb));}catch(e){toast(u('loadErr'));}}else if(phase==='pause'){buf=null;pausePos=0;}}
 function openSheet(){if(!FL)flist();E.q.value='';E.sh.hidden=false;renderList();setTimeout(()=>{const on=E.ls.querySelector('.on');if(on)on.scrollIntoView({block:'center'});},30);}
 function renderList(){const q=(E.q.value||'').trim().toLowerCase(),g=E._g();E.ls.textContent='';
   FL.forEach((b,i)=>{if(g!=='all'&&b.g!==g)return;if(q&&!b.name.toLowerCase().includes(q))return;
@@ -5361,11 +5361,14 @@ function transport(){if(!root)return;const pl=phase==='run'||phase==='count';E.p
   const lock=phase!=='idle'&&phase!=='done';E.mode.classList.toggle('lock',lock);E.dur.classList.toggle('lock',lock);}
 /* audio */
 function ensureG(){if(!bG||bG.context!==ctx){bG=ctx.createGain();bG.connect(gain);}}
-function startBeat(off){ensureG();bG.gain.cancelScheduledValues(ctx.currentTime);bG.gain.setValueAtTime(1,ctx.currentTime);
+const LEAD=new WeakMap();function leadOf(b){if(!b)return 0;if(LEAD.has(b))return LEAD.get(b);const d=b.getChannelData(0),d2=b.numberOfChannels>1?b.getChannelData(1):d,n=Math.min(d.length,b.sampleRate*8|0);let i=0;for(;i<n;i++){if(Math.abs(d[i])>.03||Math.abs(d2[i])>.03)break;}const v=i>=n?0:Math.max(0,i/b.sampleRate-.008);LEAD.set(b,v);return v;}
+let TK=[];function ticks(){clearTicks();const now=ctx.currentTime;for(let k=0;k<3;k++){const t=cdEnd-3+k;if(t<now-.01)continue;try{const o=ctx.createOscillator(),g=ctx.createGain();o.type='sine';o.frequency.value=k===2?1320:880;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.35,t+.004);g.gain.exponentialRampToValueAtTime(.0005,t+.12);o.connect(g);g.connect(gain);o.start(t);o.stop(t+.14);TK.push(o);}catch(e){}}}
+function clearTicks(){TK.forEach(o=>{try{o.stop();}catch(e){}});TK=[];}
+function startBeat(off,when){ensureG();bG.gain.cancelScheduledValues(ctx.currentTime);bG.gain.setValueAtTime(1,ctx.currentTime);
   src=ctx.createBufferSource();src.buffer=buf;src.loop=true;src.connect(bG);if(rec)try{src.connect(rec.dl);}catch(e){}
-  const o=buf.duration?off%buf.duration:0;src.start(0,o);bStart=ctx.currentTime;bOff=o;}
+  const o=buf.duration?off%buf.duration:0;const w=Math.max(ctx.currentTime,when||0);src.start(w,o);bStart=w;bOff=o;}
 function stopBeat(){if(src){try{src.stop();}catch(e){}try{src.disconnect();}catch(e){}src=null;}}
-const beatPos=()=>buf?(ctx.currentTime-bStart+bOff)%buf.duration:0;
+const beatPos=()=>{if(!buf)return 0;const p=ctx.currentTime-bStart;return p<0?bOff:(p+bOff)%buf.duration;};
 function mkSched(){sched=[0];if(mode==='theme')return;let t=0;const iv=x=>mode==='hard'?5:mode==='inc'?(x<dur/3?10:x<dur*2/3?5:3):10;while(t<dur){t+=iv(t);sched.push(t);}}
 async function begin(withRec){if(busy)return;busy=true;
   try{if(typeof playing!=='undefined'&&playing&&typeof toggle==='function')toggle();}catch(e){}
@@ -5375,7 +5378,7 @@ async function begin(withRec){if(busy)return;busy=true;
   try{buf=await getBuf(cur().slug);}catch(e){busy=false;idleView();toast(u('loadErr'));return;}
   if(withRec&&!rec){const r=await startRec();if(!r){busy=false;idleView();return;}}
   mkSched();const W=(FSW[wlang()]||FSW.en).split(',').map(s=>s.trim()).filter(Boolean);wl=shuf([...new Set(W)]);const TH=FST[wlang()]||FST.en;theme=TH[Math.random()*TH.length|0];
-  wi=-1;acc=0;recSec=0;E.dn.hidden=true;E.w.textContent='';E.nx.textContent='';E.lb.textContent='';phase='count';startBeat(0);cdEnd=ctx.currentTime+3.2;E.cd.hidden=false;lastCd=0;lastT=ctx.currentTime;
+  wi=-1;acc=0;recSec=0;E.dn.hidden=true;E.w.textContent='';E.nx.textContent='';E.lb.textContent='';phase='count';cdEnd=ctx.currentTime+3.15;startBeat(leadOf(buf),cdEnd);ticks();E.cd.hidden=false;lastCd=0;lastT=ctx.currentTime;
   E.md.textContent=u(mode)+' · '+fmt(dur);lockWake(true);transport();busy=false;loop();}
 let lastCd=0;
 function loop(){cancelAnimationFrame(raf);if(phase!=='count'&&phase!=='run')return;raf=requestAnimationFrame(loop);const now=ctx.currentTime;
@@ -5389,10 +5392,10 @@ function loop(){cancelAnimationFrame(raf);if(phase!=='count'&&phase!=='run')retu
   const a=sched[k],b=Math.min(dur,sched[k+1]||dur);E.wb.style.width=Math.min(100,(el-a)/Math.max(.1,b-a)*100)+'%';}
 function show(w,th){E.w.className='fsword'+(th?' th':'');E.w.textContent=w;void E.w.offsetWidth;E.w.classList.add('slam');}
 function pause(){if(phase!=='run'&&phase!=='count')return;const now=ctx.currentTime;if(phase==='run')acc+=now-runFrom;else cdLeft=cdEnd-now;
-  pausePos=beatPos();stopBeat();prev=phase;phase='pause';cancelAnimationFrame(raf);if(rec&&rec.mr.state==='recording')try{rec.mr.pause();}catch(e){}transport();}
+  pausePos=beatPos();stopBeat();clearTicks();prev=phase;phase='pause';cancelAnimationFrame(raf);if(rec&&rec.mr.state==='recording')try{rec.mr.pause();}catch(e){}transport();}
 async function resume(){if(busy)return;busy=true;const ok=await ctxReady();if(!ok){busy=false;toast(u('stuck'));return;}
   if(!buf){try{buf=await getBuf(cur().slug);}catch(e){busy=false;toast(u('loadErr'));return;}}
-  startBeat(pausePos);const now=ctx.currentTime;if(prev==='count')cdEnd=now+cdLeft;else runFrom=now;phase=prev;lastT=now;
+  const now=ctx.currentTime;if(prev==='count'){cdEnd=now+cdLeft;startBeat(pausePos,cdEnd);ticks();}else{runFrom=now;startBeat(pausePos);}phase=prev;lastT=now;
   if(rec&&rec.mr.state==='paused')try{rec.mr.resume();}catch(e){}transport();busy=false;loop();}
 function onPlay(){if(phase==='run'||phase==='count')pause();else if(phase==='pause')resume();else begin(false);}
 async function onRec(){if(busy)return;if(rec){stopRec();transport();return;}
@@ -5402,7 +5405,7 @@ function finish(){phase='done';cancelAnimationFrame(raf);E.t.textContent='0:00';
   const b=E.dn.querySelector('b');b.textContent=u('time');E.dn.hidden=false;try{navigator.vibrate&&navigator.vibrate([60,40,60]);}catch(e){}
   try{const t=ctx.currentTime;bG.gain.setValueAtTime(1,t);bG.gain.linearRampToValueAtTime(0,t+1.6);}catch(e){}
   setTimeout(()=>{stopBeat();if(rec)stopRec();if(phase==='done'){E.dn.hidden=true;idleView();}transport();lockWake(false);},1700);transport();}
-function stopAll(){cancelAnimationFrame(raf);stopBeat();if(rec)stopRec();phase='idle';E.cd.hidden=true;E.dn.hidden=true;idleView();transport();lockWake(false);}
+function stopAll(){cancelAnimationFrame(raf);stopBeat();clearTicks();if(rec)stopRec();phase='idle';E.cd.hidden=true;E.dn.hidden=true;idleView();transport();lockWake(false);}
 async function startRec(){let stream;try{stream=await getMic({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true}});}catch(e){toast(u('micErr'));return false;}
   if(!window.MediaRecorder){stream.getTracks().forEach(t=>t.stop());toast(u('micErr'));return false;}
   try{await ctxReady();}catch(e){}
