@@ -3168,6 +3168,7 @@ applyLang();
   async function startRec(){
     if(!navigator.mediaDevices){toast(T('voxNoMic'));return;}
     if(window._monPre)_monPre.stop();
+    try{const hp=window.hpKnow?await hpKnow():'0';const S0=MIX.get();S0.nohp=hp!=='1';if(S0.nohp)S0.mon=false;try{localStorage.setItem('atmos_mix',JSON.stringify(S0));}catch(e){}}catch(e){}
     try{stream=await getMic(MIX.constraints());}
     catch(e){toast(T('voxNoMic'));return;}
     stopTake();await ctxReady();
@@ -3471,7 +3472,7 @@ const PRE={natural:{hp:60,comp:20,pres:0,air:0,rev:5,dly:0},studio:{hp:90,comp:5
 const DEF=Object.assign({preset:'studio',dev:'',vin:0,beat:-4,vox:0,lat:0,mon:false},PRE.studio);
 let S=Object.assign({},DEF);try{Object.assign(S,JSON.parse(localStorage.getItem(KEY)||'{}'));}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}};
-try{localStorage.setItem('atmos_mon2','1');if(!localStorage.getItem('atmos_mon3')){S.mon=false;save();localStorage.setItem('atmos_mon3','1');}}catch(e){}
+try{localStorage.setItem('atmos_mon2','1');if(!localStorage.getItem('atmos_mon3')){S.mon=false;save();localStorage.setItem('atmos_mon3','1');}if(!localStorage.getItem('atmos_nohp1')){S.nohp=!S.mon;save();localStorage.setItem('atmos_nohp1','1');}}catch(e){}
 const db=v=>Math.pow(10,v/20);
 let irCache=null;
 function ir(ctx){if(irCache&&irCache.sampleRate===ctx.sampleRate)return irCache;const len=Math.floor(ctx.sampleRate*2.2),b=ctx.createBuffer(2,len,ctx.sampleRate);
@@ -4380,13 +4381,14 @@ function hpAsk(){return new Promise(res=>{const l=(document.documentElement.lang
   const w=document.createElement('div');w.className='lnsh';w.innerHTML='<div class="lnbg"></div><div class="lnp" role="dialog" aria-modal="true"><div class="lnh"><i style="background:#ff4d6d"></i><b></b></div><p class="hpq"></p><div class="lnb"><button type="button" class="lnadd"></button><button type="button" class="lnok" style="grid-column:1/-1"></button></div></div>';
   document.body.appendChild(w);w.querySelector('.lnh b').textContent=m[0];w.querySelector('.hpq').textContent=m[1];const y=w.querySelector('.lnadd'),n=w.querySelector('.lnok');y.textContent='🎧 '+m[2];n.textContent=m[3];
   const end=v=>{w.remove();res(v);};y.onclick=()=>end('1');n.onclick=()=>end('0');w.querySelector('.lnbg').onclick=()=>end('0');requestAnimationFrame(()=>w.classList.add('on'));});}
+window.hpKnow=async()=>{let hp=null;try{hp=sessionStorage.getItem('atmos_hp');}catch(e){}if(hp==null){hp=await hpAsk();try{sessionStorage.setItem('atmos_hp',hp);}catch(e){}}return hp;};
 async function recToggle(){if(erec){erec.finish();return;}
   const bt=tracks.find(x=>x.type==='beat');if(!bt||!bt.clips.length){toast(rl(4));return;}
   await ctxReady();
   let wantMon=!!(window.MIX&&MIX.get().mon);
-  if(wantMon){let hp=null;try{hp=sessionStorage.getItem('atmos_hp');}catch(e){}if(hp==null){hp=await hpAsk();try{sessionStorage.setItem('atmos_hp',hp);}catch(e){}}if(hp!=='1')wantMon=false;}
+  const hpE=await hpKnow();if(hpE!=='1')wantMon=false;
   window._edRecOn=true;if(window._monPre)_monPre.stop();window._edCinBpm=bpm();
-  let stream;try{stream=await getMic({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}});}catch(e){toast(rl(2));return;}
+  let stream;try{stream=await getMic({audio:{echoCancellation:hpE!=='1',noiseSuppression:false,autoGainControl:false}});}catch(e){toast(rl(2));return;}
   if(eplay)stop();
   let mr;try{mr=new MediaRecorder(stream);}catch(e){stream.getTracks().forEach(x=>x.stop());toast(rl(2));return;}
   const chunks=[];mr.ondataavailable=e=>{if(e.data&&e.data.size)chunks.push(e.data);};
