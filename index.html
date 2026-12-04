@@ -2081,6 +2081,10 @@ body.pg[data-pg="edit"] #s-edit .tbr1 .edzoom .edb.ic{width:40px!important}
 @keyframes hotF{0%,100%{transform:scale(1) rotate(-4deg)}50%{transform:scale(1.15) rotate(4deg)}}
 @media (prefers-reduced-motion:reduce){.hotb::after,.hotb.r1 i{animation:none}}
 /*HOT-END*/
+body:not(.pg) .wrap.tail>#appdl{grid-column:1/-1!important;width:100%;box-sizing:border-box}
+body:not(.pg) .wrap.tail>#legal{grid-column:1/-1}
+body.pg[data-pg="beats"] main.wrap>#appdl.inbeats{display:grid!important;width:100%;box-sizing:border-box;margin:14px 0 0!important;grid-column:1/-1}
+
 </style>
 </head>
 <body>
@@ -3426,7 +3430,14 @@ MIXsync();
 (()=>{
 const U='https://atmstudiobeats.online/',HOST='atmstudiobeats.online/';const gh=/(github\.io|atmstudiobeats\.online)$/.test(location.hostname);
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();window._bip=e;});
-const box=document.getElementById('appdl');if(!box)return;const res=document.getElementById('ares');const bs=[...box.querySelectorAll('.aos button')];
+const box=document.getElementById('appdl');if(!box)return;const res=document.getElementById('ares');
+/* también al final de la sección 1 (Beat), a todo el ancho */
+{const home=document.createComment('appdl-home');box.parentNode.insertBefore(home,box);
+ const place=()=>{const B=document.body,pgm=B.classList.contains('pg');const sb=document.getElementById('s-beats');
+   const mw=document.querySelector('main.wrap');
+   if(pgm&&B.dataset.pg==='beats'&&sb&&sb.parentNode){if(box.previousElementSibling!==sb)sb.after(box);box.classList.add('inbeats');box.classList.remove('indesk');}
+   else{if(box.previousSibling!==home)home.after(box);box.classList.remove('inbeats','indesk');}};
+ place();new MutationObserver(place).observe(document.body,{attributes:true,attributeFilter:['data-pg','class']});}const bs=[...box.querySelectorAll('.aos button')];
 const ua=navigator.userAgent;const isIOS=/iphone|ipad|ipod/i.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);const isAnd=/android/i.test(ua);
 const inApp=/instagram|fban|fbav|fb_iab|whatsapp|line\/|tiktok|musical_ly|snapchat|twitter/i.test(ua);
 const isSafari=isIOS&&/safari/i.test(ua)&&!/crios|fxios|edgios|opios/i.test(ua)&&!inApp;
