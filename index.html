@@ -2086,6 +2086,141 @@ body:not(.pg) .wrap.tail>#legal{grid-column:1/-1}
 body.pg[data-pg="beats"] main.wrap>#appdl.inbeats{display:grid!important;width:100%;box-sizing:border-box;margin:14px 0 0!important;grid-column:1/-1}
 
 </style>
+<style id="fscss">/*FSCSS-START*/
+#fsBan{position:relative;overflow:hidden;display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:14px;margin:4px 0 14px;padding:16px 16px;border-radius:18px;border:1px solid rgba(255,45,45,.45);background:radial-gradient(120% 140% at 0% 0%,rgba(255,40,40,.28),transparent 55%),linear-gradient(135deg,#140606,#070707 60%);cursor:pointer;color:#fff;text-align:left;width:100%;font-family:Inter,sans-serif;box-shadow:0 10px 30px -14px rgba(255,30,30,.6)}
+#fsBan::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,transparent 0 14px,rgba(255,255,255,.025) 14px 15px);pointer-events:none}
+#fsBan::after{content:"";position:absolute;top:0;bottom:0;width:40%;left:-60%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.12),transparent);transform:skewX(-20deg);animation:fsShine 4.5s ease-in-out infinite;pointer-events:none}
+@keyframes fsShine{0%,60%{left:-60%}100%{left:130%}}
+#fsBan .fbi{position:relative;width:54px;height:54px;border-radius:50%;display:grid;place-items:center;background:#ff2d2d;box-shadow:0 0 0 6px rgba(255,45,45,.16),0 0 24px rgba(255,45,45,.7)}
+#fsBan .fbi svg{width:26px;height:26px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#fsBan .fbt{position:relative;min-width:0}
+#fsBan .fbt small{display:inline-flex;align-items:center;gap:6px;font:800 10.5px Inter,sans-serif;letter-spacing:1.6px;text-transform:uppercase;color:#ffb3b3}
+#fsBan .fbt small i{width:6px;height:6px;border-radius:50%;background:#ff2d2d;box-shadow:0 0 8px #ff2d2d;animation:fsBlink 1.2s infinite}
+@keyframes fsBlink{50%{opacity:.25}}
+#fsBan .fbt b{display:block;font:400 clamp(24px,6.2vw,34px)/1 Anton,Impact,sans-serif;letter-spacing:1px;text-transform:uppercase;margin:4px 0 5px}
+#fsBan .fbt span{display:block;font-size:12.5px;line-height:1.35;color:#cfcfcf}
+#fsBan .fbg{position:relative;align-self:center;padding:11px 16px;border-radius:999px;background:#fff;color:#000;font:900 12.5px Inter,sans-serif;letter-spacing:1.2px;white-space:nowrap}
+@media(max-width:430px){#fsBan{grid-template-columns:auto 1fr;padding:14px}#fsBan .fbg{grid-column:1/-1;text-align:center}}
+html.fsopen #lkMsg{z-index:4100!important}
+html.fsopen,html.fsopen body{overflow:hidden!important}
+#fss{position:fixed;inset:0;z-index:4000;display:flex;flex-direction:column;color:#fff;font-family:Inter,sans-serif;background:#050505;overflow:hidden;-webkit-user-select:none;user-select:none}
+#fss[hidden]{display:none}
+#fss .fsbg{position:absolute;inset:0;pointer-events:none;background:radial-gradient(90% 55% at 50% 0%,rgba(255,30,30,.30),transparent 70%),radial-gradient(70% 45% at 50% 100%,rgba(255,30,30,.14),transparent 70%),#050505}
+#fss .fsbg::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,rgba(255,255,255,.03) 0 1px,transparent 1px 64px),repeating-linear-gradient(0deg,rgba(255,255,255,.025) 0 1px,transparent 1px 64px);mask:radial-gradient(80% 70% at 50% 40%,#000,transparent)}
+#fss.live .fsbg{animation:fsPulse calc(60s/var(--bpm,90)) ease-out infinite}
+@keyframes fsPulse{0%{filter:brightness(1.35)}100%{filter:brightness(1)}}
+#fss .fsin{position:relative;flex:1;display:flex;flex-direction:column;width:100%;max-width:820px;margin:0 auto;padding:calc(10px + env(safe-area-inset-top)) 16px calc(14px + env(safe-area-inset-bottom));gap:12px;overflow-y:auto;overscroll-behavior:contain}
+#fss .fsh{display:flex;align-items:center;gap:10px}
+#fss .fslogo{display:flex;flex-direction:column;line-height:1}
+#fss .fslogo b{font:400 26px/1 Anton,Impact,sans-serif;letter-spacing:1.5px;text-transform:uppercase}
+#fss .fslogo b em{font-style:normal;color:#ff2d2d}
+#fss .fslogo small{font:700 10px Inter,sans-serif;letter-spacing:2px;color:#8a8a8a;text-transform:uppercase;margin-top:4px}
+#fss .fsx{margin-left:auto;width:42px;height:42px;border-radius:50%;border:1px solid #2b2b2b;background:#111;color:#fff;display:grid;place-items:center;cursor:pointer}
+#fss .fsx svg{width:18px;height:18px;stroke:#fff;stroke-width:2.2;fill:none}
+#fss .fsclaim{display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:14px;background:linear-gradient(90deg,rgba(255,45,45,.18),rgba(255,45,45,.03));border:1px solid rgba(255,45,45,.3)}
+#fss .fsclaim .bd{flex:none;padding:5px 9px;border-radius:8px;background:#ff2d2d;font:400 13px/1 Anton,Impact,sans-serif;letter-spacing:1.2px}
+#fss .fsclaim p{margin:0;font-size:12.5px;line-height:1.35;color:#e6e6e6}
+#fss .fsclaim p b{color:#fff}
+#fss .fsstage{position:relative;flex:1 0 auto;min-height:250px;max-height:52vh;display:flex;flex-direction:column;align-items:center;justify-content:center;border-radius:22px;background:linear-gradient(180deg,rgba(20,20,20,.85),rgba(8,8,8,.9));border:1px solid #222;overflow:hidden;padding:18px 14px}
+#fss .fsstage i.c{position:absolute;width:22px;height:22px;border-color:#ff2d2d;border-style:solid;border-width:0}
+#fss .fsstage i.c1{top:10px;left:10px;border-top-width:3px;border-left-width:3px;border-top-left-radius:6px}
+#fss .fsstage i.c2{top:10px;right:10px;border-top-width:3px;border-right-width:3px;border-top-right-radius:6px}
+#fss .fsstage i.c3{bottom:10px;left:10px;border-bottom-width:3px;border-left-width:3px;border-bottom-left-radius:6px}
+#fss .fsstage i.c4{bottom:10px;right:10px;border-bottom-width:3px;border-right-width:3px;border-bottom-right-radius:6px}
+#fss .fstop{position:absolute;top:14px;left:42px;right:42px;display:flex;justify-content:space-between;align-items:center;font:800 11px Inter,sans-serif;letter-spacing:1.6px;text-transform:uppercase;color:#9a9a9a}
+#fss .fstop .rk[hidden]{display:none}#fss .fstop .rk{display:inline-flex;align-items:center;gap:6px;color:#ff4d4d}
+#fss .fstop .rk i{width:8px;height:8px;border-radius:50%;background:#ff2d2d;animation:fsBlink 1s infinite}
+#fss .fslbl{font:800 11px Inter,sans-serif;letter-spacing:3px;color:#ff4d4d;text-transform:uppercase;margin-bottom:6px;min-height:14px}
+#fss .fsword{font:400 clamp(46px,14vw,128px)/.95 Anton,Impact,sans-serif;text-transform:uppercase;letter-spacing:1px;text-align:center;max-width:100%;word-break:break-word;text-shadow:0 0 34px rgba(255,45,45,.35)}
+#fss .fsword.th{font-size:clamp(34px,9.5vw,84px)}
+#fss .fsword.idle{font-size:clamp(26px,6.5vw,46px);color:#d9d9d9;text-shadow:none}
+#fss .fsword.slam{animation:fsSlam .42s cubic-bezier(.2,1.4,.4,1)}
+@keyframes fsSlam{0%{transform:scale(1.8);opacity:0;filter:blur(8px);text-shadow:6px 0 #ff2d2d,-6px 0 #2df6ff}60%{opacity:1;filter:blur(0)}100%{transform:scale(1);text-shadow:0 0 34px rgba(255,45,45,.35)}}
+#fss .fsnext{margin-top:10px;font:700 12px Inter,sans-serif;color:#6f6f6f;letter-spacing:1px;text-transform:uppercase;min-height:15px}
+#fss .fswbar{position:absolute;left:0;right:0;bottom:0;height:5px;background:#1b1b1b}
+#fss .fswbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#ff2d2d,#ff8a2d);box-shadow:0 0 12px #ff2d2d}
+#fss .fscd{position:absolute;inset:0;display:grid;place-items:center;background:rgba(5,5,5,.78);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
+#fss .fscd[hidden]{display:none}
+#fss .fscd b{font:400 clamp(120px,36vw,240px)/1 Anton,Impact,sans-serif;color:#ff2d2d;text-shadow:0 0 60px rgba(255,45,45,.7)}
+#fss .fscd b.go{font-size:clamp(70px,20vw,150px);color:#fff}
+#fss .fscd b.pop{animation:fsCd .9s ease-out}
+@keyframes fsCd{0%{transform:scale(2.2);opacity:0}25%{transform:scale(1);opacity:1}100%{transform:scale(.85);opacity:.15}}
+#fss .fsclock{display:flex;align-items:center;justify-content:space-between;gap:12px}
+#fss .fsclock .tm{display:flex;flex-direction:column}
+#fss .fsclock .tm small{font:800 10px Inter,sans-serif;letter-spacing:2px;color:#8a8a8a;text-transform:uppercase}
+#fss .fsclock .tm b{font:400 40px/1 Anton,Impact,sans-serif;letter-spacing:1px;font-variant-numeric:tabular-nums}
+#fss .fsclock .tm b.low{color:#ff2d2d;animation:fsBlink .5s infinite}
+#fss .fsrbar{flex:1;height:8px;border-radius:8px;background:#1b1b1b;overflow:hidden}
+#fss .fsrbar i{display:block;height:100%;width:0;background:#fff;border-radius:8px}
+#fss .fsbeat{display:flex;align-items:center;gap:8px}
+#fss .fsbeat .pk{flex:1;min-width:0;display:flex;align-items:center;gap:11px;padding:9px 12px;border-radius:16px;border:1px solid #2a2a2a;background:#101010;color:#fff;cursor:pointer;text-align:left;font-family:inherit}
+#fss .fsbeat .vy{flex:none;width:38px;height:38px;border-radius:50%;background:repeating-radial-gradient(#111 0 2px,#1d1d1d 2px 4px);border:1px solid #333;position:relative}
+#fss .fsbeat .vy::after{content:"";position:absolute;inset:13px;border-radius:50%;background:#ff2d2d}
+#fss.live .fsbeat .vy{animation:fsSpin 2.2s linear infinite}
+@keyframes fsSpin{to{transform:rotate(360deg)}}
+#fss .fsbeat .pk span{min-width:0;display:flex;flex-direction:column}
+#fss .fsbeat .pk small{font:800 10px Inter,sans-serif;letter-spacing:1.6px;color:#8a8a8a;text-transform:uppercase}
+#fss .fsbeat .pk b{font:400 21px/1.1 Anton,Impact,sans-serif;letter-spacing:.8px;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#fss .fsbeat .pk em{margin-left:auto;flex:none;font:800 10px Inter,sans-serif;letter-spacing:1px;padding:5px 8px;border-radius:8px;background:#1f1f1f;color:#ddd;font-style:normal;text-transform:uppercase}
+#fss .fsbeat .ar{flex:none;width:44px;height:56px;border-radius:14px;border:1px solid #2a2a2a;background:#101010;display:grid;place-items:center;cursor:pointer}
+#fss .fsbeat .ar svg{width:18px;height:18px;stroke:#fff;stroke-width:2.4;fill:none;stroke-linecap:round;stroke-linejoin:round}
+#fss .fsopt{display:grid;grid-template-columns:1fr;gap:8px}
+#fss #fsMode{display:grid;grid-template-columns:repeat(4,1fr)}#fss #fsMode button{min-width:0;padding:8px 4px}#fss #fsMode button small{white-space:normal;text-align:center;line-height:1.15;font-size:9px}
+@media(min-width:700px){#fss .fsopt{grid-template-columns:1fr 230px}}
+#fss .fsseg{display:flex;gap:4px;padding:4px;border-radius:14px;background:#0f0f0f;border:1px solid #242424;overflow-x:auto;scrollbar-width:none}
+#fss .fsseg::-webkit-scrollbar{display:none}
+#fss .fsseg button{flex:1;min-width:max-content;padding:8px 10px;border-radius:10px;border:0;background:transparent;color:#a9a9a9;cursor:pointer;font-family:inherit;display:flex;flex-direction:column;align-items:center;gap:2px}
+#fss .fsseg button b{font:400 15px/1 Anton,Impact,sans-serif;letter-spacing:1px;text-transform:uppercase}
+#fss .fsseg button small{font:600 9.5px Inter,sans-serif;letter-spacing:.3px;opacity:.75;white-space:nowrap}
+#fss .fsseg button.on{background:#ff2d2d;color:#fff;box-shadow:0 4px 14px -4px rgba(255,45,45,.8)}
+#fss .fsseg.dur button.on{background:#fff;color:#000;box-shadow:none}
+#fss .fsseg:disabled,#fss .fsseg.lock{opacity:.45;pointer-events:none}
+#fss .fstr{display:flex;align-items:center;justify-content:center;gap:22px;padding:4px 0}
+#fss .fstr button{border:0;cursor:pointer;display:grid;place-items:center;font-family:inherit;position:relative}
+#fss .fstr .fst{width:56px;height:56px;border-radius:50%;background:#151515;border:1px solid #2c2c2c}
+#fss .fstr .fst svg{width:20px;height:20px;fill:#fff}
+#fss .fstr .fpl{width:82px;height:82px;border-radius:50%;background:#fff;box-shadow:0 10px 30px -8px rgba(255,255,255,.35)}
+#fss .fstr .fpl svg{width:30px;height:30px;fill:#000}
+#fss .fstr .frc{width:56px;height:56px;border-radius:50%;background:#1a0505;border:2px solid #ff2d2d}
+#fss .fstr .frc i{width:20px;height:20px;border-radius:50%;background:#ff2d2d;transition:border-radius .2s,width .2s,height .2s}
+#fss .fstr .frc.on i{border-radius:5px;width:18px;height:18px}
+#fss .fstr .frc.on{box-shadow:0 0 0 0 rgba(255,45,45,.7);animation:fsRing 1.4s infinite}
+@keyframes fsRing{70%{box-shadow:0 0 0 14px rgba(255,45,45,0)}100%{box-shadow:0 0 0 0 rgba(255,45,45,0)}}
+#fss .fstr button span{position:absolute;top:100%;margin-top:6px;font:800 9.5px Inter,sans-serif;letter-spacing:1.3px;color:#9a9a9a;text-transform:uppercase;white-space:nowrap}
+#fss .fstr{margin-bottom:16px}
+#fss .fstk[hidden]{display:none}#fss .fstk{display:flex;flex-direction:column;gap:6px}
+#fss .fstk>small{font:800 10.5px Inter,sans-serif;letter-spacing:1.8px;color:#8a8a8a;text-transform:uppercase}
+#fss .fstk .tk{display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:14px;background:#0f0f0f;border:1px solid #232323}
+#fss .fstk .tk b{flex:1;min-width:0;font:700 13px Inter,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#fss .fstk .tk b small{color:#888;font-weight:600;margin-left:6px}
+#fss .fstk .tk button{flex:none;height:34px;min-width:34px;padding:0 10px;border-radius:10px;border:1px solid #2c2c2c;background:#171717;color:#fff;font:800 11px Inter,sans-serif;letter-spacing:.6px;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+#fss .fstk .tk button svg{width:14px;height:14px;fill:#fff}
+#fss .fstk .tk button.dl{background:#fff;color:#000;border-color:#fff}
+#fss .fstip{font-size:11.5px;color:#7d7d7d;text-align:center;margin:0}
+#fss .fssh{position:absolute;inset:0;z-index:5;display:flex;flex-direction:column;justify-content:flex-end;background:rgba(0,0,0,.6)}
+#fss .fssh[hidden]{display:none}
+#fss .fssh .bx{max-height:82%;display:flex;flex-direction:column;background:#0c0c0c;border-top:1px solid #2a2a2a;border-radius:22px 22px 0 0;padding:14px 14px calc(14px + env(safe-area-inset-bottom));width:100%;max-width:820px;margin:0 auto;animation:fsUp .25s ease-out}
+@keyframes fsUp{from{transform:translateY(40px);opacity:0}}
+#fss .fssh .hd{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+#fss .fssh .hd b{font:400 22px Anton,Impact,sans-serif;letter-spacing:1px;text-transform:uppercase}
+#fss .fssh .hd .fsx{width:36px;height:36px}
+#fss .fssh input{width:100%;box-sizing:border-box;height:44px;border-radius:12px;border:1px solid #2a2a2a;background:#141414;color:#fff;padding:0 14px;font:600 15px Inter,sans-serif;outline:none;margin-bottom:8px;user-select:text;-webkit-user-select:text}
+#fss .fssh input:focus{border-color:#ff2d2d}
+#fss .fssh .fsseg{margin-bottom:8px}
+#fss .fssh .ls{overflow-y:auto;display:flex;flex-direction:column;gap:4px;overscroll-behavior:contain}
+#fss .fssh .ls button{display:flex;align-items:center;gap:10px;padding:10px 10px;border-radius:12px;border:1px solid transparent;background:#121212;color:#fff;cursor:pointer;text-align:left;font-family:inherit}
+#fss .fssh .ls button.on{border-color:#ff2d2d;background:#1a0909}
+#fss .fssh .ls button i{width:26px;font:800 11px Inter,sans-serif;color:#6b6b6b;font-style:normal;text-align:right}
+#fss .fssh .ls button b{font:400 17px Anton,Impact,sans-serif;letter-spacing:.8px;text-transform:uppercase}
+#fss .fssh .ls button em{margin-left:auto;font:800 9.5px Inter,sans-serif;letter-spacing:1px;color:#8a8a8a;font-style:normal;text-transform:uppercase}
+#fss .fssh .ls .hotb{margin-left:4px}
+#fss .fsdone{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none}
+#fss .fsdone b{font:400 clamp(60px,17vw,140px)/1 Anton,Impact,sans-serif;color:#fff;text-shadow:0 0 50px rgba(255,45,45,.9);animation:fsSlam .5s cubic-bezier(.2,1.4,.4,1)}
+#fss .fsdone[hidden]{display:none}
+@media(min-width:900px){#fss .fsin{padding-top:20px}#fss .fsstage{min-height:330px}}
+@media(max-height:700px){#fss .fsstage{min-height:190px}#fss .fsclock .tm b{font-size:32px}#fss .fstr .fpl{width:70px;height:70px}}
+/*FSCSS-END*/
+</style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
@@ -5130,6 +5265,188 @@ paint();
 })();
 
 /*LABJS-END*/
+</script>
+<script id="fsjs">const FSW={
+es:'calle,espejo,reloj,cadena,lluvia,barrio,corona,fuego,cuaderno,vinilo,sombra,micrófono,tren,ventana,llave,moneda,cicatriz,humo,luna,esquina,puente,cuchillo,ancla,ajedrez,rey,peón,tormenta,semilla,raíz,jaula,pájaro,lobo,serpiente,león,ring,guante,arena,reloj de arena,brújula,mapa,faro,océano,desierto,volcán,hielo,cristal,diamante,oro,plata,cobre,acero,pólvora,bala,escudo,espada,trono,castillo,muralla,laberinto,escalera,ascensor,terraza,azotea,graffiti,aerosol,zapatillas,gorra,campera,auriculares,parlante,bajo,bombo,caja,sample,vinilo,cassette,radio,televisor,pantalla,celular,cámara,foto,película,actor,payaso,máscara,disfraz,teatro,escenario,público,aplauso,silencio,eco,grito,susurro,carta,tinta,lápiz,borrador,pizarra,escuela,profesor,examen,cárcel,policía,sirena,ambulancia,hospital,vacuna,veneno,remedio,café,mate,pan,hambre,mesa,silla,cama,almohada,sueño,pesadilla,despertador,lunes,domingo,verano,invierno,otoño,primavera,cumpleaños,vela,torta,regalo,globo,cohete,satélite,planeta,estrella,cometa,eclipse,gravedad,tiempo,futuro,pasado,memoria,olvido,fantasma,ángel,demonio,cielo,infierno,paraíso,laberinto,camino,ruta,autopista,semáforo,colectivo,taxi,avión,barco,submarino,bicicleta,patineta,pelota,cancha,arco,penal,camiseta,medalla,trofeo,campeón,derrota,victoria,batalla,guerra,paz,bandera,himno,frontera,pasaporte,valija,aeropuerto,hotel,llave,candado,puerta,timbre,vecino,perro,gato,ratón,cucaracha,mosca,abeja,miel,flor,espina,rosa,árbol,hoja,bosque,montaña,río,cascada,piedra,arena,ladrillo,cemento,obra,albañil,martillo,clavo,tornillo,motor,nafta,humo,fábrica,oficina,jefe,sueldo,billete,banco,deuda,alcancía,lotería,dado,casino,carta,póker,ajedrez,dama,peón,alfil,torre,jaque,mate',
+en:'street,mirror,clock,chain,rain,block,crown,fire,notebook,vinyl,shadow,microphone,train,window,key,coin,scar,smoke,moon,corner,bridge,knife,anchor,chess,king,pawn,storm,seed,root,cage,bird,wolf,snake,lion,ring,glove,sand,hourglass,compass,map,lighthouse,ocean,desert,volcano,ice,glass,diamond,gold,silver,steel,gunpowder,shield,sword,throne,castle,wall,maze,ladder,elevator,rooftop,graffiti,spray can,sneakers,cap,jacket,headphones,speaker,bass,kick,snare,sample,cassette,radio,screen,phone,camera,photo,movie,actor,clown,mask,costume,theater,stage,crowd,applause,silence,echo,scream,whisper,letter,ink,pencil,eraser,school,teacher,exam,prison,siren,ambulance,hospital,poison,medicine,coffee,bread,hunger,table,chair,bed,pillow,dream,nightmare,alarm,monday,sunday,summer,winter,autumn,spring,birthday,candle,cake,gift,balloon,rocket,satellite,planet,star,comet,eclipse,gravity,time,future,past,memory,ghost,angel,devil,heaven,hell,paradise,road,highway,traffic light,bus,taxi,plane,boat,submarine,bike,skateboard,ball,court,goal,jersey,medal,trophy,champion,defeat,victory,battle,war,peace,flag,anthem,border,passport,suitcase,airport,hotel,lock,door,doorbell,neighbor,dog,cat,mouse,roach,fly,bee,honey,flower,thorn,rose,tree,leaf,forest,mountain,river,waterfall,stone,brick,cement,hammer,nail,engine,gasoline,factory,office,boss,paycheck,dollar,bank,debt,lottery,dice,casino,poker,checkmate',
+pt:'rua,espelho,relógio,corrente,chuva,quebrada,coroa,fogo,caderno,vinil,sombra,microfone,trem,janela,chave,moeda,cicatriz,fumaça,lua,esquina,ponte,faca,âncora,xadrez,rei,peão,tempestade,semente,raiz,gaiola,pássaro,lobo,cobra,leão,ringue,luva,areia,bússola,mapa,farol,oceano,deserto,vulcão,gelo,vidro,diamante,ouro,prata,aço,pólvora,escudo,espada,trono,castelo,muro,labirinto,escada,elevador,laje,grafite,spray,tênis,boné,jaqueta,fone,caixa de som,grave,bumbo,sample,fita,rádio,tela,celular,câmera,foto,filme,ator,palhaço,máscara,teatro,palco,público,aplauso,silêncio,eco,grito,sussurro,carta,tinta,lápis,borracha,escola,professor,prova,cadeia,sirene,ambulância,hospital,veneno,remédio,café,pão,fome,mesa,cadeira,cama,travesseiro,sonho,pesadelo,despertador,segunda,domingo,verão,inverno,outono,primavera,aniversário,vela,bolo,presente,balão,foguete,satélite,planeta,estrela,cometa,eclipse,gravidade,tempo,futuro,passado,memória,fantasma,anjo,demônio,céu,inferno,paraíso,caminho,estrada,semáforo,ônibus,táxi,avião,barco,submarino,bicicleta,skate,bola,quadra,gol,camisa,medalha,troféu,campeão,derrota,vitória,batalha,guerra,paz,bandeira,hino,fronteira,passaporte,mala,aeroporto,hotel,cadeado,porta,campainha,vizinho,cachorro,gato,rato,barata,mosca,abelha,mel,flor,espinho,rosa,árvore,folha,floresta,montanha,rio,cachoeira,pedra,tijolo,cimento,martelo,prego,motor,gasolina,fábrica,escritório,chefe,salário,dinheiro,banco,dívida,loteria,dado,cassino,pôquer,xeque-mate'
+};
+const FST={
+es:['la calle','el dinero','la fama','la traición','el barrio','la familia','el amor','la noche','el futuro','la soledad','la amistad','las redes sociales','el tiempo','la ciudad','el miedo','la libertad','el fútbol','la escuela','la madrugada','los sueños','el trabajo','la fiesta','la competencia','la muerte','la infancia','el éxito','la envidia','la música','el respeto','la guerra'],
+en:['the streets','money','fame','betrayal','the hood','family','love','the night','the future','loneliness','friendship','social media','time','the city','fear','freedom','sports','school','4 a.m.','dreams','the 9 to 5','the party','competition','death','childhood','success','envy','music','respect','war'],
+pt:['a rua','o dinheiro','a fama','a traição','a quebrada','a família','o amor','a noite','o futuro','a solidão','a amizade','as redes sociais','o tempo','a cidade','o medo','a liberdade','o futebol','a escola','a madrugada','os sonhos','o trampo','a festa','a competição','a morte','a infância','o sucesso','a inveja','a música','o respeito','a guerra']
+};
+
+/*FSJS-START*/
+(function(){
+const UI={
+es:{nw:'Nuevo',enter:'ENTRAR',bsub:'Elegí el beat, el modo y tirá freestyle con palabras en pantalla. Grabalo ahí mismo.',c1:'Somos beatmakers en FMS',c2:'Los mejores del mundo rapearon en nuestros beats',sess:'Prod: ATMOSFERIC x TECNICS',beat:'Beat',pick:'Elegí el beat',search:'Buscar beat…',all:'Todos',easy:'Easy',hard:'Hard',theme:'Temática',inc:'Incremental',dEasy:'Palabra cada 10 s',dHard:'Palabra cada 5 s',dTheme:'Un tema toda la ronda',dInc:'Cada vez más rápido',round:'Ronda',left:'Queda',word:'Palabra',themeL:'Temática',ready:'Dale play o grabá para arrancar',readyS:'Las palabras salen después de la cuenta regresiva',go:'¡YA!',time:'¡TIEMPO!',again:'¿Otra ronda?',loading:'Cargando beat…',play:'Play',pause:'Pausa',stop:'Parar',rec:'Grabar',recing:'Grabando',takes:'Tus grabaciones',take:'Toma',dl:'Descargar',share:'Compartir',del:'Borrar',micErr:'No se pudo usar el micrófono',loadErr:'No se pudo cargar el beat, probá de nuevo',stuck:'El audio se trabó: tocá play otra vez',tip:'Con auriculares se graba más limpio. La grabación incluye el beat y tu voz.',saved:'Grabación lista',close:'Cerrar'},
+en:{nw:'New',enter:'ENTER',bsub:'Pick a beat and a mode, then freestyle with words on screen. Record it right there.',c1:'We’re beatmakers at FMS',c2:'The best in the world have rapped on our beats',sess:'Prod: ATMOSFERIC x TECNICS',beat:'Beat',pick:'Pick the beat',search:'Search beat…',all:'All',easy:'Easy',hard:'Hard',theme:'Theme',inc:'Incremental',dEasy:'Word every 10 s',dHard:'Word every 5 s',dTheme:'One topic all round',dInc:'Faster and faster',round:'Round',left:'Left',word:'Word',themeL:'Theme',ready:'Hit play or record to start',readyS:'Words appear after the countdown',go:'GO!',time:'TIME!',again:'Another round?',loading:'Loading beat…',play:'Play',pause:'Pause',stop:'Stop',rec:'Record',recing:'Recording',takes:'Your recordings',take:'Take',dl:'Download',share:'Share',del:'Delete',micErr:'Couldn’t use the microphone',loadErr:'Couldn’t load the beat, try again',stuck:'Audio got stuck: tap play again',tip:'Headphones give a cleaner recording. The recording includes the beat and your voice.',saved:'Recording ready',close:'Close'},
+pt:{nw:'Novo',enter:'ENTRAR',bsub:'Escolha o beat e o modo e mande freestyle com palavras na tela. Grave ali mesmo.',c1:'Somos beatmakers na FMS',c2:'Os melhores do mundo rimaram nos nossos beats',sess:'Prod: ATMOSFERIC x TECNICS',beat:'Beat',pick:'Escolha o beat',search:'Buscar beat…',all:'Todos',easy:'Easy',hard:'Hard',theme:'Temática',inc:'Incremental',dEasy:'Palavra a cada 10 s',dHard:'Palavra a cada 5 s',dTheme:'Um tema a rodada toda',dInc:'Cada vez mais rápido',round:'Rodada',left:'Falta',word:'Palavra',themeL:'Temática',ready:'Dê play ou grave para começar',readyS:'As palavras aparecem depois da contagem',go:'JÁ!',time:'TEMPO!',again:'Outra rodada?',loading:'Carregando beat…',play:'Play',pause:'Pausa',stop:'Parar',rec:'Gravar',recing:'Gravando',takes:'Suas gravações',take:'Take',dl:'Baixar',share:'Compartilhar',del:'Apagar',micErr:'Não deu para usar o microfone',loadErr:'Não deu para carregar o beat',stuck:'O áudio travou: toque play de novo',tip:'Com fone a gravação fica mais limpa. A gravação inclui o beat e sua voz.',saved:'Gravação pronta',close:'Fechar'},
+fr:{nw:'Nouveau',enter:'ENTRER',bsub:'Choisis le beat et le mode, puis freestyle avec des mots à l’écran. Enregistre direct.',c1:'Nous sommes beatmakers à la FMS',c2:'Les meilleurs du monde ont rappé sur nos beats',sess:'Prod: ATMOSFERIC x TECNICS',beat:'Beat',pick:'Choisis le beat',search:'Chercher un beat…',all:'Tous',easy:'Easy',hard:'Hard',theme:'Thème',inc:'Incrémental',dEasy:'Un mot toutes les 10 s',dHard:'Un mot toutes les 5 s',dTheme:'Un thème tout le round',dInc:'De plus en plus vite',round:'Round',left:'Reste',word:'Mot',themeL:'Thème',ready:'Lance play ou enregistre',readyS:'Les mots arrivent après le compte à rebours',go:'GO !',time:'TEMPS !',again:'Un autre round ?',loading:'Chargement…',play:'Play',pause:'Pause',stop:'Stop',rec:'Enregistrer',recing:'Enregistrement',takes:'Tes enregistrements',take:'Prise',dl:'Télécharger',share:'Partager',del:'Supprimer',micErr:'Micro indisponible',loadErr:'Impossible de charger le beat',stuck:'Le son a bloqué : touche play à nouveau',tip:'Avec un casque, c’est plus propre. L’enregistrement inclut le beat et ta voix.',saved:'Enregistrement prêt',close:'Fermer'},
+it:{nw:'Nuovo',enter:'ENTRA',bsub:'Scegli beat e modalità e fai freestyle con le parole sullo schermo. Registra subito.',c1:'Siamo beatmaker della FMS',c2:'I migliori al mondo hanno rappato sui nostri beat',sess:'Prod: ATMOSFERIC x TECNICS',beat:'Beat',pick:'Scegli il beat',search:'Cerca beat…',all:'Tutti',easy:'Easy',hard:'Hard',theme:'Tema',inc:'Incrementale',dEasy:'Parola ogni 10 s',dHard:'Parola ogni 5 s',dTheme:'Un tema tutto il round',dInc:'Sempre più veloce',round:'Round',left:'Manca',word:'Parola',themeL:'Tema',ready:'Premi play o registra',readyS:'Le parole escono dopo il conto alla rovescia',go:'VAI!',time:'TEMPO!',again:'Un altro round?',loading:'Caricamento…',play:'Play',pause:'Pausa',stop:'Stop',rec:'Registra',recing:'Registrando',takes:'Le tue registrazioni',take:'Take',dl:'Scarica',share:'Condividi',del:'Elimina',micErr:'Microfono non disponibile',loadErr:'Impossibile caricare il beat',stuck:'L’audio si è bloccato: tocca play di nuovo',tip:'Con le cuffie la registrazione è più pulita. Include il beat e la tua voce.',saved:'Registrazione pronta',close:'Chiudi'},
+de:{nw:'Neu',enter:'LOS',bsub:'Wähl Beat und Modus und freestyle mit Wörtern auf dem Bildschirm. Direkt aufnehmen.',c1:'Wir sind Beatmaker bei der FMS',c2:'Die Besten der Welt haben auf unseren Beats gerappt',sess:'Prod: ATMOSFERIC x TECNICS',beat:'Beat',pick:'Beat wählen',search:'Beat suchen…',all:'Alle',easy:'Easy',hard:'Hard',theme:'Thema',inc:'Inkrementell',dEasy:'Wort alle 10 s',dHard:'Wort alle 5 s',dTheme:'Ein Thema die ganze Runde',dInc:'Immer schneller',round:'Runde',left:'Rest',word:'Wort',themeL:'Thema',ready:'Drück Play oder nimm auf',readyS:'Die Wörter kommen nach dem Countdown',go:'LOS!',time:'ZEIT!',again:'Noch eine Runde?',loading:'Beat lädt…',play:'Play',pause:'Pause',stop:'Stopp',rec:'Aufnehmen',recing:'Aufnahme',takes:'Deine Aufnahmen',take:'Take',dl:'Download',share:'Teilen',del:'Löschen',micErr:'Mikrofon nicht verfügbar',loadErr:'Beat konnte nicht laden',stuck:'Audio hing: tippe nochmal auf Play',tip:'Mit Kopfhörern klingt es sauberer. Die Aufnahme enthält Beat und Stimme.',saved:'Aufnahme fertig',close:'Schließen'}};
+const lang=()=>{const l=(document.documentElement.lang||(typeof L==='string'?L:'es')).slice(0,2);return UI[l]?l:'en';};
+const u=k=>{const t=UI[lang()]||UI.en;return t[k]!==undefined?t[k]:UI.en[k];};
+const wlang=()=>{const l=lang();return l==='es'?'es':l==='pt'?'pt':'en';};
+const SV={play:'<path d="M7 4l13 8-13 8z"/>',pause:'<path d="M6 4h4v16H6zM14 4h4v16h-4z"/>',stop:'<path d="M6 6h12v12H6z"/>',dl:'<path d="M11 4h2v9l3-3 1.4 1.4L12 16.8 6.6 11.4 8 10l3 3zM5 18h14v2H5z"/>',sh:'<path d="M18 16a3 3 0 0 0-2.4 1.2l-6.7-3.4a3 3 0 0 0 0-1.6l6.7-3.4A3 3 0 1 0 15 7l-6.7 3.4a3 3 0 1 0 0 3.2L15 17a3 3 0 1 0 3-1z"/>',x:'<path d="M6 6l12 12M18 6L6 18"/>',del:'<path d="M7 6h10l-1 14H8zM5 6h14M10 3h4"/>'};
+const svg=(p,st)=>'<svg viewBox="0 0 24 24"'+(st?' fill="none" stroke="currentColor" stroke-width="2"':'')+'>'+p+'</svg>';
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]];}return a;};
+const fmt=s=>{s=Math.max(0,Math.ceil(s));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0');};
+let FL=null;
+function flist(){const RI=window._RANKI||{};const out=[];['bb','tr'].forEach(g=>{(BEATS[g]||[]).forEach(x=>{out.push({slug:x[0],name:x[1],g});});});
+  out.sort((a,b)=>(RI[a.slug]??1e9)-(RI[b.slug]??1e9));FL=out;return out;}
+const gname=g=>g==='tr'?'Trap':'Boom Bap';
+const bpmOf=s=>{try{const A=window.ANA_;if(A&&A[s]&&A[s][0])return A[s][0];}catch(e){}return 90;};
+/* estado */
+let idx=0,mode='easy',dur=60,phase='idle',prev='',src=null,buf=null,bG=null,bStart=0,bOff=0,cdEnd=0,cdLeft=0,acc=0,runFrom=0,pausePos=0,sched=[],wi=-1,wl=[],theme='',raf=0,rec=null,recSec=0,lastT=0,busy=false,wake=null;
+const takes=[];let tkAudio=null,tkPl=null;
+let root=null,E={};
+/* banner */
+function banner(){const sb=document.getElementById('s-beats');if(!sb||document.getElementById('fsBan'))return;
+  const b=document.createElement('button');b.type='button';b.id='fsBan';
+  b.innerHTML='<span class="fbi">'+svg('<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3M8 21h8"/>',1)+'</span><span class="fbt"><small><i></i><em class="n"></em></small><b>FREESTYLE SESSION</b><span class="s"></span></span><span class="fbg"></span>';
+  b.onclick=open;const lab=sb.querySelector('.lab');(lab||sb.firstChild)?(lab?lab.after(b):sb.prepend(b)):sb.prepend(b);labelsBan();}
+function labelsBan(){const b=document.getElementById('fsBan');if(!b)return;b.querySelector('.n').textContent=u('nw')+' · '+u('c1');b.querySelector('.s').textContent=u('c2')+'. '+u('bsub');b.querySelector('.fbg').textContent=u('enter')+' →';}
+/* overlay */
+function build(){if(root)return;root=document.createElement('div');root.id='fss';root.hidden=true;root.setAttribute('data-noswipe','');root.setAttribute('role','dialog');root.setAttribute('aria-modal','true');
+  root.innerHTML='<div class="fsbg"></div><div class="fsin">'
+  +'<div class="fsh"><div class="fslogo"><b>FREESTYLE <em>SESSION</em></b><small data-k="sess"></small></div><button type="button" class="fsx" data-a="close">'+svg(SV.x,1)+'</button></div>'
+  +'<div class="fsclaim"><span class="bd">FMS</span><p><b data-k="c1"></b> · <span data-k="c2"></span></p></div>'
+  +'<div class="fsbeat"><button type="button" class="ar" data-a="prv">'+svg('<path d="M15 5l-7 7 7 7"/>',1)+'</button><button type="button" class="pk" data-a="pick"><i class="vy"></i><span><small data-k="beat"></small><b id="fsBn"></b></span><em id="fsBg"></em></button><button type="button" class="ar" data-a="nxt">'+svg('<path d="M9 5l7 7-7 7"/>',1)+'</button></div>'
+  +'<div class="fsopt"><div class="fsseg" id="fsMode"></div><div class="fsseg dur" id="fsDur"></div></div>'
+  +'<div class="fsstage" id="fsStage"><i class="c c1"></i><i class="c c2"></i><i class="c c3"></i><i class="c c4"></i><div class="fstop"><span id="fsMd"></span><span class="rk" id="fsRk" hidden><i></i><em id="fsRt">0:00</em></span></div><div class="fslbl" id="fsLb"></div><div class="fsword idle" id="fsW"></div><div class="fsnext" id="fsNx"></div><div class="fswbar"><i id="fsWb"></i></div><div class="fscd" id="fsCd" hidden><b></b></div><div class="fsdone" id="fsDn" hidden><b></b></div></div>'
+  +'<div class="fsclock"><div class="tm"><small data-k="round"></small><b id="fsT">1:00</b></div><div class="fsrbar"><i id="fsRb"></i></div></div>'
+  +'<div class="fstr"><button type="button" class="fst" data-a="stop">'+svg(SV.stop)+'<span data-k="stop"></span></button><button type="button" class="fpl" data-a="play"><span id="fsPlL" data-k="play"></span><i id="fsPi">'+svg(SV.play)+'</i></button><button type="button" class="frc" data-a="rec"><i></i><span id="fsRcL"></span></button></div>'
+  +'<p class="fstip" data-k="tip"></p>'
+  +'<div class="fstk" id="fsTk" hidden><small data-k="takes"></small><div id="fsTkL"></div></div>'
+  +'</div>'
+  +'<div class="fssh" id="fsSh" hidden><div class="bx"><div class="hd"><b data-k="pick"></b><button type="button" class="fsx" data-a="shx">'+svg(SV.x,1)+'</button></div><input id="fsQ" type="search" autocomplete="off"><div class="fsseg dur" id="fsG"></div><div class="ls" id="fsLs"></div></div></div>';
+  document.body.appendChild(root);
+  E={w:$i('fsW'),lb:$i('fsLb'),nx:$i('fsNx'),wb:$i('fsWb'),cd:$i('fsCd'),dn:$i('fsDn'),t:$i('fsT'),rb:$i('fsRb'),md:$i('fsMd'),rk:$i('fsRk'),rt:$i('fsRt'),pi:$i('fsPi'),pll:$i('fsPlL'),rcl:$i('fsRcL'),rc:root.querySelector('.frc'),bn:$i('fsBn'),bg:$i('fsBg'),mode:$i('fsMode'),dur:$i('fsDur'),sh:$i('fsSh'),q:$i('fsQ'),g:$i('fsG'),ls:$i('fsLs'),tk:$i('fsTk'),tkl:$i('fsTkL')};
+  root.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a;audioKickSafe();
+    if(a==='close')close();else if(a==='play')onPlay();else if(a==='stop')stopAll();else if(a==='rec')onRec();
+    else if(a==='prv')stepBeat(-1);else if(a==='nxt')stepBeat(1);else if(a==='pick')openSheet();else if(a==='shx')E.sh.hidden=true;});
+  E.sh.addEventListener('click',e=>{if(e.target===E.sh)E.sh.hidden=true;});
+  E.q.addEventListener('input',renderList);
+  let gsel='all';E.g.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;gsel=b.dataset.g;E.g.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));renderList();});
+  E._g=()=>gsel;
+  labels();}
+const $i=id=>document.getElementById(id);
+function audioKickSafe(){try{audioKick(true);}catch(e){}}
+function labels(){if(!root)return;root.querySelectorAll('[data-k]').forEach(e=>e.textContent=u(e.dataset.k));E.q.placeholder=u('search');
+  const M=[['easy','dEasy'],['hard','dHard'],['theme','dTheme'],['inc','dInc']];
+  E.mode.innerHTML=M.map(([k,d])=>'<button type="button" data-m="'+k+'" class="'+(k===mode?'on':'')+'"><b>'+u(k)+'</b><small>'+u(d)+'</small></button>').join('');
+  E.mode.onclick=e=>{const b=e.target.closest('button');if(!b||phase!=='idle')return;mode=b.dataset.m;labels();idleView();};
+  E.dur.innerHTML=[30,60,90].map(s=>'<button type="button" data-d="'+s+'" class="'+(s===dur?'on':'')+'"><b>'+fmt(s)+'</b><small>'+u('round')+'</small></button>').join('');
+  E.dur.onclick=e=>{const b=e.target.closest('button');if(!b||phase!=='idle')return;dur=+b.dataset.d;labels();idleView();};
+  E.g.innerHTML=[['all',u('all')],['bb','Boom Bap'],['tr','Trap']].map(([g,n])=>'<button type="button" data-g="'+g+'" class="'+((E._g?E._g():'all')===g?'on':'')+'"><b>'+n+'</b></button>').join('');
+  const lock=phase!=='idle';E.mode.classList.toggle('lock',lock);E.dur.classList.toggle('lock',lock);
+  beatView();transport();renderTakes();if(phase==='idle')idleView();}
+function cur(){if(!FL)flist();return FL[idx]||FL[0];}
+function beatView(){const b=cur();if(!b)return;E.bn.textContent=b.name;E.bg.textContent=gname(b.g);root.style.setProperty('--bpm',bpmOf(b.slug));try{window._prefetch&&_prefetch(b.slug);}catch(e){}}
+function stepBeat(d){if(!FL)flist();idx=(idx+d+FL.length)%FL.length;changeBeat();}
+async function changeBeat(){beatView();if(phase==='run'||phase==='count'){const p=prev;try{const nb=await getBuf(cur().slug);buf=nb;const o=0;stopBeat();startBeat(o);}catch(e){toast(u('loadErr'));}}else if(phase==='pause'){buf=null;pausePos=0;}}
+function openSheet(){if(!FL)flist();E.q.value='';E.sh.hidden=false;renderList();setTimeout(()=>{const on=E.ls.querySelector('.on');if(on)on.scrollIntoView({block:'center'});},30);}
+function renderList(){const q=(E.q.value||'').trim().toLowerCase(),g=E._g();E.ls.textContent='';
+  FL.forEach((b,i)=>{if(g!=='all'&&b.g!==g)return;if(q&&!b.name.toLowerCase().includes(q))return;
+    const r=document.createElement('button');r.type='button';if(i===idx)r.className='on';
+    const n=document.createElement('i');n.textContent=i+1;const t=document.createElement('b');t.textContent=b.name;r.append(n,t);
+    try{const h=typeof hotTag==='function'&&hotTag(b.slug);if(h)r.append(h);}catch(e){}
+    const em=document.createElement('em');em.textContent=gname(b.g);r.append(em);
+    r.onclick=()=>{idx=i;E.sh.hidden=true;changeBeat();};E.ls.appendChild(r);});}
+function idleView(){if(!root)return;E.w.className='fsword idle';E.w.textContent=phase==='done'?u('again'):u('ready');E.lb.textContent='';E.nx.textContent=u('readyS');E.wb.style.width='0';E.t.textContent=fmt(dur);E.t.classList.remove('low');E.rb.style.width='0';E.md.textContent=u(mode)+' · '+fmt(dur);}
+function transport(){if(!root)return;const pl=phase==='run'||phase==='count';E.pi.innerHTML=svg(pl?SV.pause:SV.play);E.pll.textContent=pl?u('pause'):u('play');
+  E.rc.classList.toggle('on',!!rec);E.rcl.textContent=rec?u('recing'):u('rec');E.rk.hidden=!rec;root.classList.toggle('live',pl);
+  const lock=phase!=='idle'&&phase!=='done';E.mode.classList.toggle('lock',lock);E.dur.classList.toggle('lock',lock);}
+/* audio */
+function ensureG(){if(!bG||bG.context!==ctx){bG=ctx.createGain();bG.connect(gain);}}
+function startBeat(off){ensureG();bG.gain.cancelScheduledValues(ctx.currentTime);bG.gain.setValueAtTime(1,ctx.currentTime);
+  src=ctx.createBufferSource();src.buffer=buf;src.loop=true;src.connect(bG);if(rec)try{src.connect(rec.dl);}catch(e){}
+  const o=buf.duration?off%buf.duration:0;src.start(0,o);bStart=ctx.currentTime;bOff=o;}
+function stopBeat(){if(src){try{src.stop();}catch(e){}try{src.disconnect();}catch(e){}src=null;}}
+const beatPos=()=>buf?(ctx.currentTime-bStart+bOff)%buf.duration:0;
+function mkSched(){sched=[0];if(mode==='theme')return;let t=0;const iv=x=>mode==='hard'?5:mode==='inc'?(x<dur/3?10:x<dur*2/3?5:3):10;while(t<dur){t+=iv(t);sched.push(t);}}
+async function begin(withRec){if(busy)return;busy=true;
+  try{if(typeof playing!=='undefined'&&playing&&typeof toggle==='function')toggle();}catch(e){}
+  try{ensureCtx();}catch(e){}
+  const ok=await ctxReady();if(!ok){busy=false;toast(u('stuck'));return;}
+  E.w.className='fsword idle';E.w.textContent=u('loading');E.nx.textContent='';
+  try{buf=await getBuf(cur().slug);}catch(e){busy=false;idleView();toast(u('loadErr'));return;}
+  if(withRec&&!rec){const r=await startRec();if(!r){busy=false;idleView();return;}}
+  mkSched();const W=(FSW[wlang()]||FSW.en).split(',').map(s=>s.trim()).filter(Boolean);wl=shuf([...new Set(W)]);const TH=FST[wlang()]||FST.en;theme=TH[Math.random()*TH.length|0];
+  wi=-1;acc=0;recSec=0;E.dn.hidden=true;E.w.textContent='';E.nx.textContent='';E.lb.textContent='';phase='count';startBeat(0);cdEnd=ctx.currentTime+3.2;E.cd.hidden=false;lastCd=0;lastT=ctx.currentTime;
+  E.md.textContent=u(mode)+' · '+fmt(dur);lockWake(true);transport();busy=false;loop();}
+let lastCd=0;
+function loop(){cancelAnimationFrame(raf);if(phase!=='count'&&phase!=='run')return;raf=requestAnimationFrame(loop);const now=ctx.currentTime;
+  if(rec){const dt=Math.max(0,Math.min(.25,now-lastT));recSec+=dt;try{rec.an.getFloatTimeDomainData(rec.td);let q=0;for(let i=0;i<rec.td.length;i++)q+=rec.td[i]*rec.td[i];if(Math.sqrt(q/rec.td.length)>.0178)rec.vsec+=dt;}catch(e){}E.rt.textContent=fmt(recSec).replace(/^(\d+):/,'$1:');}lastT=now;
+  if(phase==='count'){const left=cdEnd-now;if(left<=0){phase='run';runFrom=cdEnd;E.cd.hidden=true;}else{const n=Math.min(3,Math.ceil(left));if(n!==lastCd){lastCd=n;const b=E.cd.querySelector('b');b.className='';b.textContent=n;void b.offsetWidth;b.className='pop';try{navigator.vibrate&&navigator.vibrate(30);}catch(e){}}return;}}
+  const el=acc+(now-runFrom);if(el>=dur){finish();return;}
+  E.t.textContent=fmt(dur-el);E.t.classList.toggle('low',dur-el<=5);E.rb.style.width=(el/dur*100)+'%';
+  if(mode==='theme'){if(wi!==0){wi=0;show(theme,true);E.lb.textContent=u('themeL');E.nx.textContent='';}E.wb.style.width=(el/dur*100)+'%';return;}
+  let k=0;while(k+1<sched.length&&sched[k+1]<=el)k++;
+  if(k!==wi){wi=k;show(wl[k%wl.length]);E.lb.textContent=u('word')+' '+(k+1);const iv=(sched[k+1]||dur)-sched[k];E.nx.textContent=(mode==='inc'?iv+' s':'');}
+  const a=sched[k],b=Math.min(dur,sched[k+1]||dur);E.wb.style.width=Math.min(100,(el-a)/Math.max(.1,b-a)*100)+'%';}
+function show(w,th){E.w.className='fsword'+(th?' th':'');E.w.textContent=w;void E.w.offsetWidth;E.w.classList.add('slam');}
+function pause(){if(phase!=='run'&&phase!=='count')return;const now=ctx.currentTime;if(phase==='run')acc+=now-runFrom;else cdLeft=cdEnd-now;
+  pausePos=beatPos();stopBeat();prev=phase;phase='pause';cancelAnimationFrame(raf);if(rec&&rec.mr.state==='recording')try{rec.mr.pause();}catch(e){}transport();}
+async function resume(){if(busy)return;busy=true;const ok=await ctxReady();if(!ok){busy=false;toast(u('stuck'));return;}
+  if(!buf){try{buf=await getBuf(cur().slug);}catch(e){busy=false;toast(u('loadErr'));return;}}
+  startBeat(pausePos);const now=ctx.currentTime;if(prev==='count')cdEnd=now+cdLeft;else runFrom=now;phase=prev;lastT=now;
+  if(rec&&rec.mr.state==='paused')try{rec.mr.resume();}catch(e){}transport();busy=false;loop();}
+function onPlay(){if(phase==='run'||phase==='count')pause();else if(phase==='pause')resume();else begin(false);}
+async function onRec(){if(busy)return;if(rec){stopRec();transport();return;}
+  if(phase==='idle'||phase==='done'){begin(true);return;}
+  busy=true;const ok=await startRec();busy=false;if(ok&&src)try{src.connect(rec.dl);}catch(e){}if(ok&&rec&&phase==='pause')try{rec.mr.pause();}catch(e){}lastT=ctx.currentTime;transport();}
+function finish(){phase='done';cancelAnimationFrame(raf);E.t.textContent='0:00';E.rb.style.width='100%';E.wb.style.width='100%';
+  const b=E.dn.querySelector('b');b.textContent=u('time');E.dn.hidden=false;try{navigator.vibrate&&navigator.vibrate([60,40,60]);}catch(e){}
+  try{const t=ctx.currentTime;bG.gain.setValueAtTime(1,t);bG.gain.linearRampToValueAtTime(0,t+1.6);}catch(e){}
+  setTimeout(()=>{stopBeat();if(rec)stopRec();if(phase==='done'){E.dn.hidden=true;idleView();}transport();lockWake(false);},1700);transport();}
+function stopAll(){cancelAnimationFrame(raf);stopBeat();if(rec)stopRec();phase='idle';E.cd.hidden=true;E.dn.hidden=true;idleView();transport();lockWake(false);}
+async function startRec(){let stream;try{stream=await getMic({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true}});}catch(e){toast(u('micErr'));return false;}
+  if(!window.MediaRecorder){stream.getTracks().forEach(t=>t.stop());toast(u('micErr'));return false;}
+  try{await ctxReady();}catch(e){}
+  const st=(stream.getAudioTracks()[0]||{getSettings:()=>({})}).getSettings();
+  const lat=Math.min(.4,Math.max(0,(ctx.outputLatency||0)+(ctx.baseLatency||0)+(typeof st.latency==='number'?st.latency:.02)));
+  const dest=ctx.createMediaStreamDestination(),dl=ctx.createDelay(1),dg=ctx.createGain(),ms=ctx.createMediaStreamSource(stream),mg=ctx.createGain(),cp=ctx.createDynamicsCompressor();
+  dl.delayTime.value=lat;dg.gain.value=.8;mg.gain.value=1.5;cp.threshold.value=-14;cp.ratio.value=3;cp.attack.value=.005;cp.release.value=.2;
+  const an=ctx.createAnalyser();an.fftSize=2048;ms.connect(an);dl.connect(dg);dg.connect(cp);ms.connect(mg);mg.connect(cp);cp.connect(dest);
+  const types=['audio/mp4;codecs=mp4a.40.2','audio/mp4','audio/webm;codecs=opus','audio/webm','audio/ogg;codecs=opus'];const mt=types.find(t=>{try{return MediaRecorder.isTypeSupported(t);}catch(e){return false;}})||'';
+  let mr;try{mr=new MediaRecorder(dest.stream,mt?{mimeType:mt,audioBitsPerSecond:160000}:undefined);}catch(e){try{mr=new MediaRecorder(dest.stream);}catch(e2){stream.getTracks().forEach(t=>t.stop());toast(u('micErr'));return false;}}
+  const r={stream,dest,dl,dg,ms,mg,cp,an,td:new Float32Array(2048),vsec:0,mr,chunks:[],beat:cur().name,mime:mt};
+  mr.ondataavailable=e=>{if(e.data&&e.data.size)r.chunks.push(e.data);};
+  mr.onstop=()=>{const type=(mr.mimeType||mt||'audio/webm').split(';')[0];const blob=new Blob(r.chunks,{type});
+    [dl,dg,ms,mg,cp,an].forEach(n=>{try{n.disconnect();}catch(e){}});
+    if(blob.size>3000){takes.unshift({url:URL.createObjectURL(blob),blob,type,beat:r.beat,sec:r.sec||0,vsec:r.vsec,n:takes.length+1});renderTakes();toast(u('saved'));}};
+  mr.start(400);rec=r;recSec=0;E.rt.textContent='0:00';return true;}
+function stopRec(){const r=rec;if(!r)return;rec=null;r.sec=recSec;try{if(r.mr.state!=='inactive')r.mr.stop();}catch(e){}setTimeout(()=>{try{r.stream.getTracks().forEach(t=>t.stop());}catch(e){}},300);if(root)transport();}
+function guard(t){if((t.vsec||0)>=30)return true;try{window._lockMsg&&_lockMsg(t.vsec||0,false,false);const lk=document.getElementById('lkMsg'),la=lk&&lk.querySelector('.lka');if(la)la.addEventListener('click',()=>close(),{capture:true});}catch(e){}return false;}
+function ext(t){return /mp4|m4a|aac/.test(t)?'m4a':/ogg/.test(t)?'ogg':'webm';}
+function renderTakes(){if(!root)return;E.tk.hidden=!takes.length;E.tkl.textContent='';
+  takes.forEach((t,i)=>{const row=document.createElement('div');row.className='tk';
+    const pl=document.createElement('button');pl.type='button';pl.innerHTML=svg(tkPl===t?SV.pause:SV.play);pl.setAttribute('aria-label',u('play'));
+    pl.onclick=()=>{if(tkAudio&&tkPl===t){tkAudio.pause();tkPl=null;renderTakes();return;}if(tkAudio)tkAudio.pause();if(phase==='run'||phase==='count')pause();tkAudio=new Audio(t.url);tkPl=t;tkAudio.onended=()=>{tkPl=null;renderTakes();};tkAudio.play().catch(()=>{});renderTakes();};
+    const nm=document.createElement('b');nm.textContent=u('take')+' '+t.n+' · '+t.beat;const sm=document.createElement('small');sm.textContent=fmt(t.sec);nm.appendChild(sm);
+    const dlb=document.createElement('button');dlb.type='button';dlb.className='dl';dlb.innerHTML=svg(SV.dl);dlb.append(u('dl'));
+    const fname='FREESTYLE_'+t.beat.replace(/[^\w]+/g,'_')+'_'+t.n+'.'+ext(t.type);
+    dlb.onclick=()=>{if(!guard(t))return;const a=document.createElement('a');a.href=t.url;a.download=fname;document.body.appendChild(a);a.click();setTimeout(()=>a.remove(),500);};
+    row.append(pl,nm);
+    try{const f=new File([t.blob],fname,{type:t.type});if(navigator.canShare&&navigator.canShare({files:[f]})){const s=document.createElement('button');s.type='button';s.innerHTML=svg(SV.sh);s.setAttribute('aria-label',u('share'));s.onclick=()=>{if(!guard(t))return;navigator.share({files:[f],title:'Freestyle Session · ATM STUDIO'}).catch(()=>{});};row.append(s);}}catch(e){}
+    const dx=document.createElement('button');dx.type='button';dx.innerHTML=svg(SV.x,1);dx.setAttribute('aria-label',u('del'));dx.onclick=()=>{if(tkPl===t&&tkAudio){tkAudio.pause();tkPl=null;}try{URL.revokeObjectURL(t.url);}catch(e){}takes.splice(takes.indexOf(t),1);renderTakes();};
+    row.append(dlb,dx);E.tkl.appendChild(row);});}
+async function lockWake(on){try{if(on&&!wake&&navigator.wakeLock){wake=await navigator.wakeLock.request('screen');}else if(!on&&wake){wake.release();wake=null;}}catch(e){}}
+function open(){audioKickSafe();build();flist();const RI=window._RANKI;if(!open._did){idx=0;open._did=1;}labels();idleView();root.hidden=false;document.documentElement.classList.add('fsopen');try{history.pushState({fss:1},'');}catch(e){}}
+function close(fromPop){if(!root||root.hidden)return;stopAll();if(tkAudio){tkAudio.pause();tkPl=null;}root.hidden=true;E.sh.hidden=true;document.documentElement.classList.remove('fsopen');if(!fromPop){try{if(history.state&&history.state.fss)history.back();}catch(e){}}}
+addEventListener('popstate',()=>{if(root&&!root.hidden)close(true);});
+document.addEventListener('keydown',e=>{if(!root||root.hidden)return;const tg=e.target;if(tg&&tg.tagName==='INPUT')return;
+  if(e.key===' '||e.code==='Space'){e.preventDefault();e.stopPropagation();onPlay();}else if(e.key==='Escape'){e.stopPropagation();if(!E.sh.hidden)E.sh.hidden=true;else close();}
+  else if(e.key==='r'||e.key==='R'){e.stopPropagation();onRec();}else if(e.key==='ArrowRight'){e.stopPropagation();stepBeat(1);}else if(e.key==='ArrowLeft'){e.stopPropagation();stepBeat(-1);}},true);
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&root&&!root.hidden&&(phase==='run'||phase==='count')&&!rec)pause();});
+new MutationObserver(()=>{labelsBan();if(root)labels();}).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+window._fsOpen=open;
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',banner);else banner();
+})();
+/*FSJS-END*/
 </script>
 </body>
 </html>
