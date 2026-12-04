@@ -2065,6 +2065,16 @@ body.pg[data-pg="edit"] #s-edit .tbr1 .edzoom .edb.ic{width:40px!important}
 .minb{position:relative}
 .ibtn::after,.minb::after{content:"";position:absolute;inset:-8px}
 /*TAP-END*/
+/*HOT-START*/
+.hotb{display:inline-flex;align-items:center;gap:3px;flex:none;font:800 10px/1 Inter,sans-serif;letter-spacing:.8px;text-transform:uppercase;padding:4px 7px;border-radius:999px;color:#fff;margin-right:7px;vertical-align:2px;white-space:nowrap;box-shadow:0 2px 10px rgba(0,0,0,.35)}
+.hotb.r1{background:linear-gradient(135deg,#ff7a18,#ff2d55);box-shadow:0 0 14px rgba(255,80,40,.45);animation:hotP 2.4s ease-in-out infinite}
+.hotb.r2{background:linear-gradient(135deg,#ffcc33,#ff9f1c);color:#1a1100}
+.hotb.r3{background:linear-gradient(135deg,#e9eef5,#9fb3c8);color:#0b1220}
+.tag .hotb{margin:0 0 0 auto}
+@keyframes hotP{0%,100%{box-shadow:0 0 10px rgba(255,80,40,.35)}50%{box-shadow:0 0 18px rgba(255,80,40,.7)}}
+@media (prefers-reduced-motion:reduce){.hotb.r1{animation:none}}
+.ttx .t .hotb{box-shadow:none!important;animation:none;padding:3px 7px;font-size:9.5px;vertical-align:2px}
+/*HOT-END*/
 </style>
 </head>
 <body>
@@ -2791,7 +2801,7 @@ function renderTL(){const el=$('tlist');if(!el)return;el.innerHTML='';const fv=f
   a.forEach(x=>{const m=META[x.slug]||[0,'5'.repeat(NB)];
     const r=document.createElement('div');r.className='beat trow';r.setAttribute('role','listitem');r.dataset.k=x.k;r.dataset.idx=x.i;r.style.setProperty('--c',COLR[x.k]);r.tabIndex=0;
     const cv=document.createElement('span');cv.className='tcv';cv.innerHTML='<i class="tv"></i><svg class="tpl" viewBox="0 0 24 24"><path d="M8 5l11 7-11 7z"/></svg><svg class="tpa" viewBox="0 0 24 24"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg><span class="teq"><i></i><i></i><i></i></span>';
-    const tx=document.createElement('span');tx.className='ttx';const nm=document.createElement('b');nm.className='t';nm.textContent=x.name;const sb=document.createElement('small');
+    const tx=document.createElement('span');tx.className='ttx';const nm=document.createElement('b');nm.className='t';nm.textContent=x.name;{const hb=hotTag(x.slug);if(hb)nm.prepend(hb);}const sb=document.createElement('small');
     const tg=document.createElement('em');tg.textContent=LBL[x.k];const vb=document.createElement('span');vb.className='tmd';vb.textContent=(MOODS[x.slug]||[]).map(moodL).join(' · ');
     sb.append(tg,vb);tx.append(nm,sb);
     const bp=document.createElement('span');bp.className='tbpm';bp.textContent=x.bpm;
@@ -2828,6 +2838,9 @@ function ensureCtx(){
 }
 
 /* ---------- audio a prueba de todo: iOS (switch de silencio, interrupciones), Android, navegadores de apps ---------- */
+/* beats más escuchados (analítica de la app, actualizado 04/12/2026) */
+const HOTB={'new-era':[1,'HOT','🔥'],'reals':[2,'TOP 2','⚡'],'rare':[3,'TOP 3','⭐']};
+function hotTag(slug){const h=HOTB[slug];if(!h)return null;const e=document.createElement('span');e.className='hotb r'+h[0];e.textContent=h[1]+' '+h[2];e.title=h[0]===1?'El beat más escuchado':'Top '+h[0]+' más escuchado';return e;}
 window._micN=0;
 function _asPlay(){try{const as=navigator.audioSession;if(as&&window._micN<=0&&as.type!=='playback')as.type='playback';}catch(e){}}
 function _silentKick(){try{const a=window._silentEl&&window._silentEl();if(a&&a.paused){const p=a.play();if(p&&p.then)p.then(()=>{if(!window._audioBusy||!window._audioBusy())a.pause();},()=>{});}}catch(e){}}
@@ -3107,7 +3120,7 @@ applyLang();
   function card(x,back){
     const m=META[x.slug]||[0,'5'.repeat(NB)];
     const d=document.createElement('div');d.className='dcard'+(back?' back':'');d.style.setProperty('--c',COL[x.k]);
-    const tg=document.createElement('div');tg.className='tag';const b=document.createElement('b');b.textContent=LBL[x.k];const i1=document.createElement('i');i1.textContent='≈ '+x.bpm+' BPM';tg.append(b,i1);
+    const tg=document.createElement('div');tg.className='tag';const b=document.createElement('b');b.textContent=LBL[x.k];const i1=document.createElement('i');i1.textContent='≈ '+x.bpm+' BPM';tg.append(b,i1);{const hb=hotTag(x.slug);if(hb)tg.append(hb);}
     const v=document.createElement('div');v.className='vinyl';const l=document.createElement('div');l.className='lbl';l.textContent=x.name;v.append(l);
     const h=document.createElement('h4');h.textContent=x.name;
     const mt=document.createElement('div');mt.className='dmeta';const sv=document.createElement('span');sv.className='dmoods';x.moods.forEach(m=>{const q=document.createElement('i');q.textContent=moodL(m);q.style.setProperty('--m',MOODC[m]);sv.append(q);});
