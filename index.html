@@ -2879,7 +2879,7 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden&&ctx&&ctx.
 const RAW=new Map(),DEC=new Map(),LRU=[];
 const _k=(()=>{const h='9c3e71a2d45b08f6'+'e1273c9a5db4806f'+'2ec1958a37f04b6d'+'13a8c52e7f906bd4';const o=new Uint8Array(32);for(let i=0;i<32;i++)o[i]=parseInt(h.substr(i*2,2),16);return o;})();
 function _ux(ab){const d=new Uint8Array(ab),k=_k,n=d.length;for(let i=0;i<n;i++)d[i]^=k[i&31]^((i>>5)&255);return d.buffer;}
-function prefetch(id){if(!id||RAW.has(id))return RAW.get(id);const p=fetch('bx/'+id+'.mp3',{credentials:'omit'}).then(r=>{if(!r.ok)throw new Error('http');return r.arrayBuffer();}).then(_ux).catch(e=>{RAW.delete(id);throw e;});RAW.set(id,p);
+function prefetch(id){if(!id||RAW.has(id))return RAW.get(id);const p=fetch('bx/'+id+'.mp3',{cache:'no-store',credentials:'omit'}).then(r=>{if(!r.ok)throw new Error('http');return r.arrayBuffer();}).then(_ux).catch(e=>{RAW.delete(id);throw e;});RAW.set(id,p);
   if(RAW.size>12){const k=RAW.keys().next().value;if(k!==id)RAW.delete(k);}return p;}
 window._prefetch=id=>{const p=prefetch(id);if(p)p.catch(()=>{});};
 async function getBuf(id){
