@@ -2001,6 +2001,11 @@ textarea.labhit{box-shadow:0 0 0 2px #b5835a!important;transition:box-shadow .3s
 .lnb .lndel{border:1px solid #4a1d22;color:#ff6b78}
 .lnb .lndel:hover{background:#2a1013}
 .lnb .lnok{background:#232323;color:#fff}
+.edaddl{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:9px;width:100%;margin-top:10px;padding:11px 14px;border-radius:14px;border:1px dashed #3a3a3a;background:#0b0b0b;color:#e6e6e6;font:800 12px/1 Inter,sans-serif;letter-spacing:1px;text-transform:uppercase;transition:.15s}
+.edaddl:hover{border-color:#fff;background:#131313}
+.edaddl[hidden]{display:none}
+.edaddl span{width:24px;height:24px;border-radius:50%;background:#fff;color:#000;display:grid;place-items:center;font-size:18px;font-weight:700;line-height:1}
+.edaddl em{font-style:normal}
 /*LANES-END*/
 </style>
 </head>
@@ -2186,7 +2191,7 @@ textarea.labhit{box-shadow:0 0 0 2px #b5835a!important;transition:box-shadow .3s
       <div class="edheads" id="edHeads"><div class="edrh"></div></div>
       <div class="edscroll" id="edScroll"><div class="edcanvas" id="edCanvas"><div class="edruler" id="edRuler"></div><div class="edlanes" id="edLanes"></div><div class="edph" id="edPh"></div></div></div>
     </div>
-    <div class="edmini" id="edMini"><canvas id="edMiniC"></canvas><div class="edvw" id="edWin"><i class="l"></i><i class="r"></i><b class="vgrip"><s></s><s></s><s></s></b><em class="vwl" id="edVwl"></em></div><div class="edmph" id="edMph"></div></div>
+    <div class="edmini" id="edMini"><canvas id="edMiniC"></canvas><div class="edvw" id="edWin"><i class="l"></i><i class="r"></i><b class="vgrip"><s></s><s></s><s></s></b><em class="vwl" id="edVwl"></em></div><div class="edmph" id="edMph"></div></div><button type="button" class="edaddl" id="edAddL"><span>+</span><em></em></button>
     <p class="edempty" id="edEmpty"></p>
     <div class="edinsp" id="edInsp"></div>
     </div>
@@ -3750,7 +3755,7 @@ TX.de=Object.assign({},TX.en,{t:'Editor',exp:'Exportieren',add:'Vocal hinzufüge
 const t=k=>(TX[L]||TX.en)[k];
 const VC=['#ff5a7a','#4dd2ff','#ffd166','#7cf29a','#c792ff','#ff9f1c'];
 const FXD={clean:[0,0],studio:[.14,0],radio:[0,0],echo:[.22,.24]};
-let VL=6,GL={},_edTgt=null;const VLMAX=16;
+let VL=4,GL={},_edTgt=null;const VLMAX=16;
 const LNS={es:{sec:'Sección de voz',nm:'Nombre',vol:'Volumen',addV:'Agregar voz',del:'Eliminar sección',addL:'Agregar sección de voz',max:'Máximo 16 secciones',done:'Listo',ren:'Tocá el nombre para editar'},en:{sec:'Vocal lane',nm:'Name',vol:'Volume',addV:'Add vocal',del:'Delete lane',addL:'Add vocal lane',max:'Max 16 lanes',done:'Done',ren:'Tap the name to edit'},pt:{sec:'Faixa de voz',nm:'Nome',vol:'Volume',addV:'Adicionar voz',del:'Excluir faixa',addL:'Adicionar faixa de voz',max:'Máximo 16 faixas',done:'Pronto',ren:'Toque no nome para editar'},fr:{sec:'Piste voix',nm:'Nom',vol:'Volume',addV:'Ajouter une voix',del:'Supprimer la piste',addL:'Ajouter une piste voix',max:'16 pistes maximum',done:'OK',ren:'Touche le nom pour modifier'},it:{sec:'Traccia voce',nm:'Nome',vol:'Volume',addV:'Aggiungi voce',del:'Elimina traccia',addL:'Aggiungi traccia voce',max:'Massimo 16 tracce',done:'Fatto',ren:'Tocca il nome per modificarlo'},de:{sec:'Vocal-Spur',nm:'Name',vol:'Lautstärke',addV:'Vocal hinzufügen',del:'Spur löschen',addL:'Vocal-Spur hinzufügen',max:'Maximal 16 Spuren',done:'Fertig',ren:'Tippe auf den Namen zum Bearbeiten'}};
 const ln_=k=>{const l=(document.documentElement.lang||'es').slice(0,2);return (LNS[l]||LNS.en)[k];};
 const nVox=()=>tracks.filter(x=>x.type==='vox').length;const vlN=()=>Math.max(VL,nVox());
@@ -3797,7 +3802,7 @@ async function restore(){if(loaded)return;loaded=true;await new Promise(r=>setTi
   if(st&&st.b&&BEATS[st.b[0]]&&BEATS[st.b[0]][st.b[1]])await setBeat(st.b[0],st.b[1],true);else if(typeof cs!=='undefined'&&BEATS[cs]&&BEATS[cs][ci])await setBeat(cs,ci,true);
   const b=tracks.find(x=>x.type==='beat');if(b&&st&&st.bv){b.vol=st.bv[0];b.mute=st.bv[1];b.solo=st.bv[2];b.pan=st.bv[3]||0;b.eq=st.bv[4]||EQ0();}
   if(st&&st.m!=null)master.vol=st.m;
-  if(st&&st.vl)VL=Math.max(1,Math.min(VLMAX,+st.vl||6));if(st&&st.gl&&typeof st.gl==='object')GL=st.gl;
+  if(st&&st.vl){VL=Math.max(1,Math.min(VLMAX,+st.vl||4));if(VL===6&&!Object.keys(st.gl||{}).some(k=>+k>=4))VL=4;}if(st&&st.gl&&typeof st.gl==='object')GL=st.gl;
   if(st&&st.v)for(const v of st.v){const tk=takes.find(x=>x.id===v.take);if(tk)await addVox(tk,v);}
   render();}
 /* ---------- autotune ---------- */
@@ -3856,7 +3861,8 @@ function drawClip(cv,c,col){const w=Math.max(1,Math.round(c.len*pps)),h=cv.clien
 function btns(){const has=!!selC;['edDel','edSplit','edNl','edNr','edDup'].forEach(id=>$(id).disabled=!has);$('edUndo').disabled=!H.length;$('edRedo').disabled=!R.length;}
 function setVolLive(tr){try{if(tr._g&&tr._g.context)tr._g.gain.setTargetAtTime(VG(tr.vol),tr._g.context.currentTime,.03);}catch(e){}}
 function shiftGL(from){const o={};Object.keys(GL).forEach(k=>{const i=+k;if(i<from)o[i]=GL[k];else if(i>from)o[i-1]=GL[k];});GL=o;}
-function addLane(){if(vlN()>=VLMAX){toast(ln_('max'));return;}commit();VL=vlN()+1;render();save();requestAnimationFrame(()=>{const hs=$('edHeads').querySelectorAll('.edhd.ghost');const l=hs[hs.length-1];if(l)l.scrollIntoView({block:'nearest',behavior:'smooth'});});}
+function addLane(){if(vlN()>=VLMAX){toast(ln_('max'));return;}commit();VL=vlN()+1;render();save();}
+setTimeout(()=>{const ab=$('edAddL');if(ab)ab.onclick=e=>{e.stopPropagation();addLane();};},0);
 function delLane(tr,k){commit();if(tr){const pos=tracks.filter(x=>x.type==='vox').indexOf(tr);stop();tracks.splice(tracks.indexOf(tr),1);if(selT===tr.id){selT=null;selC=null;}const nv=nVox();if(pos>=0)shiftGL(pos);VL=Math.max(nv,VL-1);}
   else if(k!=null){shiftGL(k);VL=Math.max(nVox(),VL-1);}
   closeSheet();render();save();}
@@ -3905,7 +3911,8 @@ function render(){const heads=$('edHeads'),lanes=$('edLanes'),ruler=$('edRuler')
    for(let k=nv;k<vlN();k++){const h=document.createElement('div');h.className='edhd ghost';const nm=document.createElement('b');nm.className='ren';nm.textContent=(GL[k]&&GL[k].n)||(TK+' '+(k+1));nm.title=ln_('ren');nm.onclick=e=>{e.stopPropagation();laneSheet(null,k);};const sm=document.createElement('small');sm.textContent='+';h.append(nm,sm);heads.appendChild(h);
      const ln=document.createElement('div');ln.className='edlane ghost';ln.style.width=W+'px';const hn=document.createElement('span');hn.className='ghn';hn.textContent='+ '+HN;ln.appendChild(hn);
      const go=e=>{e.stopPropagation();_edTgt=k;menu();};h.onclick=go;hn.onclick=go;ln.addEventListener('pointerdown',e=>{if(e.target!==ln)return;panStart(e,ln);});lanes.appendChild(ln);}
-   if(vlN()<VLMAX){const h=document.createElement('div');h.className='edhd addl';const bt=document.createElement('button');bt.type='button';bt.innerHTML='<span>+</span>'+ln_('addL');bt.onclick=e=>{e.stopPropagation();addLane();};h.appendChild(bt);heads.appendChild(h);const ln=document.createElement('div');ln.className='edlane addl';ln.style.width=W+'px';ln.addEventListener('pointerdown',e=>{if(e.target!==ln)return;panStart(e,ln);});lanes.appendChild(ln);}}
+}
+  {const ab=$('edAddL');if(ab){ab.hidden=vlN()>=VLMAX;ab.querySelector('em').textContent=ln_('addL');}}
   $('edEmpty').textContent=tracks.some(x=>x.type==='vox')?t('tip'):t('empty');
   $('edSnap').value=String(snapV);$('edMet').classList.toggle('on',met);$('edMv').value=master.vol;
   box.classList.toggle('edcol',!!UI.col);box.classList.toggle('edfull',!!UI.full);document.documentElement.classList.toggle('edlock',!!UI.full);
