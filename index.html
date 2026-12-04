@@ -2007,6 +2007,22 @@ textarea.labhit{box-shadow:0 0 0 2px #b5835a!important;transition:box-shadow .3s
 .edaddl span{width:24px;height:24px;border-radius:50%;background:#fff;color:#000;display:grid;place-items:center;font-size:18px;font-weight:700;line-height:1}
 .edaddl em{font-style:normal}
 /*LANES-END*/
+/*HUB-START*/
+.edtb2>.edbv{margin-left:0;width:100%;box-sizing:border-box}.edtb2>.edbv input{flex:1;width:auto}
+.tbr1 .edzoom{margin-left:4px}
+body.pg[data-pg="edit"] #s-edit .edtb2{padding-top:8px!important;background:linear-gradient(180deg,#121212,#070707)!important}
+body.pg[data-pg="edit"] #s-edit .tbr1{order:0;flex-wrap:wrap!important;row-gap:8px;gap:8px}
+body.pg[data-pg="edit"] #s-edit .tbtr{flex:1 1 100%;order:0}
+body.pg[data-pg="edit"] #s-edit .tblcd{order:-1}
+body.pg[data-pg="edit"] #s-edit .tbr1 .edadd{order:1}
+body.pg[data-pg="edit"] #s-edit .tbr1 .edadd .edb.wide{height:44px;border-radius:14px;padding:0 14px;background:#fff;color:#000;border-color:#fff}
+body.pg[data-pg="edit"] #s-edit .tbr1 .edadd .edb.wide span{display:inline}
+body.pg[data-pg="edit"] #s-edit .tbhist{order:2}
+body.pg[data-pg="edit"] #s-edit .tbr1 .edzoom{order:3;margin-left:auto;border-radius:14px}
+body.pg[data-pg="edit"] #s-edit .tbr1 .edzoom .edb.ic{width:46px;height:44px;font-size:22px}
+body.pg[data-pg="edit"] #s-edit .tbr2{order:1}
+body.pg[data-pg="edit"] #s-edit .edtb2>.edbv{order:2;position:static;height:36px}
+/*HUB-END*/
 </style>
 </head>
 <body>
@@ -2175,17 +2191,20 @@ textarea.labhit{box-shadow:0 0 0 2px #b5835a!important;transition:box-shadow .3s
         <div class="tbtr"><button type="button" class="edb ic" id="edHome" aria-label="Inicio"><svg viewBox="0 0 24 24"><path d="M6 5v14M19 5L9 12l10 7z"/></svg></button><button type="button" class="edplay" id="edPlay" aria-label="Play"><svg class="pl" viewBox="0 0 24 24"><path d="M8 5l11 7-11 7z"/></svg><svg class="pa" viewBox="0 0 24 24"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg></button>
           <button type="button" class="edrec" id="edRec" aria-label="REC"><i></i><span>REC</span></button>
           <div class="tblcd"><span class="edtime" id="edTime">0:00.0</span><small id="edPos">1.1 · 90 BPM</small></div></div>
+        <div class="edadd"><button type="button" class="edb wide" id="edAdd"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg><span></span></button><div class="edmenu" id="edMenu" hidden></div></div>
         <div class="tbhist"><button type="button" class="edb ic" id="edUndo"><svg viewBox="0 0 24 24"><path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg></button><button type="button" class="edb ic" id="edRedo"><svg viewBox="0 0 24 24"><path d="M15 14l5-5-5-5"/><path d="M20 9H10a6 6 0 0 0 0 12h3"/></svg></button></div>
-        <label class="edbv" id="edBvW"><svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16 9.5a3.5 3.5 0 0 1 0 5"/></svg><span id="edBvL">Beat</span><input type="range" id="edBv" min="0" max="1.5" step="0.01" value="0.85"><b id="edBvV"></b></label>
+        <span class="tbg edzoom"><button type="button" class="edb ic" id="edZo">−</button><span class="zlab"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/></svg></span><button type="button" class="edb ic" id="edZi">+</button></span>
+        
         <label class="edmv"><span id="edMvL"></span><input type="range" id="edMv" min="0" max="1.5" step="0.01" value="1"><i class="edmet"><b id="edMeter"></b></i></label>
       </div>
       <div class="tbr2">
-        <div class="edadd"><button type="button" class="edb wide" id="edAdd"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg><span></span></button><div class="edmenu" id="edMenu" hidden></div></div>
+        
         <span class="tbg"><button type="button" class="edb" id="edSplit"><svg viewBox="0 0 24 24"><path d="M6 4l12 16M18 4L6 20"/><circle cx="6" cy="6" r="2.5"/><circle cx="6" cy="18" r="2.5"/></svg><span></span></button><button type="button" class="edb" id="edDup"><svg viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg><span></span></button><button type="button" class="edb" id="edDel"><svg viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg><span></span></button></span>
         <span class="tbg ednudge"><button type="button" class="edb" id="edNl">−10<small>ms</small></button><button type="button" class="edb" id="edNr">+10<small>ms</small></button></span>
         <span class="tbg"><label class="edsel"><svg viewBox="0 0 24 24"><path d="M6 3v7a6 6 0 0 0 12 0V3M6 7h4M14 7h4"/></svg><span id="edSnapL"></span><select id="edSnap"></select></label><button type="button" class="edb tog ic" id="edMet"><svg viewBox="0 0 24 24"><path d="M8 21l3-17h2l3 17zM12 14l6-8"/></svg></button></span>
-        <span class="tbg edzoom"><button type="button" class="edb ic" id="edZo">−</button><span class="zlab"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/></svg></span><button type="button" class="edb ic" id="edZi">+</button></span>
+        
       </div>
+      <label class="edbv" id="edBvW"><svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16 9.5a3.5 3.5 0 0 1 0 5"/></svg><span id="edBvL">Beat</span><input type="range" id="edBv" min="0" max="1.5" step="0.01" value="0.85"><b id="edBvV"></b></label>
     </div>
     <div class="edarea" id="edArea">
       <div class="edheads" id="edHeads"><div class="edrh"></div></div>
