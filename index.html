@@ -2023,6 +2023,15 @@ body.pg[data-pg="edit"] #s-edit .tbr1 .edzoom .edb.ic{width:46px;height:44px;fon
 body.pg[data-pg="edit"] #s-edit .tbr2{order:1}
 body.pg[data-pg="edit"] #s-edit .edtb2>.edbv{order:2;position:static;height:36px}
 /*HUB-END*/
+/*SWIPE-START*/
+.edswipe{position:relative;height:40px;margin-top:8px;border-radius:12px;background:repeating-linear-gradient(90deg,#070707 0 14px,#0b0b0b 14px 28px);border:1px solid #1f1f1f;display:flex;align-items:center;justify-content:center;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
+.edswipe:active,#s-edit.panning .edswipe,.edit.panning .edswipe{cursor:grabbing;border-color:#3a3a3a}
+.edswipe span{display:inline-flex;align-items:center;gap:8px;font:800 10.5px/1 Inter,sans-serif;letter-spacing:1.3px;text-transform:uppercase;color:#6a6a6a;pointer-events:none}
+.edswipe svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.edswipe em{font-style:normal}
+@media (pointer:fine){.edswipe{display:none}}
+.edlane,.ghn,.edhd{user-select:none;-webkit-user-select:none}
+/*SWIPE-END*/
 </style>
 </head>
 <body>
@@ -2210,6 +2219,7 @@ body.pg[data-pg="edit"] #s-edit .edtb2>.edbv{order:2;position:static;height:36px
       <div class="edheads" id="edHeads"><div class="edrh"></div></div>
       <div class="edscroll" id="edScroll"><div class="edcanvas" id="edCanvas"><div class="edruler" id="edRuler"></div><div class="edlanes" id="edLanes"></div><div class="edph" id="edPh"></div></div></div>
     </div>
+    <div class="edswipe" id="edSwipe"><span><svg viewBox="0 0 24 24"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M3 12h18"/></svg><em></em></span></div>
     <div class="edmini" id="edMini"><canvas id="edMiniC"></canvas><div class="edvw" id="edWin"><i class="l"></i><i class="r"></i><b class="vgrip"><s></s><s></s><s></s></b><em class="vwl" id="edVwl"></em></div><div class="edmph" id="edMph"></div></div><button type="button" class="edaddl" id="edAddL"><span>+</span><em></em></button>
     <p class="edempty" id="edEmpty"></p>
     <div class="edinsp" id="edInsp"></div>
@@ -3881,6 +3891,7 @@ function btns(){const has=!!selC;['edDel','edSplit','edNl','edNr','edDup'].forEa
 function setVolLive(tr){try{if(tr._g&&tr._g.context)tr._g.gain.setTargetAtTime(VG(tr.vol),tr._g.context.currentTime,.03);}catch(e){}}
 function shiftGL(from){const o={};Object.keys(GL).forEach(k=>{const i=+k;if(i<from)o[i]=GL[k];else if(i>from)o[i-1]=GL[k];});GL=o;}
 function addLane(){if(vlN()>=VLMAX){toast(ln_('max'));return;}commit();VL=vlN()+1;render();save();}
+setTimeout(()=>{const sw=$('edSwipe');if(sw){sw.addEventListener('pointerdown',e=>panStart(e,sw));const L3=(document.documentElement.lang||'es').slice(0,2);const SWT={es:'Deslizá acá para moverte',en:'Swipe here to move',pt:'Deslize aqui para mover',fr:'Glisse ici pour te déplacer',it:'Scorri qui per muoverti',de:'Hier wischen zum Scrollen'};const st=()=>{sw.querySelector('em').textContent=SWT[(document.documentElement.lang||'es').slice(0,2)]||SWT.en;};st();new MutationObserver(st).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});}},0);
 setTimeout(()=>{const ab=$('edAddL');if(ab)ab.onclick=e=>{e.stopPropagation();addLane();};},0);
 function delLane(tr,k){commit();if(tr){const pos=tracks.filter(x=>x.type==='vox').indexOf(tr);stop();tracks.splice(tracks.indexOf(tr),1);if(selT===tr.id){selT=null;selC=null;}const nv=nVox();if(pos>=0)shiftGL(pos);VL=Math.max(nv,VL-1);}
   else if(k!=null){shiftGL(k);VL=Math.max(nVox(),VL-1);}
@@ -3929,7 +3940,7 @@ function render(){const heads=$('edHeads'),lanes=$('edLanes'),ruler=$('edRuler')
   {const nv=tracks.filter(x=>x.type==='vox').length,L=(document.documentElement.lang||'es').slice(0,2),TK={es:'Voz',en:'Vocal',pt:'Voz',fr:'Voix',it:'Voce',de:'Vocal'}[L]||'Voz',HN={es:'Vacío · tocá para agregar una voz',en:'Empty · tap to add a vocal',pt:'Vazio · toque para adicionar voz',fr:'Vide · touche pour ajouter une voix',it:'Vuoto · tocca per aggiungere una voce',de:'Leer · tippe, um Vocals hinzuzufügen'}[L]||'';
    for(let k=nv;k<vlN();k++){const h=document.createElement('div');h.className='edhd ghost';const nm=document.createElement('b');nm.className='ren';nm.textContent=(GL[k]&&GL[k].n)||(TK+' '+(k+1));nm.title=ln_('ren');nm.onclick=e=>{e.stopPropagation();laneSheet(null,k);};const sm=document.createElement('small');sm.textContent='+';h.append(nm,sm);heads.appendChild(h);
      const ln=document.createElement('div');ln.className='edlane ghost';ln.style.width=W+'px';const hn=document.createElement('span');hn.className='ghn';hn.textContent='+ '+HN;ln.appendChild(hn);
-     const go=e=>{e.stopPropagation();_edTgt=k;menu();};h.onclick=go;hn.onclick=go;ln.addEventListener('pointerdown',e=>{if(e.target!==ln)return;panStart(e,ln);});lanes.appendChild(ln);}
+     const go=e=>{e.stopPropagation();if(Date.now()-_panT<400)return;_edTgt=k;menu();};h.onclick=go;hn.onclick=go;ln.addEventListener('pointerdown',e=>{if(e.target!==ln&&e.target!==hn)return;panStart(e,ln);});lanes.appendChild(ln);}
 }
   {const ab=$('edAddL');if(ab){ab.hidden=vlN()>=VLMAX;ab.querySelector('em').textContent=ln_('addL');}}
   $('edEmpty').textContent=tracks.some(x=>x.type==='vox')?t('tip'):t('empty');
@@ -3997,9 +4008,13 @@ function bvInit(){const r=$('edBv');if(!r)return;let c=false;r.addEventListener(
   r.addEventListener('input',()=>{const b=tracks.find(x=>x.type==='beat');if(!b)return;b.vol=+r.value;if(b._g&&eplay)try{b._g.gain.setTargetAtTime(VG(b.vol),ctx.currentTime,.02);}catch(e){}bvPaint();const ip=$('edInsp');if(selT===b.id&&ip){}});
   $('edBvW').querySelector('svg').addEventListener('click',e=>{e.preventDefault();const b=tracks.find(x=>x.type==='beat');if(!b)return;commit();if(b.vol>0){b._pv=b.vol;b.vol=0;}else b.vol=b._pv||.85;if(b._g&&eplay)try{b._g.gain.setTargetAtTime(VG(b.vol),ctx.currentTime,.02);}catch(e){}save();render();});}
 /* ---------- navegación: paneo, scrub, minimapa ---------- */
-function panStart(e,el){const sc=$('edScroll'),x0=e.clientX,s0=sc.scrollLeft,id=e.pointerId;let moved=false;try{el.setPointerCapture(id);}catch(_){}
-  const mv=ev=>{if(ev.pointerId!==id)return;const d=ev.clientX-x0;if(!moved&&Math.abs(d)<5)return;moved=true;box.classList.add('panning');sc.scrollLeft=s0-d;};
-  const up=ev=>{if(ev.pointerId!==id)return;el.removeEventListener('pointermove',mv);el.removeEventListener('pointerup',up);el.removeEventListener('pointercancel',up);box.classList.remove('panning');if(!moved)setCursor(ev);};
+let _panT=0,_panRaf=0;
+function panStart(e,el){const sc=$('edScroll'),x0=e.clientX,s0=sc.scrollLeft,id=e.pointerId;let moved=false,lx=x0,lt=performance.now(),vel=0;cancelAnimationFrame(_panRaf);try{el.setPointerCapture(id);}catch(_){}
+  sc.style.scrollBehavior='auto';
+  const mv=ev=>{if(ev.pointerId!==id)return;const d=ev.clientX-x0;if(!moved&&Math.abs(d)<5)return;moved=true;box.classList.add('panning');sc.scrollLeft=s0-d;const now=performance.now(),dt=Math.max(1,now-lt);vel=.8*((ev.clientX-lx)/dt)+.2*vel;lx=ev.clientX;lt=now;};
+  const up=ev=>{if(ev.pointerId!==id)return;el.removeEventListener('pointermove',mv);el.removeEventListener('pointerup',up);el.removeEventListener('pointercancel',up);box.classList.remove('panning');
+    if(!moved){if(!el.classList.contains('edswipe'))setCursor(ev);return;}_panT=Date.now();
+    if(performance.now()-lt<80&&Math.abs(vel)>.15){let v=vel*16;const step=()=>{sc.scrollLeft-=v;v*=.94;if(Math.abs(v)>.4)_panRaf=requestAnimationFrame(step);};_panRaf=requestAnimationFrame(step);}};
   el.addEventListener('pointermove',mv);el.addEventListener('pointerup',up);el.addEventListener('pointercancel',up);}
 function scrubStart(e){const el=$('edRuler'),id=e.pointerId,tch=e.pointerType==='touch',x0=e.clientX,y0=e.clientY;let go=!tch,dead=false,was=false;
   const begin=ev=>{go=true;try{el.setPointerCapture(id);}catch(_){}was=eplay;if(was)stop();setCursor(ev);};
