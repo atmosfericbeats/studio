@@ -2006,6 +2006,7 @@ textarea.labhit{box-shadow:0 0 0 2px #b5835a!important;transition:box-shadow .3s
 .edaddl[hidden]{display:none}
 .edaddl span{width:24px;height:24px;border-radius:50%;background:#fff;color:#000;display:grid;place-items:center;font-size:18px;font-weight:700;line-height:1}
 .edaddl em{font-style:normal}
+.hpq{margin:-4px 2px 16px;font-size:14.5px;line-height:1.5;color:#bdbdbd}
 /*LANES-END*/
 /*HUB-START*/
 .edtb2>.edbv{margin-left:0;width:100%;box-sizing:border-box}.edtb2>.edbv input{flex:1;width:auto}
@@ -2474,6 +2475,15 @@ function micHelp(){if(document.getElementById('micHelp'))return;const L=(documen
     en:['Turn on the microphone',ios?['Open iPhone <b>Settings</b>','Go to <b>Apps → Safari</b>','Under <b>Microphone</b> choose <b>Ask</b> or <b>Allow</b>','Fully close ATM STUDIO (swipe it up) and open it again','When asked, tap <b>Allow</b>']:['Click the lock/icon next to the address','Set <b>Microphone</b> to <b>Allow</b>','Reload the page'],'Got it','Enable microphone','Microphone ready! Tap Record again','Still blocked: follow the steps above']};
   const m=M[L]||M.en;const d=document.createElement('div');d.id='micHelp';d.innerHTML='<div class="mhx"><b class="mht"></b><ol></ol><button type="button" class="mhgo"></button><button type="button" class="mhok"></button><p class="mhs"></p></div>';
   d.querySelector('.mht').textContent='🎙️ '+m[0];const ol=d.querySelector('ol');m[1].forEach(x=>{const li=document.createElement('li');li.innerHTML=x;ol.appendChild(li);});const b=d.querySelector('.mhok');b.textContent=m[2];b.onclick=()=>d.remove();const g=d.querySelector('.mhgo'),st=d.querySelector('.mhs');g.textContent='🎙️ '+m[3];g.onclick=async()=>{g.disabled=true;try{try{if(navigator.audioSession)navigator.audioSession.type='play-and-record';}catch(e){}const x=await navigator.mediaDevices.getUserMedia({audio:true});x.getTracks().forEach(t=>t.stop());try{if(navigator.audioSession)navigator.audioSession.type='playback';}catch(e){}d.remove();toast(m[4]);}catch(e){st.textContent=m[5];g.disabled=false;}};d.onclick=e=>{if(e.target===d)d.remove();};document.body.appendChild(d);}
+window._fbGuard=(ac,node,onTrip,stream)=>{let an=null,iv=0,hot=0,lastBin=-9,done=false;const stop=()=>{done=true;clearInterval(iv);try{node.disconnect(an);}catch(e){}};
+  try{an=ac.createAnalyser();an.fftSize=2048;an.smoothingTimeConstant=0;node.connect(an);}catch(e){return {stop(){}};}const buf=new Float32Array(an.fftSize),fq=new Float32Array(an.frequencyBinCount);
+  iv=setInterval(()=>{if(done)return;if(stream&&stream.getTracks().every(t=>t.readyState==='ended')){stop();return;}
+    an.getFloatTimeDomainData(buf);let sq=0;for(let i=0;i<buf.length;i++)sq+=buf[i]*buf[i];const rms=Math.sqrt(sq/buf.length);
+    let tonal=false,bin=-1;if(rms>.1){an.getFloatFrequencyData(fq);let mx=-1e9,sum=0,n=0;for(let i=4;i<fq.length*.6;i++){const v=fq[i];if(v>mx){mx=v;bin=i;}if(isFinite(v)){sum+=v;n++;}}tonal=n&&(mx-sum/n)>38;}
+    if(tonal&&Math.abs(bin-lastBin)<=2)hot++;else hot=tonal?1:Math.max(0,hot-2);lastBin=bin;
+    if(hot>=16){stop();try{onTrip();}catch(e){}}},60);
+  return {stop};};
+window._fbMsg=()=>({es:'Se estaba acoplando: apagué la escucha de tu voz. Para escucharte usá auriculares.',en:'Feedback detected: I turned off voice monitoring. Use headphones to hear yourself.',pt:'Microfonia detectada: desliguei o retorno da voz. Use fones para se ouvir.',fr:'Larsen détecté : j\'ai coupé le retour voix. Mets un casque pour t\'entendre.',it:'Rientro rilevato: ho spento l\'ascolto della voce. Usa le cuffie.',de:'Rückkopplung erkannt: Mithören ist aus. Nutze Kopfhörer.'}[(document.documentElement.lang||'es').slice(0,2)]||'Feedback detected: monitoring off. Use headphones.');
 async function getMic(c){const s=await getMic0(c);try{const as=navigator.audioSession;if(as){const iv=setInterval(()=>{if(s.getTracks().every(t=>t.readyState==='ended')){clearInterval(iv);try{as.type='playback';}catch(e){}}},1000);}}catch(e){}return s;}
 async function getMic0(c){const md=navigator.mediaDevices;if(!md||!md.getUserMedia){micHelp();throw new Error('nomic');}
   try{if(navigator.audioSession)navigator.audioSession.type='play-and-record';}catch(e){}
@@ -3224,7 +3234,7 @@ const PRE={natural:{hp:60,comp:20,pres:0,air:0,rev:5,dly:0},studio:{hp:90,comp:5
 const DEF=Object.assign({preset:'studio',dev:'',vin:0,beat:-4,vox:0,lat:0,mon:false},PRE.studio);
 let S=Object.assign({},DEF);try{Object.assign(S,JSON.parse(localStorage.getItem(KEY)||'{}'));}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}};
-try{if(!localStorage.getItem('atmos_mon2')){if(!S.nohp)S.mon=true;save();localStorage.setItem('atmos_mon2','1');}}catch(e){}
+try{localStorage.setItem('atmos_mon2','1');if(!localStorage.getItem('atmos_mon3')){S.mon=false;save();localStorage.setItem('atmos_mon3','1');}}catch(e){}
 const db=v=>Math.pow(10,v/20);
 let irCache=null;
 function ir(ctx){if(irCache&&irCache.sampleRate===ctx.sampleRate)return irCache;const len=Math.floor(ctx.sampleRate*2.2),b=ctx.createBuffer(2,len,ctx.sampleRate);
@@ -3296,7 +3306,7 @@ function sync(){const m=document.getElementById('mxm');if(!m)return;
 async function devices(){const m=document.getElementById('mxm');const sel=m.querySelector('.mxdev select');try{const ds=(await navigator.mediaDevices.enumerateDevices()).filter(d=>d.kind==='audioinput');
   sel.innerHTML='';const o=document.createElement('option');o.value='';o.textContent=L('mxDevDef');sel.appendChild(o);
   ds.forEach((d,i)=>{if(d.deviceId==='default'||!d.deviceId)return;const x=document.createElement('option');x.value=d.deviceId;x.textContent=d.label||('Mic '+(i+1));sel.appendChild(x);});sel.value=S.dev;if(sel.value!==S.dev){sel.value='';}}catch(e){}}
-function apply(){const n=MIX.live;if(n){n.upd();if(n.mon){try{n.out.disconnect(n.mon);}catch(e){}n.mon=null;}if(S.mon&&n.ctx){n.mon=n.ctx.destination;n.out.connect(n.mon);}}
+function apply(){const n=MIX.live;if(n){n.upd();if(n.mon){try{n.out.disconnect(n.mon);}catch(e){}n.mon=null;}if(n.fg){n.fg.stop();n.fg=null;}if(S.mon&&n.ctx){n.mon=n.ctx.destination;n.out.connect(n.mon);n.fg=_fbGuard(n.ctx,n.out,()=>{S.mon=false;save();try{n.out.disconnect(n.mon);}catch(e){}n.mon=null;try{sync();}catch(e){}toast(_fbMsg());});}}
   if(MIX.beatNode)MIX.beatNode.gain.setTargetAtTime(MIX.beatGain(),MIX.beatNode.context.currentTime,.03);
   if(test)test.n.upd();if(test){try{test.n.out.disconnect(test.ac.destination);}catch(e){}if(S.mon)test.n.out.connect(test.ac.destination);}}
 async function startTest(){try{const st=await getMic(MIX.constraints());const ac=new (window.AudioContext||window.webkitAudioContext)();
@@ -3316,8 +3326,8 @@ let pre=null,preBusy=false;
 const ML={es:['Escuchar mi voz con efectos','En los auriculares, en vivo','Activado · usá auriculares'],en:['Hear my voice with effects','Live in your headphones','On · use headphones'],pt:['Ouvir minha voz com efeitos','Ao vivo nos fones','Ativado · use fones'],fr:['Entendre ma voix avec effets','En direct dans le casque','Activé · mets un casque'],it:['Sentire la mia voce con effetti','Dal vivo in cuffia','Attivo · usa le cuffie'],de:['Meine Stimme mit Effekten hören','Live im Kopfhörer','An · Kopfhörer nutzen']};
 const ml=i=>(ML[(document.documentElement.lang||'es').slice(0,2)]||ML.es)[i];
 async function preStart(){if(pre||preBusy||MIX.live||!S.mon||window._edRecOn)return;preBusy=true;try{ensureCtx();if(ctx.state==='suspended')await ctx.resume();const st=await getMic(MIX.constraints());
-  if(!S.mon||MIX.live||window._edRecOn){st.getTracks().forEach(t=>t.stop());return;}const src=ctx.createMediaStreamSource(st);const n=MIX.chain(ctx,src);n.ctx=ctx;n.out.connect(ctx.destination);pre={st,n,src};}catch(e){}finally{preBusy=false;monUI();}}
-function preStop(){if(!pre)return;try{pre.n.stop();}catch(e){}try{pre.src.disconnect();}catch(e){}pre.st.getTracks().forEach(t=>t.stop());pre=null;monUI();}
+  if(!S.mon||MIX.live||window._edRecOn){st.getTracks().forEach(t=>t.stop());return;}const src=ctx.createMediaStreamSource(st);const n=MIX.chain(ctx,src);n.ctx=ctx;n.out.connect(ctx.destination);pre={st,n,src};pre.fg=_fbGuard(ctx,n.out,()=>{S.mon=false;save();preStop();try{sync();}catch(e){}toast(_fbMsg());},st);}catch(e){}finally{preBusy=false;monUI();}}
+function preStop(){if(!pre)return;try{pre.fg&&pre.fg.stop();}catch(e){}try{pre.n.stop();}catch(e){}try{pre.src.disconnect();}catch(e){}pre.st.getTracks().forEach(t=>t.stop());pre=null;monUI();}
 function onRec(){const pg=document.body.classList.contains('pg');return !pg||document.body.dataset.pg==='rec';}
 async function auto(){if(!S.mon||document.hidden||!onRec()){preStop();return;}if(pre||MIX.live)return;
   try{const r=navigator.permissions&&await navigator.permissions.query({name:'microphone'});if(r&&r.state==='granted')preStart();}catch(e){}}
@@ -4101,9 +4111,15 @@ window._edLive={start:liveStart,stop:liveStop,add:async tk=>{try{await restore()
 const RL={es:['Grabando… tocá REC para parar','Usá auriculares para que no se grabe el beat','No se pudo usar el micrófono','Voz','Elegí un beat primero','Procesando toma…'],en:['Recording… tap REC to stop','Use headphones so the beat isn\'t recorded','Couldn\'t access the microphone','Vocal','Pick a beat first','Processing take…'],pt:['Gravando… toque REC para parar','Use fones para não gravar o beat','Não foi possível usar o microfone','Voz','Escolha um beat primeiro','Processando take…'],fr:['Enregistrement… touche REC pour arrêter','Mets un casque pour ne pas enregistrer le beat','Impossible d\'utiliser le micro','Voix','Choisis un beat d\'abord','Traitement…'],it:['Registrazione… tocca REC per fermare','Usa le cuffie per non registrare il beat','Impossibile usare il microfono','Voce','Scegli prima un beat','Elaborazione…'],de:['Aufnahme… tippe REC zum Stoppen','Nutze Kopfhörer, damit der Beat nicht mit aufgenommen wird','Mikrofon nicht verfügbar','Vocal','Wähle zuerst einen Beat','Verarbeite Take…']};
 const rl=i=>(RL[(document.documentElement.lang||'es').slice(0,2)]||RL.es)[i];
 let erec=null;
+function hpAsk(){return new Promise(res=>{const l=(document.documentElement.lang||'es').slice(0,2);const M={es:['¿Tenés auriculares puestos?','Si escuchás tu voz por el parlante se acopla y hace un ruido muy fuerte.','Sí, quiero escucharme','No, grabar sin escucharme'],en:['Wearing headphones?','Hearing your voice through the speaker causes loud feedback.','Yes, let me hear myself','No, record without monitoring'],pt:['Está de fone?','Ouvir a voz pelo alto-falante gera microfonia alta.','Sim, quero me ouvir','Não, gravar sem retorno'],fr:['Tu as un casque ?','Ta voix dans le haut-parleur provoque un larsen très fort.','Oui, je veux m\'entendre','Non, enregistrer sans retour'],it:['Hai le cuffie?','Sentire la voce dalla cassa crea un rientro fortissimo.','Sì, voglio sentirmi','No, registra senza ascolto'],de:['Trägst du Kopfhörer?','Deine Stimme über den Lautsprecher erzeugt laute Rückkopplung.','Ja, ich will mich hören','Nein, ohne Mithören aufnehmen']}[l]||null;const m=M||{0:'Headphones?',1:'',2:'Yes',3:'No'};
+  const w=document.createElement('div');w.className='lnsh';w.innerHTML='<div class="lnbg"></div><div class="lnp" role="dialog" aria-modal="true"><div class="lnh"><i style="background:#ff4d6d"></i><b></b></div><p class="hpq"></p><div class="lnb"><button type="button" class="lnadd"></button><button type="button" class="lnok" style="grid-column:1/-1"></button></div></div>';
+  document.body.appendChild(w);w.querySelector('.lnh b').textContent=m[0];w.querySelector('.hpq').textContent=m[1];const y=w.querySelector('.lnadd'),n=w.querySelector('.lnok');y.textContent='🎧 '+m[2];n.textContent=m[3];
+  const end=v=>{w.remove();res(v);};y.onclick=()=>end('1');n.onclick=()=>end('0');w.querySelector('.lnbg').onclick=()=>end('0');requestAnimationFrame(()=>w.classList.add('on'));});}
 async function recToggle(){if(erec){erec.finish();return;}
   const bt=tracks.find(x=>x.type==='beat');if(!bt||!bt.clips.length){toast(rl(4));return;}
   ensureCtx();if(ctx.state==='suspended')await ctx.resume();
+  let wantMon=!!(window.MIX&&MIX.get().mon);
+  if(wantMon){let hp=null;try{hp=sessionStorage.getItem('atmos_hp');}catch(e){}if(hp==null){hp=await hpAsk();try{sessionStorage.setItem('atmos_hp',hp);}catch(e){}}if(hp!=='1')wantMon=false;}
   window._edRecOn=true;if(window._monPre)_monPre.stop();window._edCinBpm=bpm();
   let stream;try{stream=await getMic({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}});}catch(e){toast(rl(2));return;}
   if(eplay)stop();
@@ -4111,11 +4127,11 @@ async function recToggle(){if(erec){erec.finish();return;}
   const chunks=[];mr.ondataavailable=e=>{if(e.data&&e.data.size)chunks.push(e.data);};
   await new Promise(r=>{mr.onstart=r;mr.start();setTimeout(r,800);});
   if(window._countIn){const ok=await _countIn(window._edCinBpm||90);if(!ok){stream.getTracks().forEach(x=>x.stop());window._edRecOn=false;return;}}
-  let lsrc=null,emon=null;try{lsrc=ctx.createMediaStreamSource(stream);if(window.MIX&&MIX.get().mon){emon=MIX.chain(ctx,lsrc);emon.out.connect(ctx.destination);}}catch(e){}
+  let lsrc=null,emon=null,efg=null;try{lsrc=ctx.createMediaStreamSource(stream);if(wantMon){emon=MIX.chain(ctx,lsrc);emon.out.connect(ctx.destination);efg=_fbGuard(ctx,emon.out,()=>{try{emon.out.disconnect(ctx.destination);}catch(e){}try{sessionStorage.setItem('atmos_hp','0');}catch(e){}toast(_fbMsg());},stream);}}catch(e){}
   const tRec0=ctx.currentTime;await play();if(!eplay){try{mr.stop();}catch(e){}stream.getTracks().forEach(x=>x.stop());return;}const lat=(ctx.outputLatency||0)+(ctx.baseLatency||0)+.02;
   const st0=eFrom-(eT0-tRec0)-lat;box.classList.add('erec');if(lsrc)liveStart(lsrc,eFrom);toast(rl(0)+' · '+rl(1));
   const iv=setInterval(()=>{if(!eplay&&erec)erec.finish();},250);
-  erec={finish:()=>{const R=erec;if(!R)return;erec=null;clearInterval(iv);liveStop();try{emon&&emon.stop();}catch(e){}try{lsrc&&lsrc.disconnect();}catch(e){}window._edRecOn=false;setTimeout(()=>{try{window._monPre&&_monPre.auto();}catch(e){}},400);box.classList.remove('erec');if(eplay)stop();
+  erec={finish:()=>{const R=erec;if(!R)return;erec=null;clearInterval(iv);liveStop();try{efg&&efg.stop();}catch(e){}try{emon&&emon.stop();}catch(e){}try{lsrc&&lsrc.disconnect();}catch(e){}window._edRecOn=false;setTimeout(()=>{try{window._monPre&&_monPre.auto();}catch(e){}},400);box.classList.remove('erec');if(eplay)stop();
     mr.onstop=async()=>{stream.getTracks().forEach(x=>x.stop());const blob=new Blob(chunks,{type:mr.mimeType||'audio/webm'});if(!blob.size)return;toast(rl(5));
       let buf;try{buf=await decodeBlob(blob);}catch(e){toast(T('tAudio'));return;}
       const b=tracks.find(x=>x.type==='beat');const n=(window._takes||[]).length+1;
