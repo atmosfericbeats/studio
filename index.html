@@ -2066,14 +2066,20 @@ body.pg[data-pg="edit"] #s-edit .tbr1 .edzoom .edb.ic{width:40px!important}
 .ibtn::after,.minb::after{content:"";position:absolute;inset:-8px}
 /*TAP-END*/
 /*HOT-START*/
-.hotb{display:inline-flex;align-items:center;gap:3px;flex:none;font:800 10px/1 Inter,sans-serif;letter-spacing:.8px;text-transform:uppercase;padding:4px 7px;border-radius:999px;color:#fff;margin-right:7px;vertical-align:2px;white-space:nowrap;box-shadow:0 2px 10px rgba(0,0,0,.35)}
-.hotb.r1{background:linear-gradient(135deg,#ff7a18,#ff2d55);box-shadow:0 0 14px rgba(255,80,40,.45);animation:hotP 2.4s ease-in-out infinite}
-.hotb.r2{background:linear-gradient(135deg,#ffcc33,#ff9f1c);color:#1a1100}
-.hotb.r3{background:linear-gradient(135deg,#e9eef5,#9fb3c8);color:#0b1220}
-.tag .hotb{margin:0 0 0 auto}
-@keyframes hotP{0%,100%{box-shadow:0 0 10px rgba(255,80,40,.35)}50%{box-shadow:0 0 18px rgba(255,80,40,.7)}}
-@media (prefers-reduced-motion:reduce){.hotb.r1{animation:none}}
-.ttx .t .hotb{box-shadow:none!important;animation:none;padding:3px 7px;font-size:9.5px;vertical-align:2px}
+.hotb{--a:#ff7a18;--b:#ff2d55;position:relative;display:inline-flex;align-items:center;gap:4px;flex:none;height:20px;padding:0 8px 0 5px;border-radius:999px;margin-right:8px;vertical-align:2px;white-space:nowrap;
+  background:linear-gradient(#0c0c0c,#0c0c0c) padding-box,linear-gradient(120deg,var(--a),var(--b)) border-box;border:1.5px solid transparent;overflow:hidden;isolation:isolate}
+.hotb::before{content:"";position:absolute;inset:0;background:linear-gradient(120deg,var(--a),var(--b));opacity:.16;z-index:-1}
+.hotb::after{content:"";position:absolute;top:0;bottom:0;width:40%;left:-60%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.35),transparent);transform:skewX(-20deg);animation:hotS 3.6s ease-in-out infinite;z-index:-1}
+.hotb i{font-style:normal;font-size:11px;line-height:1;filter:drop-shadow(0 0 4px var(--a))}
+.hotb b{font:900 9.5px/1 Inter,sans-serif!important;letter-spacing:1.2px;text-transform:uppercase;background:linear-gradient(120deg,#fff,var(--a) 70%);-webkit-background-clip:text;background-clip:text;color:transparent!important}
+.hotb.r1 i{animation:hotF 1.2s ease-in-out infinite;display:inline-block;transform-origin:50% 90%}
+.hotb.r2{--a:#7c5cff;--b:#22d3ee}
+.hotb.r3{--a:#f5c451;--b:#b88a1e}
+.hotb.r2::after{animation-delay:1.2s}.hotb.r3::after{animation-delay:2.4s}
+.tag .hotb{margin:0 0 0 10px;height:24px;padding:0 10px 0 7px}.tag .hotb b{font-size:10.5px!important}.tag .hotb i{font-size:13px}
+@keyframes hotS{0%,55%{left:-60%}85%,100%{left:130%}}
+@keyframes hotF{0%,100%{transform:scale(1) rotate(-4deg)}50%{transform:scale(1.15) rotate(4deg)}}
+@media (prefers-reduced-motion:reduce){.hotb::after,.hotb.r1 i{animation:none}}
 /*HOT-END*/
 </style>
 </head>
@@ -2839,8 +2845,17 @@ function ensureCtx(){
 
 /* ---------- audio a prueba de todo: iOS (switch de silencio, interrupciones), Android, navegadores de apps ---------- */
 /* beats más escuchados (analítica de la app, actualizado 04/12/2026) */
-const HOTB={'new-era':[1,'HOT','🔥'],'reals':[2,'TOP 2','⚡'],'rare':[3,'TOP 3','⭐']};
-function hotTag(slug){const h=HOTB[slug];if(!h)return null;const e=document.createElement('span');e.className='hotb r'+h[0];e.textContent=h[1]+' '+h[2];e.title=h[0]===1?'El beat más escuchado':'Top '+h[0]+' más escuchado';return e;}
+let HOTB={};const HOT_LBL=[null,['HOT','🔥'],['TOP 2','⚡'],['TOP 3','⭐']];
+function setHot(list){HOTB={};(list||[]).slice(0,3).forEach((sl,i)=>{if(sl)HOTB[sl]=i+1;});}
+setHot(['new-era','reals','rare']);try{const c=JSON.parse(localStorage.getItem('atmos_hot')||'null');if(c&&Array.isArray(c.top))setHot(c.top);}catch(e){}
+function hotTag(slug){const r=HOTB[slug];if(!r)return null;const l=HOT_LBL[r];const e=document.createElement('span');e.className='hotb r'+r;
+  e.innerHTML='<i aria-hidden="true">'+l[1]+'</i><b></b>';e.querySelector('b').textContent=l[0];
+  const L0=(document.documentElement.lang||'es').slice(0,2);e.title=(L0==='es'||L0==='pt')?(r===1?'El beat más escuchado ahora':'Top '+r+' más escuchado ahora'):(r===1?'Most played beat right now':'Top '+r+' most played right now');return e;}
+function applyHot(){document.querySelectorAll('.hotb').forEach(e=>e.remove());
+  document.querySelectorAll('.trow').forEach(r=>{try{const b=BEATS[r.dataset.k][+r.dataset.idx];const hb=b&&hotTag(b[0]);if(hb){const t=r.querySelector('.ttx .t');t&&t.prepend(hb);}}catch(e){}});
+  document.querySelectorAll('.dcard[data-slug]').forEach(d=>{const hb=hotTag(d.dataset.slug);const tg=d.querySelector('.tag');if(hb&&tg)tg.append(hb);});}
+/* ranking del momento: hot.json se actualiza solo cada pocas horas con la analítica */
+(function loadHot(){fetch('hot.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{if(!j||!Array.isArray(j.top))return;const old=JSON.stringify(Object.keys(HOTB));setHot(j.top);try{localStorage.setItem('atmos_hot',JSON.stringify(j));}catch(e){}if(JSON.stringify(Object.keys(HOTB))!==old)applyHot();}).catch(()=>{});})();
 window._micN=0;
 function _asPlay(){try{const as=navigator.audioSession;if(as&&window._micN<=0&&as.type!=='playback')as.type='playback';}catch(e){}}
 function _silentKick(){try{const a=window._silentEl&&window._silentEl();if(a&&a.paused){const p=a.play();if(p&&p.then)p.then(()=>{if(!window._audioBusy||!window._audioBusy())a.pause();},()=>{});}}catch(e){}}
@@ -3119,7 +3134,7 @@ applyLang();
   const isCur=x=>x&&started&&cs===x.k&&ci===x.i;
   function card(x,back){
     const m=META[x.slug]||[0,'5'.repeat(NB)];
-    const d=document.createElement('div');d.className='dcard'+(back?' back':'');d.style.setProperty('--c',COL[x.k]);
+    const d=document.createElement('div');d.className='dcard'+(back?' back':'');d.dataset.slug=x.slug;d.style.setProperty('--c',COL[x.k]);
     const tg=document.createElement('div');tg.className='tag';const b=document.createElement('b');b.textContent=LBL[x.k];const i1=document.createElement('i');i1.textContent='≈ '+x.bpm+' BPM';tg.append(b,i1);{const hb=hotTag(x.slug);if(hb)tg.append(hb);}
     const v=document.createElement('div');v.className='vinyl';const l=document.createElement('div');l.className='lbl';l.textContent=x.name;v.append(l);
     const h=document.createElement('h4');h.textContent=x.name;
