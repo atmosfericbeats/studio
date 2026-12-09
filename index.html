@@ -3830,7 +3830,7 @@ navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(reg=>{
   const chk=()=>{try{reg.update();}catch(e){}};
   document.addEventListener('visibilitychange',()=>{if(document.hidden){if(pend){try{window.save&&save();}catch(e){}location.reload();}}else{shown=Date.now();chk();}});
   setInterval(chk,30*60*1000);
-  navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!had)return;if(document.hidden||Date.now()-shown<6000){location.reload();}else pend=true;});
+  navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!had)return;if(document.hidden){location.reload();}else pend=true;});
 }).catch(()=>{});
 const sa=matchMedia('(display-mode: standalone)').matches||navigator.standalone;if(sa)return;
 let seen=0;try{seen=+localStorage.getItem('atmos_inst')||0;}catch(e){}if(Date.now()-seen<7*864e5)return;
