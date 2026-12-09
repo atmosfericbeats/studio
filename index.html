@@ -5995,8 +5995,20 @@ const old=window._shrLang;window._shrLang=function(){if(old)old.apply(this,argum
 #acctM .ac-chip{display:inline-flex;align-items:center;gap:6px;margin-top:3px;color:#3ddc84;font-size:12.5px;font-weight:600}#acctM .ac-chip:before{content:"";width:7px;height:7px;border-radius:50%;background:#3ddc84;box-shadow:0 0 0 3px #3ddc8426}
 #acctM .ac-card{margin:0 0 4px;padding:14px;border-radius:14px;background:#ffffff08;border:1px solid #232326}#acctM .ac-card p{margin:0;color:#c4c4c7;font-size:13.5px}#acctM .ac-card small{display:block;margin-top:6px;color:#7d7d80;font-size:12px}
 #acctM .ac-out{margin-top:6px;color:#ff9a9a}
+
+/*acpw3*/#acctM .ac-tabs{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;margin:0 0 16px;border-radius:13px;background:#0a0a0b;border:1px solid #2a2a2c}
+#acctM .ac-tab{min-height:42px;border:0;border-radius:10px;background:none;color:#9a9a9d;font:700 14px Inter,system-ui,sans-serif;cursor:pointer;transition:background .15s,color .15s}#acctM .ac-tab[aria-selected=true]{background:#232326;color:#fff;box-shadow:inset 0 1px 0 #ffffff10}
+#acctM .ac-fld+.ac-lbl,#acctM .ac-gap{margin-top:14px}
+#acctM input[type=password],#acctM input[type=text].ac-in{width:100%;box-sizing:border-box;min-height:52px;padding:0 14px 0 44px;border-radius:13px;border:1px solid #38383b;background:#0a0a0b;color:#fff;font:16px Inter,system-ui,sans-serif;outline:0;transition:border-color .15s,box-shadow .15s}
+#acctM input.ac-in.ac-pwi{padding-right:88px}#acctM input[type=password]::placeholder,#acctM input[type=text].ac-in::placeholder{color:#6b6b6e}
+#acctM input[type=password]:focus,#acctM input[type=text].ac-in:focus{border-color:#3ddc84;box-shadow:0 0 0 4px #3ddc8420}#acctM input.bad{border-color:#ff6b6b!important;box-shadow:0 0 0 4px #ff6b6b1f!important}
+#acctM .ac-eye{position:absolute;right:4px;top:50%;transform:translateY(-50%);min-height:44px;padding:0 12px;border:0;background:none;color:#9a9a9d;font:600 12.5px Inter,system-ui,sans-serif;cursor:pointer}#acctM .ac-eye:hover{color:#fff}
+#acctM .ac-opt{color:#77777a;font-weight:500}#acctM .ac-note{margin:6px 2px 0;color:#7d7d80;font-size:12px}
+#acctM .ac-fgt{display:block;margin:12px auto 0;background:none;border:0;color:#9a9a9d;font:600 13px Inter,system-ui,sans-serif;cursor:pointer;text-decoration:underline;text-underline-offset:3px;padding:8px}#acctM .ac-fgt:hover{color:#fff}
+#acctM .ac-me strong{font-size:17px}#acctM .ac-me small{display:block;color:#8d8d90;font-size:12.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#acctM .ac-ed{margin:10px 0 0;padding:14px;border-radius:14px;background:#ffffff08;border:1px solid #232326}#acctM .ac-ed[hidden]{display:none}
 </style>
-<script id="acctj">
+<script id="acctj">/*acpw3*/
 (()=>{
 const SB='https://wllgzamllfblieepngwc.supabase.co',KEY='sb_publishable_hXmmRGpEh6jEWXRE0ZNO1w_jX45MPHR';
 const prod=/(github\.io|atmstudiobeats\.online)$/.test(location.hostname);
@@ -6013,7 +6025,13 @@ pt:{b1:'Suas letras e mixes, sempre salvos',b2:'Continue em qualquer celular ou 
 fr:{b1:'Tes textes et mixes, toujours sauvegardés',b2:'Reprends sur n’importe quel téléphone ou ordi',b3:'Sans mot de passe : un lien sécurisé suffit',lbl:'Ton e-mail',chk:'Vérifie ta boîte mail',to:'On a envoyé un lien sécurisé à',s1:'Ouvre l’e-mail d’ATM STUDIO',s2:'Touche le bouton dans l’e-mail et tu es connecté',spam:'Tu ne le vois pas ? Regarde les spams ou promotions.',rs:'Renvoyer le lien',rsi:'Renvoyer dans',oth:'Utiliser un autre e-mail',op:'Ouvrir',hi:'Te voilà connecté !',lsy:'Dernière synchro',ex:'Fermer'},
 it:{b1:'Testi e mix, sempre salvati',b2:'Riprendi da qualsiasi telefono o computer',b3:'Niente password: accedi con un link sicuro',lbl:'La tua e-mail',chk:'Controlla la tua e-mail',to:'Abbiamo inviato un link sicuro a',s1:'Apri l’e-mail di ATM STUDIO',s2:'Tocca il pulsante nell’e-mail e sei dentro',spam:'Non la vedi? Controlla spam o promozioni.',rs:'Invia di nuovo il link',rsi:'Reinvia tra',oth:'Usa un’altra e-mail',op:'Apri',hi:'Sei dentro!',lsy:'Ultima sincronizzazione',ex:'Chiudi'},
 de:{b1:'Deine Texte und Mixes, immer gesichert',b2:'Mach auf jedem Handy oder Computer weiter',b3:'Kein Passwort: Anmeldung per sicherem Link',lbl:'Deine E-Mail',chk:'Prüfe dein Postfach',to:'Wir haben einen sicheren Link gesendet an',s1:'Öffne die E-Mail von ATM STUDIO',s2:'Tippe auf den Button in der E-Mail und du bist drin',spam:'Nicht zu sehen? Schau in Spam oder Werbung.',rs:'Link erneut senden',rsi:'Erneut senden in',oth:'Andere E-Mail verwenden',op:'Öffnen',hi:'Du bist drin!',lsy:'Letzte Synchronisierung',ex:'Schließen'}};
-const tx=()=>Object.assign({},T[lang()],T2[lang()]||T2.en);
+const T3={es:{tUp:'Crear cuenta',tIn:'Entrar',nm:'Tu nombre de rapero',nmp:'Ej: Atmosferic',nmh:'Es el nombre que vas a ver en la app.',pw:'Contraseña',pwh:'Mínimo 8 caracteres',show:'Mostrar',hide:'Ocultar',goUp:'Crear mi cuenta',goIn:'Entrar',fgt:'¿Olvidaste tu contraseña?',fgT:'Recuperar contraseña',fgS:'Te mandamos un link a tu mail para elegir una nueva.',fgGo:'Enviarme el link',fgOk:'Listo. Te mandamos un link: revisá tu mail y el spam.',back:'Volver',exists:'Ese mail ya tiene cuenta. Tocá «Entrar».',badcred:'Mail o contraseña incorrectos.',weak:'La contraseña tiene que tener al menos 8 caracteres.',badnm:'Poné tu nombre de rapero (2 a 24 letras).',noconf:'Tenés que confirmar tu mail antes de entrar.',cnf:'Te mandamos un mail para confirmar tu cuenta.',chpw:'Cambiar contraseña',chnm:'Cambiar nombre',save:'Guardar',saved:'Guardado ✓',npw:'Nueva contraseña',t:'Creá tu cuenta gratis',s:'Guardá tus letras, favoritos y mezclas, y seguí desde cualquier celu o compu.',tin:'Qué bueno verte de nuevo',sin:'Entrá para recuperar todo tu progreso.',b3:'Tu contraseña se guarda cifrada, solo vos la sabés',go:'Entrar'},
+en:{tUp:'Create account',tIn:'Sign in',nm:'Your rapper name',nmp:'e.g. Atmosferic',nmh:'This is the name you will see in the app.',pw:'Password',pwh:'At least 8 characters',show:'Show',hide:'Hide',goUp:'Create my account',goIn:'Sign in',fgt:'Forgot your password?',fgT:'Reset password',fgS:'We will email you a link to choose a new one.',fgGo:'Email me the link',fgOk:'Done. We sent a link: check your email and spam.',back:'Back',exists:'That email already has an account. Tap “Sign in”.',badcred:'Wrong email or password.',weak:'Password must be at least 8 characters.',badnm:'Enter your rapper name (2 to 24 characters).',noconf:'You need to confirm your email before signing in.',cnf:'We sent you an email to confirm your account.',chpw:'Change password',chnm:'Change name',save:'Save',saved:'Saved ✓',npw:'New password',t:'Create your free account',s:'Save your lyrics, favorites and mixes, and keep going on any phone or computer.',tin:'Good to see you again',sin:'Sign in to get all your progress back.',b3:'Your password is stored encrypted, only you know it',go:'Sign in'},
+pt:{tUp:'Criar conta',tIn:'Entrar',nm:'Seu nome de rapper',nmp:'Ex: Atmosferic',nmh:'É o nome que você vai ver no app.',pw:'Senha',pwh:'Mínimo de 8 caracteres',show:'Mostrar',hide:'Ocultar',goUp:'Criar minha conta',goIn:'Entrar',fgt:'Esqueceu sua senha?',fgT:'Recuperar senha',fgS:'Enviaremos um link para seu e-mail para escolher uma nova.',fgGo:'Enviar o link',fgOk:'Pronto. Enviamos um link: veja seu e-mail e o spam.',back:'Voltar',exists:'Esse e-mail já tem conta. Toque em «Entrar».',badcred:'E-mail ou senha incorretos.',weak:'A senha precisa ter pelo menos 8 caracteres.',badnm:'Digite seu nome de rapper (2 a 24 caracteres).',noconf:'Você precisa confirmar seu e-mail antes de entrar.',cnf:'Enviamos um e-mail para confirmar sua conta.',chpw:'Alterar senha',chnm:'Alterar nome',save:'Salvar',saved:'Salvo ✓',npw:'Nova senha',t:'Crie sua conta grátis',s:'Salve suas letras, favoritos e mixes e continue em qualquer celular ou computador.',tin:'Que bom te ver de novo',sin:'Entre para recuperar todo o seu progresso.',b3:'Sua senha é guardada criptografada, só você a sabe',go:'Entrar'},
+fr:{tUp:'Créer un compte',tIn:'Connexion',nm:'Ton nom de rappeur',nmp:'Ex : Atmosferic',nmh:'C’est le nom que tu verras dans l’app.',pw:'Mot de passe',pwh:'8 caractères minimum',show:'Afficher',hide:'Masquer',goUp:'Créer mon compte',goIn:'Me connecter',fgt:'Mot de passe oublié ?',fgT:'Réinitialiser le mot de passe',fgS:'On t’envoie un lien par e-mail pour en choisir un nouveau.',fgGo:'M’envoyer le lien',fgOk:'C’est fait. Un lien est parti : vérifie ta boîte mail et les spams.',back:'Retour',exists:'Cet e-mail a déjà un compte. Touche « Connexion ».',badcred:'E-mail ou mot de passe incorrect.',weak:'Le mot de passe doit faire au moins 8 caractères.',badnm:'Saisis ton nom de rappeur (2 à 24 caractères).',noconf:'Tu dois confirmer ton e-mail avant de te connecter.',cnf:'On t’a envoyé un e-mail pour confirmer ton compte.',chpw:'Changer le mot de passe',chnm:'Changer le nom',save:'Enregistrer',saved:'Enregistré ✓',npw:'Nouveau mot de passe',t:'Crée ton compte gratuit',s:'Sauvegarde tes textes, favoris et mixes, et continue sur tout téléphone ou ordi.',tin:'Content de te revoir',sin:'Connecte-toi pour retrouver toute ta progression.',b3:'Ton mot de passe est stocké chiffré, toi seul le connais',go:'Me connecter'},
+it:{tUp:'Crea account',tIn:'Accedi',nm:'Il tuo nome da rapper',nmp:'Es: Atmosferic',nmh:'È il nome che vedrai nell’app.',pw:'Password',pwh:'Almeno 8 caratteri',show:'Mostra',hide:'Nascondi',goUp:'Crea il mio account',goIn:'Accedi',fgt:'Hai dimenticato la password?',fgT:'Recupera password',fgS:'Ti mandiamo un link via e-mail per sceglierne una nuova.',fgGo:'Inviami il link',fgOk:'Fatto. Ti abbiamo mandato un link: controlla e-mail e spam.',back:'Indietro',exists:'Questa e-mail ha già un account. Tocca «Accedi».',badcred:'E-mail o password errati.',weak:'La password deve avere almeno 8 caratteri.',badnm:'Inserisci il tuo nome da rapper (da 2 a 24 caratteri).',noconf:'Devi confermare la tua e-mail prima di accedere.',cnf:'Ti abbiamo mandato un’e-mail per confermare l’account.',chpw:'Cambia password',chnm:'Cambia nome',save:'Salva',saved:'Salvato ✓',npw:'Nuova password',t:'Crea il tuo account gratuito',s:'Salva testi, preferiti e mix e continua su qualsiasi telefono o computer.',tin:'Che bello rivederti',sin:'Accedi per ritrovare tutti i tuoi progressi.',b3:'La tua password è salvata cifrata, la sai solo tu',go:'Accedi'},
+de:{tUp:'Konto erstellen',tIn:'Anmelden',nm:'Dein Rappername',nmp:'z. B. Atmosferic',nmh:'Das ist der Name, den du in der App siehst.',pw:'Passwort',pwh:'Mindestens 8 Zeichen',show:'Zeigen',hide:'Verbergen',goUp:'Mein Konto erstellen',goIn:'Anmelden',fgt:'Passwort vergessen?',fgT:'Passwort zurücksetzen',fgS:'Wir senden dir einen Link per E-Mail, um ein neues zu wählen.',fgGo:'Link senden',fgOk:'Fertig. Wir haben einen Link gesendet: prüfe E-Mail und Spam.',back:'Zurück',exists:'Diese E-Mail hat schon ein Konto. Tippe auf „Anmelden“.',badcred:'E-Mail oder Passwort falsch.',weak:'Das Passwort muss mindestens 8 Zeichen haben.',badnm:'Gib deinen Rappernamen ein (2 bis 24 Zeichen).',noconf:'Du musst deine E-Mail bestätigen, bevor du dich anmeldest.',cnf:'Wir haben dir eine E-Mail zur Bestätigung gesendet.',chpw:'Passwort ändern',chnm:'Namen ändern',save:'Speichern',saved:'Gespeichert ✓',npw:'Neues Passwort',t:'Erstelle dein kostenloses Konto',s:'Speichere Texte, Favoriten und Mixes und mach auf jedem Handy oder Computer weiter.',tin:'Schön, dich wiederzusehen',sin:'Melde dich an, um deinen ganzen Fortschritt zurückzubekommen.',b3:'Dein Passwort wird verschlüsselt gespeichert, nur du kennst es',go:'Anmelden'}};
+const tx=()=>Object.assign({},T[lang()],T2[lang()]||T2.en,T3[lang()]||T3.en);
 const LS=window.localStorage,ls=(k,v)=>{try{if(v===undefined)return LS.getItem(k);if(v===null)LS.removeItem(k);else LS.setItem(k,v)}catch(e){}};
 const SKIP=new Set(['atmos_seen','atmos_consent','atmos_ref_in','atmos_vtip','atmos_nudged','atmos_tele','atmos_hot','atmos_vat','atmos_pg','atmos_nohp1','atmos_sb','atmos_sync_at','atmos_pend_mk','atmos_anon_rid']);
 const sync=k=>/^atmos_/.test(k)&&!SKIP.has(k);
@@ -6023,9 +6041,9 @@ const saveSess=x=>{sess=x;ls('atmos_sb',x?JSON.stringify(x):null);paintBtn()};
 /* volver del link del mail: #access_token=... */
 const fromHash=async()=>{const h=location.hash;if(!/access_token=/.test(h))return false;
  const q=new URLSearchParams(h.slice(1));const at=q.get('access_token'),rt=q.get('refresh_token'),ex=parseInt(q.get('expires_in')||'3600',10);
- history.replaceState(null,'',location.pathname+location.search);if(!at)return false;
+ history.replaceState(null,'',location.pathname+location.search);if(q.get('type')==='recovery'){try{sessionStorage.setItem('atmos_rec','1')}catch(e){}}if(!at)return false;
  try{const r=await fetch(SB+'/auth/v1/user',{headers:H(at)});if(!r.ok)return false;const u=await r.json();
-  saveSess({at,rt,exp:Date.now()+ex*1000,id:u.id,email:u.email,mk:(u.user_metadata&&u.user_metadata.marketing)===true});return true}catch(e){return false}};
+  saveSess({at,rt,exp:Date.now()+ex*1000,id:u.id,email:u.email,mk:(u.user_metadata&&u.user_metadata.marketing)===true,name:(u.user_metadata&&u.user_metadata.name)||''});return true}catch(e){return false}};
 const fresh=async()=>{if(!sess)return null;if(sess.exp-Date.now()>60000)return sess.at;
  try{const r=await fetch(SB+'/auth/v1/token?grant_type=refresh_token',{method:'POST',headers:H(),body:JSON.stringify({refresh_token:sess.rt})});
   if(!r.ok){if(r.status===400||r.status===401)saveSess(null);return null}const d=await r.json();
@@ -6051,7 +6069,7 @@ const pull=async()=>{if(!sess||pulling)return;pulling=true;const tok=await fresh
 const subs=async(mk)=>{const tok=await fresh();if(!tok)return;try{await fetch(SB+'/rest/v1/subscribers?on_conflict=user_id',{method:'POST',headers:{...H(tok),Prefer:'resolution=merge-duplicates,return=minimal'},body:JSON.stringify({user_id:sess.id,email:sess.email,marketing:!!mk,lang:lang(),updated_at:new Date().toISOString()})})}catch(e){}};
 /* UI */
 const btn=document.createElement('button');btn.type='button';btn.id='acctBtn';btn.className='acpill';btn.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg><span></span><i></i>';
-const paintBtn=()=>{btn.classList.toggle('on',!!sess);btn.setAttribute('aria-label',tx().b);btn.querySelector('span').textContent=sess?(sess.email||tx().b):tx().b};
+const paintBtn=()=>{btn.classList.toggle('on',!!sess);btn.setAttribute('aria-label',tx().b);btn.querySelector('span').textContent=sess?(sess.name||sess.email||tx().b):tx().b};
 const place=()=>{if(btn.isConnected)return true;const st=document.getElementById('steps');if(!st)return false;st.before(btn);return true};
 if(!place()){const iv=setInterval(()=>{if(place())clearInterval(iv)},400);setTimeout(()=>clearInterval(iv),8000)}
 const M=document.createElement('div');M.id='acctM';M.hidden=true;document.body.appendChild(M);
@@ -6068,45 +6086,87 @@ const prov=em=>{const d=(em.split('@')[1]||'').toLowerCase();
  if(/^(outlook|hotmail|live|msn)\./.test(d))return['Outlook','https://outlook.live.com/mail/'];
  if(/^yahoo\./.test(d))return['Yahoo Mail','https://mail.yahoo.com/'];
  if(/^(icloud|me|mac)\./.test(d))return['iCloud Mail','https://www.icloud.com/mail'];return null};
-const send=async(em,mk)=>{try{const r=await fetch(SB+'/auth/v1/otp?redirect_to='+encodeURIComponent('https://atmstudiobeats.online/'),{method:'POST',headers:H(),body:JSON.stringify({email:em,create_user:true,data:{marketing:mk,lang:lang()}})});
- if(r.ok){ls('atmos_pend_mk',mk?'1':'0');return'ok'}return r.status===429?'lim':'err'}catch(e){return'err'}};
-let view='form',pend={em:'',mk:false},cd=0,cdT=0;
-const tickCd=()=>{const b=M.querySelector('#acRs');if(!b)return;const t=tx();b.disabled=cd>0;b.textContent=cd>0?t.rsi+' '+cd+'s':t.rs};
-const startCd=n=>{clearInterval(cdT);cd=n;tickCd();cdT=setInterval(()=>{cd--;if(cd<=0){clearInterval(cdT);cd=0}tickCd()},1000)};
+IC.lock='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4.5" y="10.5" width="15" height="10" rx="3"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></svg>';IC.user='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4.5 21c0-4 3.4-6.5 7.5-6.5s7.5 2.5 7.5 6.5"/></svg>';
+let mode='up';
+const post=async(path,body,tok,method)=>{try{const r=await fetch(SB+path,{method:method||'POST',headers:H(tok),body:JSON.stringify(body)});let j=null;try{j=await r.json()}catch(e){}return{ok:r.ok,st:r.status,j}}catch(e){return{ok:false,st:0,j:null}}};
+const errOf=(r,t)=>{const j=r.j||{},c=j.error_code||j.code||'',m=String(j.msg||j.message||j.error_description||'').toLowerCase();
+ if(c==='user_already_exists'||/already registered|already been registered/.test(m))return t.exists;
+ if(c==='invalid_credentials'||/invalid login/.test(m))return t.badcred;
+ if(c==='weak_password'||(/password/.test(m)&&/(least|short|weak|characters)/.test(m)))return t.weak;
+ if(c==='email_not_confirmed')return t.noconf;
+ if(r.st===429||/rate.?limit/.test(c))return t.lim;
+ return t.err};
+const cleanNm=v=>String(v||'').replace(/\s+/g,' ').trim();
+const okNm=v=>{const n=cleanNm(v);return n.length>=2&&n.length<=24};
+const startSess=async(d,em,mk)=>{const u=d.user||{},md=u.user_metadata||{};
+ saveSess({at:d.access_token,rt:d.refresh_token,exp:Date.now()+(d.expires_in||3600)*1000,id:u.id,email:u.email||em,mk:mk!=null?!!mk:md.marketing===true,name:md.name||''});
+ try{sessionStorage.removeItem('atmos_reloaded')}catch(e){}
+ await subs(sess.mk);render();await pull()};
 const when=iso=>{try{return new Date(iso).toLocaleString([],{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})}catch(e){return''}};
 const ckBox=(id,on,txt)=>'<label class="ac-ck"><input type="checkbox" id="'+id+'"'+(on?' checked':'')+'><span class="bx">'+IC.chk+'</span><span>'+esc(txt)+'</span></label>';
+const pwFld=(id,ac,ph,t)=>'<div class="ac-fld">'+IC.lock+'<input type="password" class="ac-in ac-pwi" id="'+id+'" autocomplete="'+ac+'" placeholder="'+esc(ph)+'" autocapitalize="off" spellcheck="false"><button type="button" class="ac-eye" data-for="'+id+'">'+esc(t.show)+'</button></div>';
+const wireEye=t=>M.querySelectorAll('.ac-eye').forEach(b=>{b.onclick=()=>{const i=M.querySelector('#'+b.dataset.for);const sh=i.type==='password';i.type=sh?'text':'password';b.textContent=sh?t.hide:t.show;i.focus()}});
+const setBusy=(go,on,label)=>{go.disabled=on;go.innerHTML=on?'<span class="ac-sp" aria-hidden="true"></span>':'<span>'+esc(label)+'</span>'};
 const render=()=>{const t=tx();let h='';
- if(sess){const ini=(sess.email||'?').trim().charAt(0);const lsy=ls('atmos_sync_at');
-  h='<div class="ab" role="dialog" aria-modal="true" aria-labelledby="acT"><button class="ac-x" type="button" aria-label="'+esc(t.ex)+'">×</button>'+brand+'<div class="ac-me"><span class="ac-av" aria-hidden="true">'+esc(ini)+'</span><div><strong id="acT">'+esc(sess.email)+'</strong><span class="ac-chip">'+esc(t.in.replace(/\s*✓\s*$/,''))+'</span></div></div><div class="ac-card"><p>'+esc(t.ok)+'</p>'+(lsy?'<small>'+esc(t.lsy)+': '+esc(when(lsy))+'</small>':'')+'</div>'+ckBox('acMk',sess.mk,t.mk2)+'<button class="ac-b2" type="button" id="acSy">'+esc(t.sync)+'</button><button class="ac-b2 ac-out" type="button" id="acOut">'+esc(t.out)+'</button><div class="ac-st" id="acSt" role="status" aria-live="polite"></div></div>';
-  M.innerHTML=h;
-  M.querySelector('#acMk').onchange=e=>{sess.mk=e.target.checked;saveSess(sess);subs(sess.mk)};
-  M.querySelector('#acSy').onclick=async e=>{const b=e.currentTarget;b.disabled=true;await push(false);b.disabled=false;const st=M.querySelector('#acSt');st.className='ac-st';st.textContent=tx().syn;render();const s2=M.querySelector('#acSt');if(s2)s2.textContent=tx().syn};
-  M.querySelector('#acOut').onclick=async()=>{try{const tok=await fresh();if(tok)await fetch(SB+'/auth/v1/logout',{method:'POST',headers:H(tok)})}catch(e){}saveSess(null);view='form';render()}}
- else if(view==='sent'){const pv=prov(pend.em);
-  h='<div class="ab" role="dialog" aria-modal="true" aria-labelledby="acT"><button class="ac-x" type="button" aria-label="'+esc(t.ex)+'">×</button><div class="ac-c"><div class="ac-ok" aria-hidden="true">'+IC.mail+'</div><h3 id="acT">'+esc(t.chk)+'</h3><p class="ac-sub" style="margin-bottom:8px">'+esc(t.to)+'</p><span class="ac-em">'+esc(pend.em)+'</span></div><div class="ac-steps"><div><b>1</b><span>'+esc(t.s1)+'</span></div><div><b>2</b><span>'+esc(t.s2)+'</span></div></div>'+(pv?'<a class="ac-b1" id="acOp" href="'+esc(pv[1])+'" target="_blank" rel="noopener noreferrer">'+esc(t.op)+' '+esc(pv[0])+'</a>':'')+'<button class="ac-b2" type="button" id="acRs"></button><div class="ac-st" id="acSt" role="status" aria-live="polite"></div><p class="ac-hint ac-c">'+esc(t.spam)+'</p><button class="ac-ln" type="button" id="acOt">'+esc(t.oth)+'</button></div>';
-  M.innerHTML=h;tickCd();
-  M.querySelector('#acRs').onclick=async e=>{const b=e.currentTarget,st=M.querySelector('#acSt');b.disabled=true;st.className='ac-st';const r=await send(pend.em,pend.mk);
-   if(r==='ok'){st.textContent=tx().sent.replace(/^📩\s*/,'');startCd(60)}else{st.className='ac-st er';st.textContent=r==='lim'?tx().lim:tx().err;startCd(r==='lim'?60:5)}};
-  M.querySelector('#acOt').onclick=()=>{clearInterval(cdT);view='form';render();const f=M.querySelector('#acE');f&&f.focus()}}
- else{
-  h='<div class="ab" role="dialog" aria-modal="true" aria-labelledby="acT"><button class="ac-x" type="button" aria-label="'+esc(t.ex)+'">×</button>'+brand+'<h3 id="acT">'+esc(t.t)+'</h3><p class="ac-sub">'+esc(t.s)+'</p><ul class="ac-bn"><li><span>'+IC.save+'</span>'+esc(t.b1)+'</li><li><span>'+IC.dev+'</span>'+esc(t.b2)+'</li><li><span>'+IC.key+'</span>'+esc(t.b3)+'</li></ul><form id="acF" novalidate><label class="ac-lbl" for="acE">'+esc(t.lbl)+'</label><div class="ac-fld">'+IC.mail+'<input type="email" id="acE" name="email" autocomplete="email" inputmode="email" autocapitalize="off" spellcheck="false" placeholder="'+esc(t.e)+'" value="'+esc(pend.em||'')+'"></div>'+ckBox('acMk',pend.mk,t.mk)+'<button class="ac-b1" type="submit" id="acGo"><span>'+esc(t.go)+'</span></button><div class="ac-st" id="acSt" role="status" aria-live="polite"></div></form><p class="ac-legal">'+esc(t.pv)+' <a href="legal.html" target="_blank" rel="noopener">'+esc(t.pl)+'</a>.</p></div>';
-  M.innerHTML=h;
-  const st=M.querySelector('#acSt'),go=M.querySelector('#acGo'),inp=M.querySelector('#acE');
+ if(sess){const nm=sess.name||sess.email;const ini=(nm||'?').trim().charAt(0);const lsy=ls('atmos_sync_at');let rec=false;try{rec=!!sessionStorage.getItem('atmos_rec')}catch(e){}
+  h='<div class="ab" role="dialog" aria-modal="true" aria-labelledby="acT"><button class="ac-x" type="button" aria-label="'+esc(t.ex)+'">×</button>'+brand+'<div class="ac-me"><span class="ac-av" aria-hidden="true">'+esc(ini)+'</span><div><strong id="acT">'+esc(nm)+'</strong>'+(sess.name?'<small>'+esc(sess.email)+'</small>':'')+'<span class="ac-chip">'+esc(t.in.replace(/\s*✓\s*$/,''))+'</span></div></div><div class="ac-card"><p>'+esc(t.ok)+'</p>'+(lsy?'<small>'+esc(t.lsy)+': '+esc(when(lsy))+'</small>':'')+'</div>'+ckBox('acMk',sess.mk,t.mk2)+'<button class="ac-b2" type="button" id="acSy">'+esc(t.sync)+'</button><button class="ac-b2" type="button" id="acEn">'+esc(t.chnm)+'</button><form class="ac-ed" id="acNf" hidden><div class="ac-fld">'+IC.user+'<input type="text" class="ac-in" id="acNn" maxlength="24" autocomplete="nickname" placeholder="'+esc(t.nmp)+'" value="'+esc(sess.name||'')+'"></div><button class="ac-b1" type="submit">'+esc(t.save)+'</button></form><button class="ac-b2" type="button" id="acEp">'+esc(t.chpw)+'</button><form class="ac-ed" id="acPf"'+(rec?'':' hidden')+'>'+pwFld('acNp','new-password',t.npw,t)+'<button class="ac-b1" type="submit">'+esc(t.save)+'</button></form><button class="ac-b2 ac-out" type="button" id="acOut">'+esc(t.out)+'</button><div class="ac-st" id="acSt" role="status" aria-live="polite"></div></div>';
+  M.innerHTML=h;wireEye(t);const st=M.querySelector('#acSt');
+  M.querySelector('#acMk').onchange=e=>{sess.mk=e.target.checked;saveSess(sess);subs(sess.mk);post('/auth/v1/user',{data:{marketing:sess.mk}},sess.at,'PUT')};
+  M.querySelector('#acSy').onclick=async e=>{const b=e.currentTarget;b.disabled=true;await push(false);b.disabled=false;st.className='ac-st';st.textContent=tx().syn};
+  M.querySelector('#acEn').onclick=()=>{const f=M.querySelector('#acNf');f.hidden=!f.hidden;if(!f.hidden)M.querySelector('#acNn').focus()};
+  M.querySelector('#acEp').onclick=()=>{const f=M.querySelector('#acPf');f.hidden=!f.hidden;if(!f.hidden)M.querySelector('#acNp').focus()};
+  M.querySelector('#acNf').onsubmit=async ev=>{ev.preventDefault();const v=cleanNm(M.querySelector('#acNn').value);st.className='ac-st';
+   if(!okNm(v)){st.className='ac-st er';st.textContent=t.badnm;return}
+   const tok=await fresh();const r=await post('/auth/v1/user',{data:{name:v}},tok,'PUT');
+   if(r.ok){sess.name=v;saveSess(sess);render();const s2=M.querySelector('#acSt');s2.className='ac-st';s2.textContent=t.saved}else{st.className='ac-st er';st.textContent=errOf(r,t)}};
+  M.querySelector('#acPf').onsubmit=async ev=>{ev.preventDefault();const v=M.querySelector('#acNp').value;st.className='ac-st';
+   if(v.length<8){st.className='ac-st er';st.textContent=t.weak;return}
+   const tok=await fresh();const r=await post('/auth/v1/user',{password:v},tok,'PUT');
+   if(r.ok){try{sessionStorage.removeItem('atmos_rec')}catch(e){}M.querySelector('#acNp').value='';M.querySelector('#acPf').hidden=true;st.textContent=t.saved}else{st.className='ac-st er';st.textContent=errOf(r,t)}};
+  M.querySelector('#acOut').onclick=async()=>{try{const tok=await fresh();if(tok)await fetch(SB+'/auth/v1/logout',{method:'POST',headers:H(tok)})}catch(e){}saveSess(null);mode='in';render()}}
+ else if(mode==='fg'){
+  h='<div class="ab" role="dialog" aria-modal="true" aria-labelledby="acT"><button class="ac-x" type="button" aria-label="'+esc(t.ex)+'">×</button>'+brand+'<h3 id="acT">'+esc(t.fgT)+'</h3><p class="ac-sub">'+esc(t.fgS)+'</p><form id="acF" novalidate><label class="ac-lbl" for="acE">'+esc(t.lbl)+'</label><div class="ac-fld">'+IC.mail+'<input type="email" id="acE" autocomplete="email" inputmode="email" autocapitalize="off" spellcheck="false" placeholder="'+esc(t.e)+'"></div><button class="ac-b1" type="submit" id="acGo"><span>'+esc(t.fgGo)+'</span></button><div class="ac-st" id="acSt" role="status" aria-live="polite"></div></form><button class="ac-ln" type="button" id="acBk">'+esc(t.back)+'</button></div>';
+  M.innerHTML=h;const st=M.querySelector('#acSt'),go=M.querySelector('#acGo'),inp=M.querySelector('#acE');
   inp.addEventListener('input',()=>{inp.classList.remove('bad');st.className='ac-st';st.textContent=''});
-  M.querySelector('#acF').addEventListener('submit',async ev=>{ev.preventDefault();const em=inp.value.trim().toLowerCase();st.className='ac-st';
+  M.querySelector('#acBk').onclick=()=>{mode='in';render()};
+  M.querySelector('#acF').onsubmit=async ev=>{ev.preventDefault();const em=inp.value.trim().toLowerCase();st.className='ac-st';
    if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em)){inp.classList.add('bad');st.className='ac-st er';st.textContent=t.bad;inp.focus();return}
-   const mk=M.querySelector('#acMk').checked;go.disabled=true;go.innerHTML='<span class="ac-sp" aria-hidden="true"></span>';
-   const r=await send(em,mk);
-   if(r==='ok'){pend={em,mk};view='sent';render();startCd(60)}else{go.disabled=false;go.innerHTML='<span>'+esc(t.go)+'</span>';st.className='ac-st er';st.textContent=r==='lim'?t.lim:t.err}})}
+   setBusy(go,true);const r=await post('/auth/v1/recover?redirect_to='+encodeURIComponent('https://atmstudiobeats.online/'),{email:em});setBusy(go,false,t.fgGo);
+   if(r.ok){st.textContent=t.fgOk}else{st.className='ac-st er';st.textContent=errOf(r,t)}}}
+ else{const up=mode==='up';
+  h='<div class="ab" role="dialog" aria-modal="true" aria-labelledby="acT"><button class="ac-x" type="button" aria-label="'+esc(t.ex)+'">×</button>'+brand+'<h3 id="acT">'+esc(up?t.t:t.tin)+'</h3><p class="ac-sub">'+esc(up?t.s:t.sin)+'</p>'+(up?'<ul class="ac-bn"><li><span>'+IC.save+'</span>'+esc(t.b1)+'</li><li><span>'+IC.dev+'</span>'+esc(t.b2)+'</li><li><span>'+IC.key+'</span>'+esc(t.b3)+'</li></ul>':'')+'<div class="ac-tabs" role="tablist"><button type="button" class="ac-tab" role="tab" data-m="up" aria-selected="'+up+'">'+esc(t.tUp)+'</button><button type="button" class="ac-tab" role="tab" data-m="in" aria-selected="'+!up+'">'+esc(t.tIn)+'</button></div><form id="acF" novalidate>'
+   +(up?'<label class="ac-lbl" for="acN">'+esc(t.nm)+'</label><div class="ac-fld">'+IC.user+'<input type="text" class="ac-in" id="acN" maxlength="24" autocomplete="nickname" autocapitalize="off" spellcheck="false" placeholder="'+esc(t.nmp)+'"></div><p class="ac-note">'+esc(t.nmh)+'</p><div class="ac-gap"></div>':'')
+   +'<label class="ac-lbl" for="acE">'+esc(t.lbl)+'</label><div class="ac-fld">'+IC.mail+'<input type="email" id="acE" autocomplete="email" inputmode="email" autocapitalize="off" spellcheck="false" placeholder="'+esc(t.e)+'"></div><div class="ac-gap"></div><label class="ac-lbl" for="acP">'+esc(t.pw)+(up?' <span class="ac-opt">· '+esc(t.pwh)+'</span>':'')+'</label>'+pwFld('acP',up?'new-password':'current-password','••••••••',t)+(up?ckBox('acMk',false,t.mk):'')
+   +'<button class="ac-b1" type="submit" id="acGo"><span>'+esc(up?t.goUp:t.goIn)+'</span></button><div class="ac-st" id="acSt" role="status" aria-live="polite"></div></form>'+(up?'':'<button class="ac-fgt" type="button" id="acFg">'+esc(t.fgt)+'</button>')+'<p class="ac-legal">'+esc(t.pv)+' <a href="legal.html" target="_blank" rel="noopener">'+esc(t.pl)+'</a>.</p></div>';
+  M.innerHTML=h;wireEye(t);
+  const st=M.querySelector('#acSt'),go=M.querySelector('#acGo'),inp=M.querySelector('#acE'),pw=M.querySelector('#acP'),nm=M.querySelector('#acN');
+  M.querySelectorAll('.ac-tab').forEach(b=>b.onclick=()=>{mode=b.dataset.m;render();const f=M.querySelector(mode==='up'?'#acN':'#acE');f&&f.focus()});
+  const fg=M.querySelector('#acFg');if(fg)fg.onclick=()=>{mode='fg';render()};
+  [inp,pw,nm].forEach(i=>i&&i.addEventListener('input',()=>{i.classList.remove('bad');st.className='ac-st';st.textContent=''}));
+  const bad=(i,m)=>{i.classList.add('bad');st.className='ac-st er';st.textContent=m;i.focus()};
+  M.querySelector('#acF').onsubmit=async ev=>{ev.preventDefault();const em=inp.value.trim().toLowerCase(),pv=pw.value;st.className='ac-st';
+   if(up&&!okNm(nm.value))return bad(nm,t.badnm);
+   if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em))return bad(inp,t.bad);
+   if(up&&pv.length<8)return bad(pw,t.weak);
+   if(!up&&!pv)return bad(pw,t.badcred);
+   setBusy(go,true);
+   if(up){const mk=M.querySelector('#acMk').checked,name=cleanNm(nm.value);
+    const r=await post('/auth/v1/signup',{email:em,password:pv,data:{marketing:mk,lang:lang(),name}});
+    if(r.ok&&r.j&&r.j.access_token){await startSess(r.j,em,mk)}
+    else if(r.ok){setBusy(go,false,t.goUp);st.textContent=t.cnf}
+    else{setBusy(go,false,t.goUp);st.className='ac-st er';st.textContent=errOf(r,t);if(st.textContent===t.exists)mode='in'}}
+   else{const r=await post('/auth/v1/token?grant_type=password',{email:em,password:pv});
+    if(r.ok&&r.j&&r.j.access_token){await startSess(r.j,em,null)}
+    else{setBusy(go,false,t.goIn);st.className='ac-st er';st.textContent=errOf(r,t)}}}}
  M.querySelector('.ac-x').onclick=close};
-const open=()=>{render();M.hidden=false;document.documentElement.style.overflow='hidden';setTimeout(()=>{const f=M.querySelector('#acE');if(f&&!/Mobi|Android|iPhone/i.test(navigator.userAgent))f.focus({preventScroll:true})},80)};
+const open=()=>{render();M.hidden=false;document.documentElement.style.overflow='hidden';setTimeout(()=>{const f=M.querySelector(mode==='up'?'#acN':'#acE');if(f&&!/Mobi|Android|iPhone/i.test(navigator.userAgent))f.focus({preventScroll:true})},80)};
 btn.onclick=open;
 addEventListener('storage',e=>{if(e.key!=='atmos_sb')return;try{sess=JSON.parse(e.newValue||'null')}catch(_){sess=null}paintBtn();if(!M.hidden)render()});
 M.addEventListener('keydown',e=>{if(e.key!=='Tab')return;const f=[...M.querySelectorAll('button:not([disabled]),input,a[href]')].filter(x=>x.offsetParent!==null);if(!f.length)return;const a=f[0],z=f[f.length-1];if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}});
 M.addEventListener('click',e=>{if(e.target===M)close()});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!M.hidden)close()});
 const oldL=window._shrLang;window._shrLang=function(){if(oldL)oldL.apply(this,arguments);paintBtn();if(!M.hidden)render()};
 paintBtn();
-(async()=>{const back=await fromHash();if(back){await subs(sess.mk||ls('atmos_pend_mk')==='1');view='form';open()}
+(async()=>{const back=await fromHash();if(back){await subs(sess.mk||ls('atmos_pend_mk')==='1');open()}
  if(sess){await pull();setInterval(()=>{if(!document.hidden)pull()},90000);
   document.addEventListener('visibilitychange',()=>{if(document.hidden)push(true);else pull()});addEventListener('pagehide',()=>push(true))}})();
 })();
