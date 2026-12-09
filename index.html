@@ -3668,13 +3668,13 @@ window.MIX={get:()=>S,
   n.dl=ctx.createDelay(2);n.fb=ctx.createGain();n.dlf=ctx.createBiquadFilter();n.dlf.type='lowpass';n.dlf.frequency.value=3500;n.dg=ctx.createGain();
   n.wet=ctx.createGain();n.an=ctx.createAnalyser();n.an.fftSize=1024;
   src.connect(n.in);n.in.connect(n.an);n.in.connect(n.hp);n.hp.connect(n.cp);n.cp.connect(n.mk);n.ds=window._deess?_deess(ctx,n.mk):n.mk;n.ds.connect(n.pr);n.pr.connect(n.ai);n.ai.connect(n.out);
-  n.ai.connect(n.cv);n.cv.connect(n.rv);n.rv.connect(n.out);
+  const lv=!(typeof OfflineAudioContext!=='undefined'&&ctx instanceof OfflineAudioContext);n.lv=lv;n.ai.connect(n.cv);if(lv){n.rvh=ctx.createBiquadFilter();n.rvh.type='highpass';n.rvh.frequency.value=260;n.rvl=ctx.createBiquadFilter();n.rvl.type='lowpass';n.rvl.frequency.value=7500;n.cv.connect(n.rvh);n.rvh.connect(n.rvl);n.rvl.connect(n.rv);}else n.cv.connect(n.rv);n.rv.connect(n.out);
   n.ai.connect(n.dl);n.dl.connect(n.dlf);n.dlf.connect(n.fb);n.fb.connect(n.dl);n.dlf.connect(n.dg);n.dg.connect(n.out);
   const upd=()=>{const t=ctx.currentTime,r=(p,v)=>p.setTargetAtTime(v,t,.03);
     r(n.in.gain,db(S.vin));r(n.hp.frequency,Math.max(20,S.hp));
     const c=S.comp/100;r(n.cp.threshold,-6-c*30);r(n.cp.ratio,1+c*7);r(n.mk.gain,db(c*9));
-    r(n.pr.gain,S.pres);r(n.ai.gain,S.air);r(n.rv.gain,Math.pow(S.rev/100,1.4)*1.6);
-    r(n.dl.delayTime,Math.min(1.9,60/bpm()/2*1.5));r(n.fb.gain,.18+S.dly/100*.3);r(n.dg.gain,S.dly/100*.55);r(n.out.gain,db(S.vox));};
+    r(n.pr.gain,S.pres);r(n.ai.gain,S.air);{const rvB=Math.pow(S.rev/100,1.4)*1.6;r(n.rv.gain,n.lv?Math.max(rvB,.08):rvB);}
+    r(n.dl.delayTime,Math.min(1.9,60/bpm()/2*1.5));r(n.fb.gain,.18+S.dly/100*.3);{const dgB=S.dly/100*.55;r(n.dg.gain,n.lv?Math.max(dgB,.08):dgB);}r(n.out.gain,db(S.vox));};
   upd();n.upd=upd;n.stop=()=>{try{src.disconnect(n.in);}catch(e){}Object.values(n).forEach(x=>{try{x&&x.disconnect&&x.disconnect();}catch(e){}});};
   return n;},
  constraints(){return {audio:Object.assign({echoCancellation:false,noiseSuppression:false,autoGainControl:false},S.dev?{deviceId:{exact:S.dev}}:{})};},
