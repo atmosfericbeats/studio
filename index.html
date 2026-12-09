@@ -3651,7 +3651,7 @@ const PRE={studio:{hp:90,comp:55,pres:3,air:2,rev:12,dly:0},boombap:{hp:80,comp:
 const DEF=Object.assign({preset:'studio',dev:'',vin:0,beat:-4,vox:0,lat:0,mon:false},PRE.studio);
 let S=Object.assign({},DEF);try{Object.assign(S,JSON.parse(localStorage.getItem(KEY)||'{}'));}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}};
-try{localStorage.setItem('atmos_mon2','1');if(!localStorage.getItem('atmos_mon3')){S.mon=false;save();localStorage.setItem('atmos_mon3','1');}if(!localStorage.getItem('atmos_nohp1')){S.nohp=!S.mon;save();localStorage.setItem('atmos_nohp1','1');}}catch(e){}
+try{localStorage.setItem('atmos_mon2','1');if(!localStorage.getItem('atmos_mon3')){S.mon=false;save();localStorage.setItem('atmos_mon3','1');}if(!localStorage.getItem('atmos_nohp1')){S.nohp=!S.mon;save();localStorage.setItem('atmos_nohp1','1');}if(!localStorage.getItem('atmos_mon4')){S.mon=true;S.nohp=false;save();localStorage.setItem('atmos_mon4','1');}}catch(e){}
 const db=v=>Math.pow(10,v/20);
 let irCache=null;
 function ir(ctx){if(irCache&&irCache.sampleRate===ctx.sampleRate)return irCache;const len=Math.floor(ctx.sampleRate*2.2),b=ctx.createBuffer(2,len,ctx.sampleRate);
