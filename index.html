@@ -5,7 +5,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://abacus.jasoncameron.dev; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; frame-src 'none'; upgrade-insecure-requests">
 <script data-sec>if(window.top!==window.self){try{window.top.location=window.self.location.href;}catch(e){document.documentElement.style.display="none";}}</script>
 
-<meta name="viewport" content="width=device-width, initial-scale=0.8, minimum-scale=0.8, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=0.9, minimum-scale=0.9, viewport-fit=cover">
 <title>ATM STUDIO</title><meta name="application-name" content="ATM STUDIO">
 <meta name="description" content="Elegí un beat, escribí tu letra y grabá tu toma con el beat. Gratis para raperos.">
 <meta name="theme-color" content="#000000">
@@ -2481,7 +2481,7 @@ button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible,te
  .edbrw{max-height:360px}
 }
 /* v165 interfaz 20% más chica (PC/Mac; en celular lo hace el viewport) */
-@media(hover:hover) and (pointer:fine) and (min-width:900px){html{zoom:.8}}
+@media(hover:hover) and (pointer:fine) and (min-width:900px){html{zoom:.9}}
 /* v165 deslizador superior tipo BandLab */
 @media(pointer:coarse){
  #s-edit #edSwipe{display:none!important}
@@ -5119,8 +5119,8 @@ const off=()=>{if(s.classList.contains('edwide')||s.style.width){s.classList.rem
 const fit=()=>{if(s.classList.contains('edfull')||!mq.matches||!s.offsetParent)return off();
   let L=20;
   if(document.body.style.getPropertyValue('--railR')!==L+'px')document.body.style.setProperty('--railR',L+'px');
-  const R=document.documentElement.clientWidth-20,p=s.parentElement,pr=p.getBoundingClientRect(),pl=pr.left+parseFloat(getComputedStyle(p).paddingLeft||0);
-  if(R-L<600)return off();const w=Math.round(R-L)+'px',ml=Math.round(L-pl)+'px';if(s.classList.contains('edwide')&&s.style.width===w&&s.style.marginLeft===ml)return;s.classList.add('edwide');s.style.width=w;s.style.marginLeft=ml;dispatchEvent(new Event('edfit'));};
+  const Z=parseFloat(getComputedStyle(document.documentElement).zoom)||1,R=document.documentElement.clientWidth-20,p=s.parentElement,pr=p.getBoundingClientRect(),pl=pr.left+parseFloat(getComputedStyle(p).paddingLeft||0)*Z;
+  if(R-L<600)return off();const w=Math.round((R-L)/Z)+'px',ml=Math.round((L-pl)/Z)+'px';if(s.classList.contains('edwide')&&s.style.width===w&&s.style.marginLeft===ml)return;s.classList.add('edwide');s.style.width=w;s.style.marginLeft=ml;dispatchEvent(new Event('edfit'));};
 let t=0;const q=()=>{cancelAnimationFrame(t);t=requestAnimationFrame(fit);};addEventListener('resize',q);mq.addEventListener&&mq.addEventListener('change',q);
 new MutationObserver(q).observe(document.body,{attributes:true,attributeFilter:['class','data-pg']});new MutationObserver(q).observe(s,{attributes:true,attributeFilter:['class']});
 if(window.ResizeObserver)new ResizeObserver(q).observe(s.parentElement);q();setTimeout(q,600);
