@@ -5863,12 +5863,12 @@ run();setTimeout(run,1200);new MutationObserver(run).observe(document.documentEl
 (()=>{
 const CFG={pixel:'1652847455994955',goat:'atmosferic'}; /* pegar aqui el ID del Pixel de Meta y el codigo de GoatCounter */
 const NS='atmosfericbeats-studio',AB='https://abacus.jasoncameron.dev/hit/'+NS+'/';
-const L={es:{t:'Usamos el Pixel de Meta para medir y mejorar mis anuncios. Solo se activa si aceptás.',a:'Aceptar',r:'Rechazar',c:'Cookies'},
-en:{t:'I use the Meta Pixel to measure and improve my ads. It only turns on if you accept.',a:'Accept',r:'Decline',c:'Cookies'},
-pt:{t:'Uso o Pixel da Meta para medir e melhorar meus anúncios. Só ativa se você aceitar.',a:'Aceitar',r:'Recusar',c:'Cookies'},
-fr:{t:'J’utilise le Pixel Meta pour mesurer mes publicités. Il ne s’active que si vous acceptez.',a:'Accepter',r:'Refuser',c:'Cookies'},
-it:{t:'Uso il Pixel di Meta per misurare le mie pubblicità. Si attiva solo se accetti.',a:'Accetta',r:'Rifiuta',c:'Cookie'},
-de:{t:'Ich nutze das Meta-Pixel zur Messung meiner Anzeigen. Es wird nur bei Zustimmung aktiv.',a:'Akzeptieren',r:'Ablehnen',c:'Cookies'}};
+const L={es:{t:'🍪 Usamos cookies para mejorar tu experiencia y mostrarte contenido que te interese. Podés aceptarlas o rechazarlas cuando quieras.',a:'Aceptar',r:'Rechazar',c:'Cookies'},
+en:{t:'🍪 We use cookies to improve your experience and show you content you’ll like. You can accept or decline them anytime.',a:'Accept',r:'Decline',c:'Cookies'},
+pt:{t:'🍪 Usamos cookies para melhorar sua experiência e mostrar conteúdo do seu interesse. Você pode aceitar ou recusar quando quiser.',a:'Aceitar',r:'Recusar',c:'Cookies'},
+fr:{t:'🍪 Nous utilisons des cookies pour améliorer votre expérience et vous montrer du contenu qui vous plaît. Vous pouvez les accepter ou les refuser à tout moment.',a:'Accepter',r:'Refuser',c:'Cookies'},
+it:{t:'🍪 Usiamo i cookie per migliorare la tua esperienza e mostrarti contenuti di tuo interesse. Puoi accettarli o rifiutarli quando vuoi.',a:'Accetta',r:'Rifiuta',c:'Cookie'},
+de:{t:'🍪 Wir verwenden Cookies, um dein Erlebnis zu verbessern und dir passende Inhalte zu zeigen. Du kannst sie jederzeit akzeptieren oder ablehnen.',a:'Akzeptieren',r:'Ablehnen',c:'Cookies'}};
 const lang=()=>{let l='es';try{l=localStorage.getItem('atmos_sala_lang')||(navigator.language||'es').slice(0,2)}catch(e){}return L[l]?l:'en'};
 const ls=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){}};
 const prod=/(github\.io|atmstudiobeats\.online)$/.test(location.hostname);
@@ -5889,7 +5889,7 @@ const loadPx=()=>{if(px||!CFG.pixel||!prod)return;px=true;
 const bar=()=>{if(!CFG.pixel)return;const d=document.getElementById('atmxB');if(d)d.remove();const t=L[lang()];
  const b=document.createElement('div');b.id='atmxB';b.setAttribute('role','dialog');b.setAttribute('aria-label',t.c);
  b.innerHTML='<p></p><div><button type="button" data-v="no"></button><button type="button" data-v="si"></button></div>';
- b.querySelector('p').textContent=t.t;const [n,y]=b.querySelectorAll('button');n.textContent=t.r;y.textContent=t.a;
+ b.querySelector('p').textContent=t.t+' ';{const a=document.createElement('a');a.href='legal.html';a.textContent=({es:'Más info',en:'More info',pt:'Saiba mais',fr:'En savoir plus',it:'Maggiori info',de:'Mehr Infos'})[lang()];a.style.cssText='color:#fff;text-decoration:underline';b.querySelector('p').appendChild(a)}const [n,y]=b.querySelectorAll('button');n.textContent=t.r;y.textContent=t.a;
  b.onclick=e=>{const v=e.target.dataset&&e.target.dataset.v;if(!v)return;ls('atmos_consent',v);b.remove();if(v==='si')loadPx()};
  document.body.appendChild(b)};
 if(CFG.pixel){const c=ls('atmos_consent');if(c==='si')loadPx();else if(!c)setTimeout(bar,1500);
