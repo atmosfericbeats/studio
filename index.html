@@ -6171,19 +6171,47 @@ paintBtn();
   document.addEventListener('visibilitychange',()=>{if(document.hidden)push(true);else pull()});addEventListener('pagehide',()=>push(true))}})();
 })();
 </script>
-<style id="hmetas">#hmeta{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px 8px;margin:8px auto 4px;padding:0 10px;max-width:1000px}#hmeta:empty{display:none}
-#hmeta>#acctBtn,#hmeta>#livec,#hmeta>#ucnt{margin:0!important;width:auto;max-width:100%;box-sizing:border-box}
-#hmeta>#acctBtn{order:1}#hmeta>#livec{order:2}#hmeta>#ucnt{order:3}
-#hmeta>#livec,#hmeta>#ucnt{min-height:34px;padding-top:0;padding-bottom:0}#hmeta>#livec{padding-left:12px;padding-right:12px}
-@media(max-width:600px){#hmeta{gap:5px 6px;margin:6px auto 2px;padding:0 8px}#hmeta>#ucnt{flex:1 1 100%;justify-content:center;white-space:normal;text-align:center;line-height:1.25;padding-top:5px;padding-bottom:5px}}</style>
-<script id="hmetaj">
-(()=>{const IDS={acctBtn:1,ucnt:1,livec:1};let box=null;
-const mk=()=>{if(box&&box.isConnected)return box;const st=document.getElementById('steps');if(!st)return null;box=document.createElement('div');box.id='hmeta';st.before(box);return box};
-const take=n=>{if(!n||n.nodeType!==1||!IDS[n.id])return;const b=mk();if(b&&n.parentNode!==b)b.appendChild(n)};
-const sweep=()=>{Object.keys(IDS).forEach(i=>take(document.getElementById(i)))};
+<style id="hdr2s">
+#hstat{display:flex;align-items:center;gap:8px;min-width:0;flex:0 1 auto}
+.toprow{justify-content:flex-start!important;gap:14px!important}
+#hstat>#livec,#hstat>#ucnt{margin:0!important;width:auto;max-width:100%;box-sizing:border-box;white-space:nowrap;min-height:30px;padding-top:0;padding-bottom:0}
+#hstat>#livec{padding-left:11px;padding-right:11px}
+#hstat>#ucnt span,#hstat>#livec span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.wrap.top>#acctBtn.acpill{margin:0 8px 0 0!important;flex:none;width:auto;max-width:150px;height:37px;min-height:0;padding:0 12px;border-radius:12px;border:1px solid #333;background:#111;color:#eee;align-self:center;position:relative}
+.wrap.top>#acctBtn.acpill:hover{background:#1c1c1c;border-color:#444}
+@media(min-width:1280px){.toprow h1{display:block}}
+@media(max-width:1279px){.toprow h1{display:none!important}}
+@media(max-width:1099px){
+.toprow{padding-right:194px}
+#hstat{flex-direction:column;align-items:flex-start;justify-content:center;gap:2px;flex:1 1 0;min-width:0;margin-left:2px}
+#hstat>#livec,#hstat>#ucnt{border:0!important;background:none!important;padding:0!important;min-height:0;font-size:10.5px;line-height:1.2;gap:5px;max-width:100%;overflow:hidden;border-radius:0!important}
+#hstat>#ucnt button{display:none!important}
+.wrap.top>#acctBtn.acpill{position:absolute!important;top:10px;width:40px;height:40px;padding:0;justify-content:center;margin:0!important;border-radius:12px;z-index:3}
+.wrap.top>#acctBtn.acpill span{display:none}
+.wrap.top>#acctBtn.acpill svg{width:18px;height:18px}
+.wrap.top>#acctBtn.acpill i{position:absolute;top:3px;right:3px;width:7px;height:7px;box-shadow:none}
+}
+@media(max-width:359px){#hstat>#livec span,#hstat>#ucnt span{display:none}}
+</style>
+<script id="hdr2j">
+(()=>{const q=i=>document.getElementById(i);let box=null;
+const mk=()=>{if(box&&box.isConnected)return box;const lg=q('lg');if(!lg)return null;box=document.createElement('div');box.id='hstat';lg.after(box);return box};
+const place=()=>{const a=q('acctBtn'),top=document.querySelector('.wrap.top');if(!a||!top)return;
+ const tp=top.querySelector('.toprow');
+ if(innerWidth>=1100){a.style.right='';if(tp)tp.style.removeProperty('padding-right');return}
+ const v=q('vsw'),l=q('lsel');const ref=v&&getComputedStyle(v).display!=='none'?v:l;if(!ref)return;
+ const tr=top.getBoundingClientRect(),rr=ref.getBoundingClientRect();const z=(ref.offsetWidth?rr.width/ref.offsetWidth:1)||1;a.style.right=Math.round((tr.right-rr.left+6)/z)+'px';
+ if(tp){const ar=a.getBoundingClientRect(),tq=tp.getBoundingClientRect();if(ar.width)tp.style.setProperty('padding-right',Math.max(0,Math.round((tq.right-ar.left+6)/z))+'px','important')}};
+const take=n=>{if(!n||n.nodeType!==1)return;
+ if(n.id==='livec'||n.id==='ucnt'){const b=mk();if(!b)return;if(n.parentNode!==b){if(n.id==='livec')b.prepend(n);else b.appendChild(n)}}
+ else if(n.id==='acctBtn'){const sh=q('shrTop');if(sh&&n.nextElementSibling!==sh){sh.before(n)}place()}};
+const sweep=()=>{['livec','ucnt','acctBtn'].forEach(i=>take(q(i)));place()};
 sweep();
 new MutationObserver(m=>{for(const r of m)r.addedNodes.forEach(take)}).observe(document.body,{childList:true});
-let k=0;const iv=setInterval(()=>{sweep();if(++k>20)clearInterval(iv)},500);
+addEventListener('resize',place);addEventListener('orientationchange',()=>setTimeout(place,200));
+if(window.ResizeObserver){const ro=new ResizeObserver(place);['lsel','vsw'].forEach(i=>q(i)&&ro.observe(q(i)))}
+let k=0;const iv=setInterval(()=>{sweep();if(++k>30)clearInterval(iv)},500);
+document.addEventListener('click',()=>setTimeout(place,120),true);
 })();
 </script>
 <script id="fsjs">/* ===== Limpieza de beat captado por el mic (grabar sin auriculares) =====
