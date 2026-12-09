@@ -2482,6 +2482,16 @@ button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible,te
 }
 /* v165 interfaz 20% más chica (PC/Mac; en celular lo hace el viewport) */
 @media(hover:hover) and (pointer:fine) and (min-width:900px){html{zoom:.8}}
+/* v165 deslizador superior tipo BandLab */
+@media(pointer:coarse){
+ #s-edit #edSwipe{display:none!important}
+ #s-edit .edmini,body.pg[data-pg="edit"] #s-edit .edmini{height:52px!important;margin:8px 0!important}
+ #s-edit .edruler{height:34px;touch-action:pan-y}
+ #s-edit .edruler i{padding-top:10px;font-size:11px}
+ #s-edit .edrh{height:34px}
+ #s-edit .edph{width:3px}
+ #s-edit .edph::before{left:-9px;border-width:9px;border-top-color:#fff;filter:drop-shadow(0 0 6px rgba(255,255,255,.7))}
+}
 </style>
 </head>
 <body>
@@ -4817,7 +4827,14 @@ function openCtx(tr,c,tAt){closeCtx();selT=tr.id;selC=c.id;cursor=Math.max(c.sta
   lanes.addEventListener('pointerup',end,{passive:true});lanes.addEventListener('pointercancel',end,{passive:true});
   lanes.addEventListener('contextmenu',e=>{if(e.pointerType==='touch'||(e.sourceCapabilities&&e.sourceCapabilities.firesTouchEvents))e.preventDefault();});})();
 }
-$('edExp').onclick=exp;$('edRuler').addEventListener('pointerdown',scrubStart);miniInit();bvInit();$('edTipsB').onclick=tips;$('edSize').onclick=size;$('edFull').onclick=full;$('edCol').onclick=col;
+/*BLTOP*/{const rl=$('edRuler'),ar=$('edArea'),mi=$('edMini'),co=matchMedia('(pointer:coarse)');
+const place=()=>{try{if(co.matches&&mi&&ar&&mi.nextElementSibling!==ar)ar.parentNode.insertBefore(mi,ar);else if(!co.matches&&mi&&mi.previousElementSibling&&mi.previousElementSibling===ar.previousElementSibling&&false){}}catch(e){}};place();
+rl.addEventListener('pointerdown',e=>{if(e.pointerType!=='touch'){scrubStart(e);return;}
+  const r=$('edCanvas').getBoundingClientRect(),phx=r.left+cursor*pps;
+  if(Math.abs(e.clientX-phx)<30){scrubStart(e);return;}
+  window._edPinch||panStart(e,rl);});
+}
+$('edExp').onclick=exp;miniInit();bvInit();$('edTipsB').onclick=tips;$('edSize').onclick=size;$('edFull').onclick=full;$('edCol').onclick=col;
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){if($('edTips')){$('edTips').remove();return;}if(UI.full){full();return;}}
   if(!box.offsetParent||/INPUT|TEXTAREA|SELECT/.test(document.activeElement&&document.activeElement.tagName))return;const inEd=box.matches(':hover')||UI.full;if(!inEd)return;
   const mod=e.metaKey||e.ctrlKey;if(mod&&e.key.toLowerCase()==='z'){e.preventDefault();e.shiftKey?redo():undo();return;}if(mod&&e.key.toLowerCase()==='d'){e.preventDefault();dup();return;}
