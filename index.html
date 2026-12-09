@@ -5901,6 +5901,26 @@ document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest
  else if(/ig\.me|instagram\.com/.test(h)){hit('clic-instagram');if(px&&window.fbq)fbq('track','Contact')}},true);
 })();
 </script>
+<style id="livecs">#livec{display:flex;align-items:center;gap:6px;width:max-content;max-width:calc(100% - 20px);margin:6px auto 2px;padding:5px 11px;border:1px solid #232323;border-radius:999px;background:rgba(255,255,255,.02);font-size:11.5px;color:#9a9a9a;line-height:1}#livec i{width:6px;height:6px;border-radius:50%;background:#ff3b3b;animation:ucp 2.4s infinite}#livec b{color:#e8e8e8;font-weight:700}</style>
+<script id="livecj">
+(()=>{
+const NS='atmosfericbeats-studio',API='https://abacus.jasoncameron.dev',prod=/(github\.io|atmstudiobeats\.online)$/.test(location.hostname);
+if(!prod)return;
+const TX={es:['en vivo ahora','en vivo ahora'],en:['live now','live now'],pt:['ao vivo agora','ao vivo agora'],fr:['en direct','en direct'],it:['live ora','live ora'],de:['jetzt live','jetzt live']};
+const lang=()=>{let l='es';try{l=localStorage.getItem('atmos_sala_lang')||(navigator.language||'es').slice(0,2)}catch(e){}return TX[l]?l:'en'};
+const el=document.createElement('div');el.id='livec';el.hidden=true;el.setAttribute('role','status');el.innerHTML='<i></i><b></b><span></span>';
+const bk=()=>Math.floor(Date.now()/60000);let last=-1,n=1;
+const paint=()=>{el.querySelector('b').textContent=Math.max(1,n).toLocaleString(lang());el.querySelector('span').textContent=TX[lang()][0];
+ if(!el.isConnected){const st=document.getElementById('steps');if(st)st.before(el);else return}el.hidden=false};
+const beat=async()=>{if(document.hidden)return;const b=bk();
+ try{if(b!==last){last=b;fetch(API+'/hit/'+NS+'/live-'+b,{credentials:'omit',referrerPolicy:'no-referrer'}).catch(()=>{})}
+ const g=async k=>{try{const r=await fetch(API+'/get/'+NS+'/live-'+k,{credentials:'omit',referrerPolicy:'no-referrer'});if(!r.ok)return 0;const d=await r.json();return Math.floor(Number(d.value))||0}catch(e){return 0}};
+ const [a,c]=await Promise.all([g(b-1),g(b)]);n=Math.max(1,a,c);paint()}catch(e){}};
+setTimeout(beat,1500);setInterval(beat,30000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)beat()});
+window._livecLang=paint;
+})();
+</script>
 <script id="fsjs">/* ===== Limpieza de beat captado por el mic (grabar sin auriculares) =====
    Cancelación de eco offline con la referencia exacta de lo que sonó por el parlante:
    1) retardo por GCC-PHAT, 2) filtro adaptativo NLMS por subbandas con varios taps (cubre parlante + cuarto),
