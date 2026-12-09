@@ -6171,6 +6171,21 @@ paintBtn();
   document.addEventListener('visibilitychange',()=>{if(document.hidden)push(true);else pull()});addEventListener('pagehide',()=>push(true))}})();
 })();
 </script>
+<style id="hmetas">#hmeta{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px 8px;margin:8px auto 4px;padding:0 10px;max-width:1000px}#hmeta:empty{display:none}
+#hmeta>#acctBtn,#hmeta>#livec,#hmeta>#ucnt{margin:0!important;width:auto;max-width:100%;box-sizing:border-box}
+#hmeta>#acctBtn{order:1}#hmeta>#livec{order:2}#hmeta>#ucnt{order:3}
+#hmeta>#livec,#hmeta>#ucnt{min-height:34px;padding-top:0;padding-bottom:0}#hmeta>#livec{padding-left:12px;padding-right:12px}
+@media(max-width:600px){#hmeta{gap:5px 6px;margin:6px auto 2px;padding:0 8px}#hmeta>#ucnt{flex:1 1 100%;justify-content:center;white-space:normal;text-align:center;line-height:1.25;padding-top:5px;padding-bottom:5px}}</style>
+<script id="hmetaj">
+(()=>{const IDS={acctBtn:1,ucnt:1,livec:1};let box=null;
+const mk=()=>{if(box&&box.isConnected)return box;const st=document.getElementById('steps');if(!st)return null;box=document.createElement('div');box.id='hmeta';st.before(box);return box};
+const take=n=>{if(!n||n.nodeType!==1||!IDS[n.id])return;const b=mk();if(b&&n.parentNode!==b)b.appendChild(n)};
+const sweep=()=>{Object.keys(IDS).forEach(i=>take(document.getElementById(i)))};
+sweep();
+new MutationObserver(m=>{for(const r of m)r.addedNodes.forEach(take)}).observe(document.body,{childList:true});
+let k=0;const iv=setInterval(()=>{sweep();if(++k>20)clearInterval(iv)},500);
+})();
+</script>
 <script id="fsjs">/* ===== Limpieza de beat captado por el mic (grabar sin auriculares) =====
    Cancelación de eco offline con la referencia exacta de lo que sonó por el parlante:
    1) retardo por GCC-PHAT, 2) filtro adaptativo NLMS por subbandas con varios taps (cubre parlante + cuarto),
