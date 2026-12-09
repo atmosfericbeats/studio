@@ -2354,6 +2354,9 @@ body.tele-on .pcnav .pnlogo img{width:112px!important;height:auto!important}
 .dcard .dbtn,.dcard button{white-space:normal;line-height:1.15;min-width:0}
 .lytb .lyb{white-space:nowrap}
 }
+/* v157 */
+body.pg #s-edit .tbr2{flex-wrap:wrap;overflow:visible}
+@media(max-width:340px){.hbar .brand .atm,.brand .atm{height:28px}.brand .t{height:24px}}
 </style>
 </head>
 <body>
@@ -5451,6 +5454,20 @@ paint();
 
 /*LABJS-END*/
 </script>
+<script id="ariajs">(()=>{const A={
+'Close':['Cerrar','Fechar','Fermer','Chiudi','Schließen','Close'],'close':['Cerrar','Fechar','Fermer','Chiudi','Schließen','close'],
+'Play':['Reproducir','Reproduzir','Lecture','Riproduci','Abspielen','Play'],'Play / Pause':['Reproducir / Pausa','Reproduzir / Pausa','Lecture / Pause','Riproduci / Pausa','Abspielen / Pause','Play / Pause'],
+'Loop':['Repetir','Repetir','Boucle','Ripeti','Wiederholen','Loop'],'Volume':['Volumen','Volume','Volume','Volume','Lautstärke','Volume'],'Beat volume':['Volumen del beat','Volume do beat','Volume du beat','Volume del beat','Beat-Lautstärke','Beat volume'],
+'Seek':['Posición','Posição','Position','Posizione','Position','Seek'],'Replay':['Repetir','Repetir','Rejouer','Riascolta','Nochmal','Replay'],'REC':['Grabar','Gravar','Enregistrer','Registra','Aufnehmen','REC'],
+'Previous':['Anterior','Anterior','Précédent','Precedente','Zurück','Previous'],'Next':['Siguiente','Próximo','Suivant','Successivo','Weiter','Next'],'Preview':['Escuchar','Ouvir','Écouter','Ascolta','Anhören','Preview'],
+'Delete':['Borrar','Apagar','Supprimer','Elimina','Löschen','Delete'],'Download':['Descargar','Baixar','Télécharger','Scarica','Herunterladen','Download'],
+'Atajos de teclado':['Atajos de teclado','Atalhos do teclado','Raccourcis clavier','Scorciatoie da tastiera','Tastenkürzel','Keyboard shortcuts'],'Guardar':['Guardar','Salvar','Enregistrer','Salva','Speichern','Save'],
+'Compartir':['Compartir','Compartilhar','Partager','Condividi','Teilen','Share'],'Inicio':['Inicio','Início','Début','Inizio','Anfang','Start'],'Mezclar':['Mezclar','Misturar','Mélanger','Mescola','Mischen','Shuffle'],
+'Pasar':['Pasar','Pular','Passer','Salta','Überspringen','Skip'],'Pasos':['Pasos','Passos','Étapes','Passaggi','Schritte','Steps'],'Orden':['Orden','Ordem','Ordre','Ordine','Reihenfolge','Order'],'Páginas':['Páginas','Páginas','Pages','Pagine','Seiten','Pages'],
+'Idioma / Language':['Idioma','Idioma','Langue','Lingua','Sprache','Language']};
+const ix={es:0,pt:1,fr:2,it:3,de:4,en:5};
+function run(){const l=(document.documentElement.lang||'es').slice(0,2);const k=ix[l];if(k===undefined)return;document.querySelectorAll('[aria-label]').forEach(e=>{let o=e.getAttribute('data-al0');if(o===null){o=e.getAttribute('aria-label');if(!A[o])return;e.setAttribute('data-al0',o);}const v=A[o]&&A[o][k];if(v&&e.getAttribute('aria-label')!==v)e.setAttribute('aria-label',v);});}
+run();setInterval(run,1500);})();</script>
 <script id="fsjs">/* ===== Limpieza de beat captado por el mic (grabar sin auriculares) =====
    Cancelación de eco offline con la referencia exacta de lo que sonó por el parlante:
    1) retardo por GCC-PHAT, 2) filtro adaptativo NLMS por subbandas con varios taps (cubre parlante + cuarto),
