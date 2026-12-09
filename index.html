@@ -5091,7 +5091,7 @@ $('vatSw').onclick=()=>{A.on=!A.on;sv();paint();};$('vatKey').onchange=e=>{A.key
 window._vatLang=paint;paint();})();
 
 /* ===== compartir la app ===== */
-(()=>{const U='https://atmstudiobeats.online/';
+(()=>{const U='https://atmstudiobeats.online/'+(()=>{try{let r=localStorage.getItem('atmos_rid');if(!r){r=Math.random().toString(36).slice(2,12);localStorage.setItem('atmos_rid',r)}return '?ref='+r}catch(e){return ''}})();
 const TT={es:['Compartí ATM STUDIO','Pasale la app a tus amigos raperos. Es gratis.','Copiar','¡Link copiado!','Más opciones','Mirá esta app para raperos 🎤 Elegís un beat, escribís tu letra y grabás tu tema, gratis: ATM STUDIO'],
 en:['Share ATM STUDIO','Send the app to your rapper friends. It’s free.','Copy','Link copied!','More','Check this app for rappers 🎤 Pick a beat, write your lyrics and record your track, free: ATM STUDIO'],
 pt:['Compartilhe o ATM STUDIO','Mande o app pros seus amigos rappers. É grátis.','Copiar','Link copiado!','Mais','Olha esse app pra rappers 🎤 Escolhe um beat, escreve a letra e grava sua faixa, grátis: ATM STUDIO'],
@@ -5923,35 +5923,46 @@ window._livecLang=paint;
 </script>
 <style id="refcs">.refB{margin-top:10px;border:1px solid #2a2a2a;border-radius:12px;background:#111;padding:11px 12px;color:#ddd;font-size:12.5px;line-height:1.4}.refB b{color:#fff}.refB .rbar{height:6px;border-radius:99px;background:#222;margin:8px 0 0;overflow:hidden}.refB .rbar i{display:block;height:100%;background:#3ddc84;transition:width .3s}.refB.ok{border-color:#3ddc84;background:#0d1a12}.refB .rc{display:flex;gap:8px;margin-top:8px}.refB .rcode{flex:1;display:grid;place-items:center;min-height:42px;border:1px dashed #3ddc84;border-radius:10px;font:700 16px/1 Inter,system-ui,sans-serif;letter-spacing:2px;color:#fff;user-select:all}.refB button,.refB a{min-height:42px;padding:0 14px;border-radius:10px;border:1px solid #3a3a3a;background:#1c1c1c;color:#eee;font:600 12.5px Inter,system-ui,sans-serif;display:inline-grid;place-items:center;text-decoration:none;cursor:pointer}.refB a.go{background:#fff;color:#000;border-color:#fff}</style>
 <script id="refj">
+/* refv2 */
 (()=>{
+const NS='atmosfericbeats-studio',API='https://abacus.jasoncameron.dev',prod=/(github\.io|atmstudiobeats\.online)$/.test(location.hostname);
+const ls=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){}};
+const rid=()=>{let r=ls('atmos_rid');if(!r){r=Math.random().toString(36).slice(2,12);ls('atmos_rid',r)}return r};
+/* amigo que entra con un link de referido: cuenta 1 vez por dispositivo */
+try{const q=new URLSearchParams(location.search).get('ref');
+ if(q&&/^[a-z0-9]{6,16}$/.test(q)&&q!==ls('atmos_rid')&&!ls('atmos_ref_in')&&prod){ls('atmos_ref_in',q);fetch(API+'/hit/'+NS+'/ref-'+q,{credentials:'omit',referrerPolicy:'no-referrer'}).catch(()=>{})}}catch(e){}
 const shr=document.getElementById('shr');if(!shr)return;
 const C=atob('QVRNU1RVRElP'); /* codigo del cupon en BeatStars */
-const X={es:{p:'🎁 Compartí la app con 2 amigos raperos y llevate un cupón de 20% OFF en la tienda.',n:n=>n+'/2 compartidos',u:'🎉 ¡Listo! Tu cupón de 20% OFF:',c:'Copiar',k:'¡Código copiado!',g:'Usar en la tienda'},
-en:{p:'🎁 Share the app with 2 rapper friends and get a 20% OFF coupon for the store.',n:n=>n+'/2 shared',u:'🎉 Done! Your 20% OFF coupon:',c:'Copy',k:'Code copied!',g:'Use in the store'},
-pt:{p:'🎁 Compartilhe o app com 2 amigos rappers e ganhe um cupom de 20% OFF na loja.',n:n=>n+'/2 compartilhados',u:'🎉 Pronto! Seu cupom de 20% OFF:',c:'Copiar',k:'Código copiado!',g:'Usar na loja'},
-fr:{p:'🎁 Partage l’app avec 2 potes rappeurs et reçois un coupon de 20% dans la boutique.',n:n=>n+'/2 partagés',u:'🎉 C’est bon ! Ton coupon -20% :',c:'Copier',k:'Code copié !',g:'Utiliser en boutique'},
-it:{p:'🎁 Condividi l’app con 2 amici rapper e ricevi un coupon del 20% per il negozio.',n:n=>n+'/2 condivisi',u:'🎉 Fatto! Il tuo coupon 20%:',c:'Copia',k:'Codice copiato!',g:'Usa nel negozio'},
-de:{p:'🎁 Teile die App mit 2 Rapper-Freunden und erhalte einen 20%-Gutschein für den Shop.',n:n=>n+'/2 geteilt',u:'🎉 Geschafft! Dein 20%-Gutschein:',c:'Kopieren',k:'Code kopiert!',g:'Im Shop einlösen'}};
+const X={es:{p:'🎁 Pasale tu link a 2 amigos raperos. Cuando entren los dos, te llevás un cupón de 20% OFF en la tienda.',n:n=>n+'/2 amigos entraron',u:'🎉 ¡Entraron tus 2 amigos! Tu cupón de 20% OFF:',c:'Copiar',k:'¡Código copiado!',g:'Usar en la tienda'},
+en:{p:'🎁 Send your link to 2 rapper friends. When both join, you get a 20% OFF coupon for the store.',n:n=>n+'/2 friends joined',u:'🎉 Your 2 friends joined! Your 20% OFF coupon:',c:'Copy',k:'Code copied!',g:'Use in the store'},
+pt:{p:'🎁 Mande seu link para 2 amigos rappers. Quando os dois entrarem, você ganha um cupom de 20% OFF na loja.',n:n=>n+'/2 amigos entraram',u:'🎉 Seus 2 amigos entraram! Seu cupom de 20% OFF:',c:'Copiar',k:'Código copiado!',g:'Usar na loja'},
+fr:{p:'🎁 Envoie ton lien à 2 potes rappeurs. Quand les deux sont entrés, tu reçois un coupon de 20% pour la boutique.',n:n=>n+'/2 amis sont entrés',u:'🎉 Tes 2 amis sont entrés ! Ton coupon -20% :',c:'Copier',k:'Code copié !',g:'Utiliser en boutique'},
+it:{p:'🎁 Manda il tuo link a 2 amici rapper. Quando entrano entrambi, ricevi un coupon del 20% per il negozio.',n:n=>n+'/2 amici sono entrati',u:'🎉 Sono entrati i tuoi 2 amici! Il tuo coupon 20%:',c:'Copia',k:'Codice copiato!',g:'Usa nel negozio'},
+de:{p:'🎁 Schick deinen Link an 2 Rapper-Freunde. Wenn beide beitreten, bekommst du einen 20%-Gutschein für den Shop.',n:n=>n+'/2 Freunde beigetreten',u:'🎉 Deine 2 Freunde sind beigetreten! Dein 20%-Gutschein:',c:'Kopieren',k:'Code kopiert!',g:'Im Shop einlösen'}};
 const lang=()=>{let l='es';try{l=localStorage.getItem('atmos_sala_lang')||(navigator.language||'es').slice(0,2)}catch(e){}return X[l]?l:'en'};
-const get=()=>{try{return Math.min(2,parseInt(localStorage.getItem('atmos_refs')||'0',10)||0)}catch(e){return 0}};
-const set=n=>{try{localStorage.setItem('atmos_refs',String(n))}catch(e){}};
-const boxes=[];const mk=(host)=>{const d=document.createElement('div');d.className='refB';host.appendChild(d);boxes.push(d);return d};
+let N=ls('atmos_refs_ok')==='1'?2:0;
+const boxes=[];const mk=host=>{const d=document.createElement('div');d.className='refB';host.appendChild(d);boxes.push(d);return d};
 mk(shr);
-const fill=box=>{const t=X[lang()],n=get();
- if(n>=2){box.className='refB ok';box.innerHTML='<b></b><div class="rc"><div class="rcode"></div><button type="button"></button></div><div class="rc"><a class="go" target="_blank" rel="noopener" href="https://atmosfericbeats.beatstars.com"></a></div>';
+const fill=box=>{const t=X[lang()];
+ if(N>=2){box.className='refB ok';box.innerHTML='<b></b><div class="rc"><div class="rcode"></div><button type="button"></button></div><div class="rc"><a class="go" target="_blank" rel="noopener" href="https://atmosfericbeats.beatstars.com"></a></div>';
   box.querySelector('b').textContent=t.u;box.querySelector('.rcode').textContent=C;const b=box.querySelector('button');b.textContent=t.c;
   b.onclick=async()=>{try{await navigator.clipboard.writeText(C)}catch(e){const a=document.createElement('textarea');a.value=C;document.body.appendChild(a);a.select();try{document.execCommand('copy')}catch(_){}a.remove()}if(window.toast)toast(t.k);else b.textContent=t.k};
   box.querySelector('a').textContent=t.g}
- else{box.className='refB';box.innerHTML='<span></span> <b></b><div class="rbar"><i></i></div>';box.querySelector('span').textContent=t.p;box.querySelector('b').textContent=t.n(n);box.querySelector('i').style.width=(n*50)+'%'}};
-const paint=()=>{boxes.forEach(fill)};
+ else{box.className='refB';box.innerHTML='<span></span> <b></b><div class="rbar"><i></i></div>';box.querySelector('span').textContent=t.p;box.querySelector('b').textContent=t.n(N);box.querySelector('i').style.width=(N*50)+'%'}};
+const paint=()=>boxes.forEach(fill);
 const pop=document.getElementById('shrPop');
-if(pop){new MutationObserver(()=>{if(!pop.querySelector('.refB')){const d=mk(pop);fill(d)}}).observe(pop,{childList:true})}
-let last=0;
-const count=()=>{const now=Date.now();if(now-last<4000||get()>=2)return;last=now;set(get()+1);paint();if(get()>=2){setTimeout(()=>{const t=document.getElementById('shrTop');if(t&&(!pop||pop.hidden))t.click()},500)}
- try{fetch('https://abacus.jasoncameron.dev/hit/atmosfericbeats-studio/comparte-'+get()).catch(()=>{})}catch(e){}};
-['shrW','shrG','shrN'].forEach(id=>{const b=document.getElementById(id);if(b)b.addEventListener('click',count,true)});
+if(pop){new MutationObserver(()=>{if(!pop.querySelector('.refB')){fill(mk(pop))}}).observe(pop,{childList:true})}
+/* consulta cuantos amigos entraron con MI link */
+let busy=false;
+const poll=async()=>{if(!prod||N>=2||busy||document.hidden)return;busy=true;
+ try{const r=await fetch(API+'/get/'+NS+'/ref-'+rid(),{credentials:'omit',referrerPolicy:'no-referrer'});
+  const v=r.ok?Math.floor(Number((await r.json()).value))||0:0;const n=Math.min(2,v);
+  if(n!==N){N=n;if(N>=2){ls('atmos_refs_ok','1');paint();setTimeout(()=>{const t=document.getElementById('shrTop');if(t&&(!pop||pop.hidden))t.click()},400)}else paint()}}
+ catch(e){}busy=false};
+paint();setTimeout(poll,2500);setInterval(poll,45000);
+document.addEventListener('visibilitychange',poll);
+const tp=document.getElementById('shrTop');if(tp)tp.addEventListener('click',poll,true);
 const old=window._shrLang;window._shrLang=function(){if(old)old.apply(this,arguments);paint()};
-paint();
 })();
 </script>
 <script id="fsjs">/* ===== Limpieza de beat captado por el mic (grabar sin auriculares) =====
