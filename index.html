@@ -1067,7 +1067,7 @@ footer.sdesk{display:block!important;margin-top:18px!important;padding:0!importa
 /* ===== modo páginas ===== */
 .steps .stx{display:none}
 #pgnav{display:none}
-body.pg .steps{grid-template-columns:repeat(7,1fr);gap:4px;padding:6px 8px;max-width:680px}
+body.pg .steps{grid-template-columns:repeat(8,1fr);gap:3px;padding:6px 6px;max-width:680px}
 body.pg .steps .stx{display:flex}
 body.pg .steps button{flex-direction:column;gap:3px;min-height:52px;padding:5px 2px;font-size:10px;letter-spacing:.6px;border-radius:12px}
 body.pg .steps button i{width:22px;height:22px;font-size:11px}
@@ -1078,8 +1078,8 @@ body.pg .spkrow{display:none!important}
 body.pg main.wrap>section{display:none!important}
 body.pg[data-pg="beats"] main.wrap>#s-beats,body.pg[data-pg="ideas"] main.wrap>#s-ctx,body.pg[data-pg="ideas"] main.wrap>#s-theme,body.pg[data-pg="pad"] main.wrap>#s-pad,body.pg[data-pg="rec"] main.wrap>#s-pad{display:block!important}
 body.pg[data-pg="pad"] #vox,body.pg[data-pg="pad"] #vlib,body.pg[data-pg="pad"] #vtakes{display:none!important}
-body.pg[data-pg="temas"] main.wrap,body.pg[data-pg="info"] main.wrap{display:none!important}
-body.pg:not([data-pg="temas"]):not([data-pg="info"]):not([data-pg="edit"]) .wrap.tail{display:none!important}
+body.pg[data-pg="temas"] main.wrap,body.pg[data-pg="info"] main.wrap,body.pg[data-pg="mk"] main.wrap{display:none!important}
+body.pg:not([data-pg="temas"]):not([data-pg="info"]):not([data-pg="edit"]):not([data-pg="mk"]) .wrap.tail{display:none!important}
 body.pg[data-pg="temas"] .wrap.tail>:not(#temas){display:none!important}
 body.pg[data-pg="info"] .wrap.tail>#temas{display:none!important}
 body.pg main.wrap>section,body.pg .wrap.tail>*{animation:pgin .22s ease-out}
@@ -2237,6 +2237,65 @@ html.fsopen,html.fsopen body{overflow:hidden!important}
 #fss .fssh .ls{flex:1 1 auto;min-height:0}
 /*FSCSS-END*/
 </style>
+<style id="mkcss">/*MKCSS-START*/
+.mkfi svg{width:100%;height:auto;display:block;overflow:visible}
+.mkfi .bk{fill:color-mix(in srgb,var(--c,#ffc531) 55%,#000)}.mkfi .fr{fill:var(--c,#ffc531)}
+#s-mk{grid-column:1/-1;position:relative;display:flex;flex-direction:column;gap:10px;padding:16px;border:1px solid #262626;border-radius:16px;background:radial-gradient(90% 40% at 50% 0%,rgba(255,197,49,.12),transparent 70%),linear-gradient(180deg,#121212,#0a0a0a);color:#fff;font-family:Inter,sans-serif}
+body.pg[data-pg="mk"] .wrap.tail>:not(#s-mk){display:none!important}
+body.pg:not([data-pg="mk"]) .wrap.tail>#s-mk{display:none!important}
+body.pg[data-pg="mk"] #s-mk{margin-top:6px}
+#s-mk .mkh{display:flex;align-items:center;gap:8px;flex:none}
+#s-mk .mkl{flex:1;min-width:0}
+#s-mk .mkl b{display:block;font:400 clamp(24px,7vw,34px)/1 Anton,Impact,sans-serif;letter-spacing:1px;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#s-mk .mkl small{display:block;font:800 10px Inter,sans-serif;letter-spacing:1.6px;text-transform:uppercase;color:#ffc531;margin-top:3px}
+#s-mk .mkx{flex:none;width:42px;height:42px;border-radius:50%;border:1px solid #2e2e2e;background:#101010;color:#fff;display:grid;place-items:center;cursor:pointer;padding:0;text-decoration:none}
+#s-mk .mkx[hidden]{display:none}
+#s-mk .mkx svg{width:20px;height:20px}
+#s-mk .mkx:active{background:#1c1c1c}
+#s-mk .mkpromo{flex:none;display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+#s-mk .mkpromo span{padding:8px 4px;border-radius:10px;border:1px solid #2a2a2a;background:#0e0e0e;text-align:center;font:800 10px Inter,sans-serif;letter-spacing:.6px;color:#aaa;white-space:nowrap}
+#s-mk .mkpromo span b{display:block;font:400 17px/1.1 Anton,Impact,sans-serif;letter-spacing:1px;color:#fff}
+#s-mk .mkpromo .best{border-color:rgba(255,197,49,.6);background:linear-gradient(180deg,rgba(255,197,49,.14),#0e0e0e);color:#ffe08a}
+#s-mk .mksr{flex:none;display:flex;align-items:center;gap:8px;height:44px;padding:0 14px;border-radius:12px;border:1px solid #2a2a2a;background:#0e0e0e}
+#s-mk .mksr svg{width:18px;height:18px;flex:none;color:#777}
+#s-mk .mksr input{flex:1;min-width:0;height:100%;background:transparent;border:0;outline:0;color:#fff;font:600 15px Inter,sans-serif}
+#s-mk .mkbody{display:flex;flex-direction:column;gap:10px}
+#s-mk .mkhint{font:800 11px Inter,sans-serif;letter-spacing:1.6px;text-transform:uppercase;color:#888;margin:2px 2px 0}
+#s-mk .mkg{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#s-mk .mkf{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:3px;padding:14px 14px 14px;border-radius:18px;border:1px solid color-mix(in srgb,var(--c) 38%,#222);background:radial-gradient(120% 90% at 0% 0%,color-mix(in srgb,var(--c) 20%,transparent),transparent 60%),#0c0c0c;color:#fff;text-align:left;cursor:pointer;font-family:Inter,sans-serif;transition:transform .15s,border-color .15s}
+#s-mk .mkf:active{transform:scale(.97)}
+#s-mk .mkf:last-child{grid-column:1/-1}
+#s-mk .mkfi{position:relative;display:block;width:78px;margin-bottom:6px}
+#s-mk .mkfi .mkc{position:absolute;left:0;right:0;bottom:7%;text-align:center;font:400 24px/1 Anton,Impact,sans-serif;letter-spacing:1px;color:#000;font-style:normal}
+#s-mk .mkf b{font:400 22px/1.05 Anton,Impact,sans-serif;letter-spacing:1px;text-transform:uppercase}
+#s-mk .mkf small{font-size:12px;line-height:1.3;color:#aaa;min-height:2.6em}
+#s-mk .mkf em{margin-top:4px;font:800 10.5px Inter,sans-serif;letter-spacing:1.4px;text-transform:uppercase;font-style:normal;color:var(--c)}
+#s-mk .mkf.soon{border-style:dashed}
+#s-mk .mkpk{display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px;padding:26px 18px;border-radius:20px;border:1px dashed rgba(255,197,49,.5);background:radial-gradient(100% 80% at 50% 0%,rgba(255,197,49,.16),transparent 70%),#0c0c0c}
+#s-mk .mkpk .mkfi{width:104px}
+#s-mk .mkpk b{font:400 28px/1.05 Anton,Impact,sans-serif;letter-spacing:1px;text-transform:uppercase}
+#s-mk .mkpk p{font-size:13.5px;line-height:1.45;color:#bbb;max-width:380px}
+#s-mk .mkpb{display:flex;flex-direction:column;gap:8px;width:100%;max-width:340px;margin-top:8px}
+#s-mk .mkpb a{display:block;padding:14px 16px;border-radius:999px;font:900 13px Inter,sans-serif;letter-spacing:1.1px;text-transform:uppercase;text-decoration:none}
+#s-mk .mkpb .w{background:#25d366;color:#04210f}#s-mk .mkpb .s{background:#161616;color:#fff;border:1px solid #333}
+#s-mk .mkbar{display:flex;align-items:center;justify-content:space-between;gap:10px;font:800 11px Inter,sans-serif;letter-spacing:1.4px;text-transform:uppercase;color:#888}
+#s-mk .mkbar select{height:36px;max-width:55%;border-radius:10px;border:1px solid #2a2a2a;background:#0e0e0e;color:#ddd;font:600 13px Inter,sans-serif;padding:0 8px;letter-spacing:0;text-transform:none}
+#s-mk .tlist{max-height:none;overflow:visible;margin:0;padding:0}
+#s-mk .lnone{color:#888;font-size:14px;text-align:center;padding:24px 0}
+#s-mk .mkpl{position:relative;display:grid;grid-template-columns:auto 1fr auto auto;align-items:center;gap:10px;padding:10px 12px;border-radius:14px;overflow:hidden;background:#0e0e0e;border:1px solid color-mix(in srgb,var(--c,#fff) 45%,#222)}
+#s-mk .mkpl[hidden]{display:none}
+#s-mk .mkv{width:40px;height:40px;border-radius:50%;background:radial-gradient(circle,#111 0 22%,var(--c,#fff) 24% 30%,#161616 32%);border:2px solid #222;display:block}
+#s-mk .mkpl.pl .mkv{animation:tspin 2.4s linear infinite}
+#s-mk .mkn{min-width:0}
+#s-mk .mkn b{display:block;font:400 18px/1.1 Anton,Impact,sans-serif;letter-spacing:.8px;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#s-mk .mkn small{display:block;font:800 10px Inter,sans-serif;letter-spacing:1.3px;text-transform:uppercase;color:var(--c,#aaa)}
+#s-mk .mkp{width:44px;height:44px;border-radius:50%;border:0;background:#fff;color:#000;display:grid;place-items:center;cursor:pointer;padding:0}
+#s-mk .mkp svg{width:20px;height:20px;fill:currentColor}
+#s-mk .mkbuy{padding:12px 14px;border-radius:999px;background:#ffc531;color:#000;font:900 12px Inter,sans-serif;letter-spacing:1.1px;text-decoration:none;white-space:nowrap}
+#s-mk .mkpr{position:absolute;left:0;bottom:0;height:2px;background:var(--c,#fff);width:0;transition:width .3s linear}
+@media(max-width:380px){#s-mk .mkpl{grid-template-columns:auto 1fr auto}#s-mk .mkbuy{grid-column:1/-1;text-align:center}}
+/*MKCSS-END*/
+</style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
@@ -2273,7 +2332,7 @@ html.fsopen,html.fsopen body{overflow:hidden!important}
   </div>
   <div class="lang lsel" id="lsel"><button type="button" class="lbtn" id="lbtn" aria-haspopup="listbox" aria-expanded="false" aria-label="Idioma / Language"><i class="flg" id="lflg"></i><span id="lcode"></span><svg class="car" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button><div class="lmenu" id="lmenu" role="listbox" hidden><button type="button" role="option" data-l="es"><i class="flg"><svg viewBox="0 0 30 20"><rect width="30" height="20" fill="#c60b1e"/><rect y="5" width="30" height="10" fill="#ffc400"/></svg></i><span>Español</span><b class="ck">✓</b></button><button type="button" role="option" data-l="en"><i class="flg"><svg viewBox="0 0 30 20"><rect width="30" height="20" fill="#fff"/><rect y="0.000" width="30" height="1.538" fill="#b22234"/><rect y="3.077" width="30" height="1.538" fill="#b22234"/><rect y="6.154" width="30" height="1.538" fill="#b22234"/><rect y="9.231" width="30" height="1.538" fill="#b22234"/><rect y="12.308" width="30" height="1.538" fill="#b22234"/><rect y="15.385" width="30" height="1.538" fill="#b22234"/><rect y="18.462" width="30" height="1.538" fill="#b22234"/><rect width="12.5" height="10.77" fill="#3c3b6e"/></svg></i><span>English</span><b class="ck">✓</b></button><button type="button" role="option" data-l="pt"><i class="flg"><svg viewBox="0 0 30 20"><rect width="30" height="20" fill="#009c3b"/><path d="M15 2.5L27.5 10 15 17.5 2.5 10z" fill="#ffdf00"/><circle cx="15" cy="10" r="4.3" fill="#002776"/></svg></i><span>Português</span><b class="ck">✓</b></button><button type="button" role="option" data-l="fr"><i class="flg"><svg viewBox="0 0 30 20"><rect width="10" height="20" fill="#0055a4"/><rect x="10" width="10" height="20" fill="#fff"/><rect x="20" width="10" height="20" fill="#ef4135"/></svg></i><span>Français</span><b class="ck">✓</b></button><button type="button" role="option" data-l="it"><i class="flg"><svg viewBox="0 0 30 20"><rect width="10" height="20" fill="#009246"/><rect x="10" width="10" height="20" fill="#fff"/><rect x="20" width="10" height="20" fill="#ce2b37"/></svg></i><span>Italiano</span><b class="ck">✓</b></button><button type="button" role="option" data-l="de"><i class="flg"><svg viewBox="0 0 30 20"><rect width="30" height="7" fill="#000"/><rect y="6.6" width="30" height="7" fill="#dd0000"/><rect y="13.3" width="30" height="6.7" fill="#ffce00"/></svg></i><span>Deutsch</span><b class="ck">✓</b></button></div></div>
 </div>
-<nav class="steps" id="steps" aria-label="Pasos"><button type="button" data-go="beats"><i>1</i><span data-i="st1"></span></button><button type="button" data-go="ctx"><i>2</i><span data-i="st2"></span></button><button type="button" data-go="pad"><i>3</i><span data-i="st3"></span></button><button type="button" data-go="vox"><i>4</i><span data-i="st4"></span></button><button type="button" data-go="edit" class="stx"><i><svg viewBox="0 0 24 24"><path d="M4 8h3M4 16h3M10 5v14M14 8v8M18 10v4"/></svg></i><span class="pgl" data-pk="4"></span></button><button type="button" data-go="temas" class="stx"><i><svg viewBox="0 0 24 24"><path d="M4 5h16M4 12h16M4 19h10"/></svg></i><span class="pgl" data-pk="2"></span></button><button type="button" data-go="info" class="stx"><i><svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg></i><span class="pgl" data-pk="3"></span></button></nav>
+<nav class="steps" id="steps" aria-label="Pasos"><button type="button" data-go="beats"><i>1</i><span data-i="st1"></span></button><button type="button" data-go="ctx"><i>2</i><span data-i="st2"></span></button><button type="button" data-go="pad"><i>3</i><span data-i="st3"></span></button><button type="button" data-go="vox"><i>4</i><span data-i="st4"></span></button><button type="button" data-go="edit" class="stx"><i><svg viewBox="0 0 24 24"><path d="M4 8h3M4 16h3M10 5v14M14 8v8M18 10v4"/></svg></i><span class="pgl" data-pk="4"></span></button><button type="button" data-go="temas" class="stx"><i><svg viewBox="0 0 24 24"><path d="M4 5h16M4 12h16M4 19h10"/></svg></i><span class="pgl" data-pk="2"></span></button><button type="button" data-go="mk" class="stx"><i><svg viewBox="0 0 24 24"><path d="M5 8h14l-1 12H6zM9 8V6a3 3 0 0 1 6 0v2"/></svg></i><span class="pgl" data-pk="5"></span></button><button type="button" data-go="info" class="stx"><i><svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg></i><span class="pgl" data-pk="3"></span></button></nav>
 
 <main class="wrap">
   <section class="card" id="s-ctx" data-sec="ctx">
@@ -2670,6 +2729,7 @@ Object.assign(I.pt,{upS:"Subir seção",dnS:"Descer seção",title:"atm studio",
 Object.assign(I.fr,{upS:"Monter la section",dnS:"Descendre la section",title:"atm studio",voxVoice:"ta voix",voxMix:"voix + beat",dHint:"Ça démarre sur la meilleure partie du beat. Glisse → pour le garder en favori, ← pour passer.",voxGo:"Le micro ne marche pas ici. Pour enregistrer, ouvre ATM STUDIO sur atmstudiobeats.online.",rec0:"EN ATTENTE",rec1:"ENREGISTREMENT",rec2:"ÉCOUTE DE BEATS",nameph:"ton blaze",beatsHint:"Les beats jouent en entier, intro comprise, puis passent au suivant du même style.",dLast:"Derniers drops",licB:"Les beats ne sont pas gratuits pour sortir des sons, mais c’est simple : avec la licence tu peux sortir ton morceau. Écris-nous sur WhatsApp ou Instagram (@atmosfericbeats ou @tecnicsbeats), ou prends le beat sur la boutique.",promo:"Promos en cours : 1 acheté, 1 offert. Utilisable autant de fois que tu veux !",licBtn:"voir le beat sur la boutique",lsSortAz:"A–Z",lsBeat:"Beat",lsBpm:"BPM",tmSave:"garder dans mes sons",tmT:"Mes sons",tmSub:"Tes textes avec leur beat et tes maquettes, au même endroit.",tmEmpty:"Tu n’as encore rien gardé. Écris dans ta cabine et touche « Garder dans mes sons ».",tmNoTitle:"Sans titre",tmSaved:"Gardé dans Mes sons",tmLoaded:"Son ouvert dans ta cabine",tmFull:"Plus de place pour enregistrer",tmAddTk:"ajouter une maquette",tmOpen:"Ouvrir dans la cabine",tmS1:"Beat",tmS2:"8 mesures",tmS3:"Refrain",tmS4:"Couplet complet",tmS5:"32 mesures",tmS6:"Maquette",barsN:n=>n+(n===1?" mesure":" mesures"),tmLv:["Niveau 0 · Début","Niveau 1 · Premier son","Niveau 2 · Lancé","Niveau 3 · Productif","Niveau 4 · Machine"],tmGoal:(d,g)=>d+" / "+g+" sons finis",tmM0:"Garde ton premier son et lance ta progression 🔥",tmM1:"Bien ! Finis ton premier son : beat, texte, refrain et maquette.",tmM2:n=>"Encore "+n+" pour le niveau suivant. Continue d’écrire !",tmM3:"Niveau terminé ! T’es une machine 🔥",v_b:"DAW",dawHint:"Choisis un beat et lance-le : l’onde avance et ta partie s’allume."});
 Object.assign(I.it,{upS:"Sposta su",dnS:"Sposta giù",title:"atm studio",voxVoice:"la tua voce",voxMix:"voce + beat",dHint:"Parte dalla parte migliore del beat. Scorri → per salvarlo nei preferiti, ← per passare.",voxGo:"Qui il microfono non funziona. Per registrare apri ATM STUDIO su atmstudiobeats.online.",rec0:"IN ATTESA",rec1:"REGISTRAZIONE",rec2:"ASCOLTO BEAT",nameph:"il tuo nome da rapper",beatsHint:"I beat suonano interi, intro compresa, e passano al prossimo dello stesso stile.",dLast:"Ultimi drop",licB:"I beat non si possono usare gratis per pubblicare pezzi, ma è facile: con la licenza puoi far uscire il tuo brano. Scrivici su WhatsApp o Instagram (@atmosfericbeats o @tecnicsbeats), o prendi il beat nello store.",promo:"Promo attive: compri 1 e ne prendi un altro gratis. Usala tutte le volte che vuoi!",licBtn:"vedi il beat nello store",lsSortAz:"A–Z",lsBeat:"Beat",lsBpm:"BPM",tmSave:"salva nei miei brani",tmT:"I miei brani",tmSub:"I tuoi testi con il loro beat e i tuoi demo, tutto in un posto.",tmEmpty:"Non hai ancora salvato brani. Scrivi nella cabina e tocca “Salva nei miei brani”.",tmNoTitle:"Senza titolo",tmSaved:"Salvato nei miei brani",tmLoaded:"Brano aperto in cabina",tmFull:"Spazio esaurito",tmAddTk:"aggiungi demo",tmOpen:"Apri in cabina",tmS1:"Beat",tmS2:"8 barre",tmS3:"Ritornello",tmS4:"Strofa completa",tmS5:"32 barre",tmS6:"Demo",barsN:n=>n+(n===1?" barra":" barre"),tmLv:["Livello 0 · Inizio","Livello 1 · Primo brano","Livello 2 · Carico","Livello 3 · Produttivo","Livello 4 · Macchina"],tmGoal:(d,g)=>d+" / "+g+" brani finiti",tmM0:"Salva il tuo primo brano e inizia il tuo percorso 🔥",tmM1:"Bene! Finisci il primo brano: beat, testo, ritornello e demo.",tmM2:n=>"Ne mancano "+n+" al prossimo livello. Continua a scrivere!",tmM3:"Livello completato! Sei una macchina 🔥",v_b:"DAW",dawHint:"Scegli un beat e premi play: l’onda si muove e la tua parte si illumina."});
 Object.assign(I.de,{upS:"Abschnitt hoch",dnS:"Abschnitt runter",title:"atm studio",voxVoice:"deine Stimme",voxMix:"Stimme + Beat",dHint:"Startet am besten Teil des Beats. Wisch → zum Merken, ← zum Überspringen.",voxGo:"Hier geht das Mikro nicht. Zum Aufnehmen öffne ATM STUDIO auf atmstudiobeats.online.",rec0:"BEREIT",rec1:"AUFNAHME",rec2:"BEATS HÖREN",nameph:"dein Rap-Name",beatsHint:"Die Beats laufen komplett mit Intro und gehen dann zum nächsten im selben Stil.",dLast:"Neueste Drops",licB:"Die Beats sind nicht gratis zum Veröffentlichen, aber es ist einfach: mit der Lizenz kannst du deinen Song rausbringen. Schreib uns auf WhatsApp oder Instagram (@atmosfericbeats oder @tecnicsbeats) oder hol dir den Beat im Store.",promo:"Aktive Promos: 1 kaufen, 1 gratis. So oft du willst!",licBtn:"Beat im Store ansehen",lsSortAz:"A–Z",lsBeat:"Beat",lsBpm:"BPM",tmSave:"in meine Songs",tmT:"Meine Songs",tmSub:"Deine Texte mit ihrem Beat und deine Demos an einem Ort.",tmEmpty:"Noch keine Songs gespeichert. Schreib in der Kabine und tipp „In meine Songs“.",tmNoTitle:"Ohne Titel",tmSaved:"In Meine Songs gespeichert",tmLoaded:"Song in der Kabine geöffnet",tmFull:"Kein Speicherplatz mehr",tmAddTk:"Demo hinzufügen",tmOpen:"In der Kabine öffnen",tmS1:"Beat",tmS2:"8 Bars",tmS3:"Hook",tmS4:"Ganze Strophe",tmS5:"32 Bars",tmS6:"Demo",barsN:n=>n+(n===1?" Bar":" Bars"),tmLv:["Level 0 · Start","Level 1 · Erster Song","Level 2 · Im Flow","Level 3 · Produktiv","Level 4 · Maschine"],tmGoal:(d,g)=>d+" / "+g+" Songs fertig",tmM0:"Speicher deinen ersten Song und starte deinen Fortschritt 🔥",tmM1:"Stark! Mach deinen ersten Song fertig: Beat, Text, Hook und Demo.",tmM2:n=>"Noch "+n+" bis zum nächsten Level. Schreib weiter!",tmM3:"Level geschafft! Du bist eine Maschine 🔥",v_b:"DAW",dawHint:"Wähl einen Beat und drück Play: die Welle läuft und dein Textteil leuchtet."});
+['es','en','pt','fr','it','de'].forEach(l=>{if(I[l])I[l].mkNav='Marketplace';});
 const T=k=>{const v=I[L]&&I[L][k];return v!==undefined?v:I.en[k];};
 let cur=null,idx=0,armed=false,bState='tap';
 
@@ -2955,10 +3015,11 @@ const COLR={bb:'#b5835a',tr:'#a78bfa',dl:'#5fc9a8',dt:'#ff6b6b'};
 function favs(){try{return JSON.parse(localStorage.getItem('atmos_crate')||'[]')}catch(e){return []}}
 function renderLChips(){const c=$('lchips');if(!c)return;c.innerHTML='';[['all',T('fAll'),ALLB_().length],['bb','Boom Bap',BEATS.bb.length],['tr','Trap',BEATS.tr.length],['dl','Drumless',BEATS.dl.length],['dt','Detroit',BEATS.dt.length],['fav','♥',favs().length]].forEach(([k,l,n])=>{
   const b=document.createElement('button');b.type='button';b.className='lchip'+(LST.st===k?' on':'');if(COLR[k])b.style.setProperty('--c',COLR[k]);b.innerHTML='<span></span><em></em>';b.firstChild.textContent=l;b.lastChild.textContent=n;b.onclick=()=>{LST.st=k;renderLChips();renderTL();};c.appendChild(b);});}
-function renderTL(){const el=$('tlist');if(!el)return;el.innerHTML='';const fv=favs();const q=LST.q.trim().toLowerCase();
+function renderTL(){const el=$('tlist');if(!el)return;const fv=favs();const q=LST.q.trim().toLowerCase();
   let a=ALLB_().filter(x=>(LST.st==='all'||(LST.st==='fav'?fv.includes(x.slug):x.k===LST.st))&&(!q||x.name.toLowerCase().includes(q)||LBL[x.k].toLowerCase().includes(q)||String(x.bpm)===q||(MOODS[x.slug]||[]).some(m=>moodL(m).toLowerCase().includes(q))));
   if(LST.sort==='def'&&window._RANKI){const RI=window._RANKI;a.sort((x,y)=>(RI[x.slug]??1e9)-(RI[y.slug]??1e9));}else if(LST.sort==='az')a.sort((x,y)=>x.name.localeCompare(y.name));else if(LST.sort==='bu')a.sort((x,y)=>x.bpm-y.bpm);else if(LST.sort==='bd')a.sort((x,y)=>y.bpm-x.bpm);
-  $('lnone').hidden=a.length>0;
+  $('lnone').hidden=a.length>0;fillRows(el,a);}
+function fillRows(el,a){el.innerHTML='';const fv=favs();
   a.forEach(x=>{const m=META[x.slug]||[0,'5'.repeat(NB)];
     const r=document.createElement('div');r.className='beat trow';r.setAttribute('role','listitem');r.dataset.k=x.k;r.dataset.idx=x.i;r.style.setProperty('--c',isFms(x.slug)?'#ff1a1a':COLR[x.k]);if(isFms(x.slug))r.classList.add('fms');r.tabIndex=0;
     const cv=document.createElement('span');cv.className='tcv';cv.innerHTML='<i class="tv"></i><svg class="tpl" viewBox="0 0 24 24"><path d="M8 5l11 7-11 7z"/></svg><svg class="tpa" viewBox="0 0 24 24"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg><span class="teq"><i></i><i></i><i></i></span>';
@@ -3817,13 +3878,13 @@ const rail=document.createElement('nav');rail.id='pcrail';rail.className='pcrail
 const drw=document.createElement('div');drw.id='pcdrw';drw.className='pcdrw';
 let drTab='';
 const P=()=>({beats:$('s-beats'),ideas:$('colL'),rec:$('s-rec')});
-const goto=k=>{if(k==='temas'){const t=$('temas');if(t){t.scrollIntoView({behavior:'smooth',block:'start'});t.classList.remove('flash');void t.offsetWidth;t.classList.add('flash');}return;}
+const goto=k=>{if(k==='temas'||k==='mk'){const t=$(k==='mk'?'s-mk':'temas');if(t){t.scrollIntoView({behavior:'smooth',block:'start'});t.classList.remove('flash');void t.offsetWidth;t.classList.add('flash');}return;}
   if(k==='pad'){const e=$('s-pad');e.scrollTo({top:0,behavior:'smooth'});const m=document.querySelector('main.wrap');if(m)scrollTo({top:Math.max(0,m.getBoundingClientRect().top+scrollY-12),behavior:'smooth'});e.classList.remove('flash');void e.offsetWidth;e.classList.add('flash');return;}
   const e=P()[k];if(!e)return;if(V==='c'){openDr(k);return;}e.scrollIntoView({behavior:'smooth',block:'start'});e.classList.remove('flash');void e.offsetWidth;e.classList.add('flash');};
-function buildNav(){nav.innerHTML='<div class="pnlogo"><img src="logo-mark.png?v=48" alt="">ATM STUDIO</div>';[['beats','st1','<path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/>'],['ideas','st2','<path d="M9 18h6M10 21h4M12 3a6 6 0 00-4 10.5c.6.6 1 1.4 1 2.5h6c0-1.1.4-1.9 1-2.5A6 6 0 0012 3z"/>'],['pad','st3','<path d="M4 20h4L19 9l-4-4L4 16z"/>'],['rec','st4','<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0014 0M12 18v3"/>'],['temas','tmT','<path d="M4 4h16v16H4zM4 9h16M9 4v16"/>']].forEach(([k,l,ic])=>{const b=document.createElement('button');b.type='button';b.innerHTML='<svg viewBox="0 0 24 24">'+ic+'</svg><span></span>';b.querySelector('span').textContent=T(l);b.onclick=()=>goto(k);nav.appendChild(b);});
+function buildNav(){nav.innerHTML='<div class="pnlogo"><img src="logo-mark.png?v=48" alt="">ATM STUDIO</div>';[['beats','st1','<path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/>'],['ideas','st2','<path d="M9 18h6M10 21h4M12 3a6 6 0 00-4 10.5c.6.6 1 1.4 1 2.5h6c0-1.1.4-1.9 1-2.5A6 6 0 0012 3z"/>'],['pad','st3','<path d="M4 20h4L19 9l-4-4L4 16z"/>'],['rec','st4','<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0014 0M12 18v3"/>'],['temas','tmT','<path d="M4 4h16v16H4zM4 9h16M9 4v16"/>'],['mk','mkNav','<path d="M5 8h14l-1 12H6zM9 8V6a3 3 0 0 1 6 0v2"/>']].forEach(([k,l,ic])=>{const b=document.createElement('button');b.type='button';b.innerHTML='<svg viewBox="0 0 24 24">'+ic+'</svg><span></span>';b.querySelector('span').textContent=T(l);b.onclick=()=>goto(k);nav.appendChild(b);});
   const pr=document.createElement('div');pr.className='pnprog';pr.innerHTML='<small></small><div class="tmbar"><i></i></div><span></span>';pr.onclick=()=>goto('temas');nav.appendChild(pr);syncProg();}
 function syncProg(){const pr=nav.querySelector('.pnprog');if(!pr)return;const b=$('tmBar'),lv=$('tmLvl'),pc=$('tmPct');pr.querySelector('small').textContent=lv?lv.textContent:'';pr.querySelector('i').style.width=b?b.style.width:'0';pr.querySelector('span').textContent=pc?pc.textContent:'';}
-function buildRail(){rail.innerHTML='';[['beats','st1','<path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/>'],['ideas','st2','<path d="M9 18h6M10 21h4M12 3a6 6 0 00-4 10.5c.6.6 1 1.4 1 2.5h6c0-1.1.4-1.9 1-2.5A6 6 0 0012 3z"/>'],['rec','st4','<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0014 0M12 18v3"/>'],['temas','tmT','<path d="M4 4h16v16H4zM4 9h16M9 4v16"/>']].forEach(([k,l,ic])=>{const b=document.createElement('button');b.type='button';b.dataset.k=k;b.title=T(l);b.setAttribute('aria-label',T(l));b.innerHTML='<svg viewBox="0 0 24 24">'+ic+'</svg><span></span>';b.querySelector('span').textContent=T(l);b.onclick=()=>{if(k==='temas')goto('temas');else openDr(drTab===k?'':k);};rail.appendChild(b);});}
+function buildRail(){rail.innerHTML='';[['beats','st1','<path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/>'],['ideas','st2','<path d="M9 18h6M10 21h4M12 3a6 6 0 00-4 10.5c.6.6 1 1.4 1 2.5h6c0-1.1.4-1.9 1-2.5A6 6 0 0012 3z"/>'],['rec','st4','<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0014 0M12 18v3"/>'],['temas','tmT','<path d="M4 4h16v16H4zM4 9h16M9 4v16"/>'],['mk','mkNav','<path d="M5 8h14l-1 12H6zM9 8V6a3 3 0 0 1 6 0v2"/>']].forEach(([k,l,ic])=>{const b=document.createElement('button');b.type='button';b.dataset.k=k;b.title=T(l);b.setAttribute('aria-label',T(l));b.innerHTML='<svg viewBox="0 0 24 24">'+ic+'</svg><span></span>';b.querySelector('span').textContent=T(l);b.onclick=()=>{if(k==='temas'||k==='mk')goto(k);else openDr(drTab===k?'':k);};rail.appendChild(b);});}
 function openDr(k){drTab=k;const p=P();Object.entries(p).forEach(([n,e])=>{if(e)e.classList.toggle('drOn',n===k);});document.body.classList.toggle('drOpen',!!k);rail.querySelectorAll('button[data-k]').forEach(b=>b.classList.toggle('on',b.dataset.k===k));}
 /* DAW */
 let dwLast='';function dawRender(){if(V!=='b'||!daw.isConnected)return;let slug='',name=T('pick'),k='bb';try{if(started){slug=BEATS[cs][ci][0];name=BEATS[cs][ci][1];k=cs;}}catch(e){}
@@ -3844,7 +3905,7 @@ const sheet=document.createElement('div');sheet.id='msheet';sheet.innerHTML='<di
 const mbar=document.createElement('nav');mbar.id='mbar';let mTab='';
 sheet.querySelector('.mshx').onclick=()=>mClose();
 function mClose(){if(!mTab)return;if(mTab==='rec'){const pd=$('s-pad');if(pd)pd.append($('vox'),$('vlib'));}else applyOrder();mTab='';sheet.classList.remove('on');document.documentElement.style.overflow='';mbar.querySelectorAll('button').forEach(b=>b.classList.remove('on'));}
-function mOpen(k){if(k==='temas'){mClose();const tm=$('temas');if(tm)tm.scrollIntoView({behavior:'smooth',block:'start'});return;}if(k==='pad'){mClose();scrollTo({top:0,behavior:'smooth'});return;}
+function mOpen(k){if(k==='temas'||k==='mk'){mClose();const tm=$(k==='mk'?'s-mk':'temas');if(tm)tm.scrollIntoView({behavior:'smooth',block:'start'});return;}if(k==='pad'){mClose();scrollTo({top:0,behavior:'smooth'});return;}
   if(mTab===k){mClose();return;}mClose();const b=sheet.querySelector('.msb');b.innerHTML='';
   if(k==='beats')b.append($('s-beats'));else if(k==='ideas')b.append($('s-ctx'),$('s-theme'));else b.append($('vox'),$('vlib'));
   sheet.querySelector('.msh b').textContent=T({beats:'st1',ideas:'st2',rec:'st4'}[k]);mTab=k;sheet.classList.add('on');document.documentElement.style.overflow='hidden';b.scrollTop=0;
@@ -3873,7 +3934,7 @@ function mbCtl(){const g=document.createElement('span');g.className='mbgrip';g.t
   const x=document.createElement('button');x.type='button';x.className='mbx';x.title=mbT(2);x.setAttribute('aria-label',mbT(2));x.innerHTML='<svg viewBox="0 0 24 24"><path d="M7 7l10 10M17 7L7 17"/></svg>';x.onclick=e=>{e.stopPropagation();mClose();MB.st='hid';mbSave();mbApply();toast(mbT(3));};
   c.append(mi,x);mbar.append(c);setTimeout(mbApply,0);}
 addEventListener('resize',()=>requestAnimationFrame(mbPlace));
-function buildMbar(){mbar.innerHTML='';[['pad','st3','<path d="M4 20h4L19 9l-4-4L4 16z"/>'],['beats','st1','<path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/>'],['ideas','st2','<path d="M9 18h6M10 21h4M12 3a6 6 0 00-4 10.5c.6.6 1 1.4 1 2.5h6c0-1.1.4-1.9 1-2.5A6 6 0 0012 3z"/>'],['rec','st4','<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0014 0M12 18v3"/>'],['temas','tmT','<path d="M4 4h16v16H4zM4 9h16M9 4v16"/>']].forEach(([k,l,ic])=>{const b=document.createElement('button');b.type='button';b.dataset.k=k;b.innerHTML='<svg viewBox="0 0 24 24">'+ic+'</svg><span></span>';b.querySelector('span').textContent=T(l);b.onclick=()=>mOpen(k);mbar.appendChild(b);});mbCtl();}
+function buildMbar(){mbar.innerHTML='';[['pad','st3','<path d="M4 20h4L19 9l-4-4L4 16z"/>'],['beats','st1','<path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/>'],['ideas','st2','<path d="M9 18h6M10 21h4M12 3a6 6 0 00-4 10.5c.6.6 1 1.4 1 2.5h6c0-1.1.4-1.9 1-2.5A6 6 0 0012 3z"/>'],['rec','st4','<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0014 0M12 18v3"/>'],['temas','tmT','<path d="M4 4h16v16H4zM4 9h16M9 4v16"/>'],['mk','mkNav','<path d="M5 8h14l-1 12H6zM9 8V6a3 3 0 0 1 6 0v2"/>']].forEach(([k,l,ic])=>{const b=document.createElement('button');b.type='button';b.dataset.k=k;b.innerHTML='<svg viewBox="0 0 24 24">'+ic+'</svg><span></span>';b.querySelector('span').textContent=T(l);b.onclick=()=>mOpen(k);mbar.appendChild(b);});mbCtl();}
 function mArrange(){mClose();[sheet,mbar,daw].forEach(x=>x.remove());document.body.classList.remove('mlyA','mlyB','mlyC');document.body.classList.add('mly'+V.toUpperCase());
   if(V==='b'){const st=$('steps');if(st)st.after(daw);dwLast='';dawRender();}
   if(V==='c'){buildMbar();document.body.append(mbar,sheet);}mbApply();}
@@ -3913,11 +3974,11 @@ setTimeout(()=>{arrange();syncUI();let seen=false;try{seen=!!localStorage.getIte
 
 /* ===== modo páginas (celular y tablet, vista Estudio) ===== */
 (()=>{
-const ORD=['beats','ideas','pad','rec','edit','temas','info'];
-const GO={beats:'beats',ctx:'ideas',pad:'pad',vox:'rec',edit:'edit',temas:'temas',info:'info'};
-const PT={es:['Anterior','Siguiente','Temas','Más','Editor'],en:['Back','Next','Songs','More','Editor'],pt:['Anterior','Próximo','Temas','Mais','Editor'],fr:['Retour','Suivant','Sons','Plus','Éditeur'],it:['Indietro','Avanti','Brani','Altro','Editor'],de:['Zurück','Weiter','Songs','Mehr','Editor']};
+const ORD=['beats','ideas','pad','rec','edit','temas','mk','info'];
+const GO={beats:'beats',ctx:'ideas',pad:'pad',vox:'rec',edit:'edit',temas:'temas',mk:'mk',info:'info'};
+const PT={es:['Anterior','Siguiente','Temas','Más','Editor','Market'],en:['Back','Next','Songs','More','Editor','Market'],pt:['Anterior','Próximo','Temas','Mais','Editor','Market'],fr:['Retour','Suivant','Sons','Plus','Éditeur','Market'],it:['Indietro','Avanti','Brani','Altro','Editor','Market'],de:['Zurück','Weiter','Songs','Mehr','Editor','Market']};
 const pt=i=>(PT[L]||PT.en)[i];
-const NAME=k=>({beats:T('st1'),ideas:T('st2'),pad:T('st3'),rec:T('st4'),edit:pt(4),temas:pt(2),info:pt(3)})[k];
+const NAME=k=>({beats:T('st1'),ideas:T('st2'),pad:T('st3'),rec:T('st4'),edit:pt(4),temas:pt(2),mk:'Marketplace',info:pt(3)})[k];
 let cur='beats';try{const v=localStorage.getItem('atmos_pg');if(ORD.includes(v))cur=v;}catch(e){}
 const on=()=>innerWidth<1100&&document.body.classList.contains('mlyA');
 const tail=document.querySelector('.wrap.tail');
@@ -3957,7 +4018,7 @@ function pageOf(el){if(!el||!el.closest)return null;
   if(el.closest('#vox,#vlib,#vtakes'))return 'rec';
   if(el.closest('#s-beats'))return 'beats';if(el.closest('#s-ctx,#s-theme'))return 'ideas';
   if(el.closest('#s-pad'))return cur==='rec'?'rec':'pad';if(el.closest('#s-edit'))return 'edit';if(el.closest('#temas'))return 'temas';
-  if(tail&&tail.contains(el))return 'info';return null;}
+  if(el.closest('#s-mk'))return 'mk';if(tail&&tail.contains(el))return 'info';return null;}
 const _siv=Element.prototype.scrollIntoView;
 Element.prototype.scrollIntoView=function(...a){try{if(on()){const k=pageOf(this);if(k&&k!==cur)go(k,true);}}catch(e){}return _siv.apply(this,a);};
 document.querySelectorAll('#steps .stx').forEach(b=>b.onclick=()=>go(b.dataset.go));
@@ -5578,6 +5639,84 @@ window._fsOpen=open;
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',banner);else banner();
 })();
 /*FSJS-END*/
+</script>
+<script id="mkjs">/*MKJS-START*/
+(function(){
+const STORE='https://atmosfericbeats.beatstars.com',WA='https://wa.me/5492233547059';
+const UI={
+es:{beat1:'beat',nw:'Nuevo',enter:'ENTRAR',bs:'Todos los beats ordenados en carpetas: Boom Bap, Trap, Drumless, Detroit y Drumspack.',sub:'Prod: ATMOSFERIC x TECNICS',hint:'Elegí una carpeta',back:'Carpetas',search:'Buscar en todo el marketplace…',soon:'PRÓXIMAMENTE',packT:'Drumspacks en camino',packB:'Estamos preparando kits de drums y sonidos para productores. Escribinos y te avisamos primero.',notify:'Avisame por WhatsApp',store:'Ver tienda',buy:'COMPRAR',beats:'beats',close:'Cerrar',d_bb:'Samples, drums sucias y vibra de los 90',d_tr:'808s, hi-hats y melodías oscuras',d_dl:'Sin batería: ponele tus propios drums',d_dt:'Detroit trap: crudo, rápido y agresivo',d_pk:'Kits de drums y sonidos para productores',wm:(n,f)=>'Hola! Quiero comprar el beat "'+n+'" ('+f+'). ¿Me pasás el link y la promo?',wn:'Hola! Quiero que me avisen cuando salgan los drumspacks.'},
+en:{beat1:'beat',nw:'New',enter:'ENTER',bs:'Every beat sorted in folders: Boom Bap, Trap, Drumless, Detroit and Drumspack.',sub:'Prod: ATMOSFERIC x TECNICS',hint:'Pick a folder',back:'Folders',search:'Search the whole marketplace…',soon:'COMING SOON',packT:'Drumspacks on the way',packB:'We’re preparing drum kits and sound packs for producers. Message us and you’ll hear first.',notify:'Notify me on WhatsApp',store:'Open store',buy:'BUY',beats:'beats',close:'Close',d_bb:'Samples, dusty drums and 90s vibe',d_tr:'808s, hi-hats and dark melodies',d_dl:'No drums: add your own',d_dt:'Detroit trap: raw, fast and aggressive',d_pk:'Drum kits and sounds for producers',wm:(n,f)=>'Hi! I want to buy the beat "'+n+'" ('+f+'). Can you send me the link and the promo?',wn:'Hi! Please let me know when the drumspacks are out.'},
+pt:{beat1:'beat',nw:'Novo',enter:'ENTRAR',bs:'Todos os beats em pastas: Boom Bap, Trap, Drumless, Detroit e Drumspack.',sub:'Prod: ATMOSFERIC x TECNICS',hint:'Escolha uma pasta',back:'Pastas',search:'Buscar em todo o marketplace…',soon:'EM BREVE',packT:'Drumspacks a caminho',packB:'Estamos preparando kits de drums e sons para produtores. Fale com a gente e avisamos você primeiro.',notify:'Me avise no WhatsApp',store:'Ver loja',buy:'COMPRAR',beats:'beats',close:'Fechar',d_bb:'Samples, drums sujas e clima dos anos 90',d_tr:'808s, hi-hats e melodias sombrias',d_dl:'Sem bateria: ponha seus drums',d_dt:'Detroit trap: cru, rápido e agressivo',d_pk:'Kits de drums e sons para produtores',wm:(n,f)=>'Oi! Quero comprar o beat "'+n+'" ('+f+'). Pode me passar o link e a promoção?',wn:'Oi! Me avisem quando os drumspacks saírem.'},
+fr:{beat1:'beat',nw:'Nouveau',enter:'ENTRER',bs:'Tous les beats classés en dossiers : Boom Bap, Trap, Drumless, Detroit et Drumspack.',sub:'Prod: ATMOSFERIC x TECNICS',hint:'Choisis un dossier',back:'Dossiers',search:'Chercher dans tout le marketplace…',soon:'BIENTÔT',packT:'Drumspacks en route',packB:'On prépare des kits de drums et de sons pour producteurs. Écris-nous et tu seras prévenu en premier.',notify:'Préviens-moi sur WhatsApp',store:'Voir la boutique',buy:'ACHETER',beats:'beats',close:'Fermer',d_bb:'Samples, drums sales et ambiance 90s',d_tr:'808, hi-hats et mélodies sombres',d_dl:'Sans batterie : ajoute tes drums',d_dt:'Detroit trap : brut, rapide et agressif',d_pk:'Kits de drums et sons pour producteurs',wm:(n,f)=>'Salut ! Je veux acheter le beat "'+n+'" ('+f+'). Tu peux m’envoyer le lien et la promo ?',wn:'Salut ! Prévenez-moi à la sortie des drumspacks.'},
+it:{beat1:'beat',nw:'Nuovo',enter:'ENTRA',bs:'Tutti i beat in cartelle: Boom Bap, Trap, Drumless, Detroit e Drumspack.',sub:'Prod: ATMOSFERIC x TECNICS',hint:'Scegli una cartella',back:'Cartelle',search:'Cerca in tutto il marketplace…',soon:'PRESTO',packT:'Drumspack in arrivo',packB:'Stiamo preparando kit di drum e suoni per produttori. Scrivici e sarai il primo a saperlo.',notify:'Avvisami su WhatsApp',store:'Vai allo store',buy:'COMPRA',beats:'beat',close:'Chiudi',d_bb:'Sample, drum sporche e vibe anni 90',d_tr:'808, hi-hat e melodie scure',d_dl:'Senza batteria: metti i tuoi drum',d_dt:'Detroit trap: crudo, veloce e aggressivo',d_pk:'Kit di drum e suoni per produttori',wm:(n,f)=>'Ciao! Voglio comprare il beat "'+n+'" ('+f+'). Mi mandi il link e la promo?',wn:'Ciao! Avvisatemi quando escono i drumspack.'},
+de:{beat1:'Beat',nw:'Neu',enter:'LOS',bs:'Alle Beats in Ordnern: Boom Bap, Trap, Drumless, Detroit und Drumspack.',sub:'Prod: ATMOSFERIC x TECNICS',hint:'Wähl einen Ordner',back:'Ordner',search:'Im ganzen Marketplace suchen…',soon:'BALD',packT:'Drumspacks kommen',packB:'Wir bereiten Drum-Kits und Sounds für Produzenten vor. Schreib uns und erfahre es als Erster.',notify:'Per WhatsApp benachrichtigen',store:'Zum Store',buy:'KAUFEN',beats:'Beats',close:'Schließen',d_bb:'Samples, staubige Drums und 90er-Vibe',d_tr:'808s, Hi-Hats und dunkle Melodien',d_dl:'Ohne Drums: bring deine eigenen mit',d_dt:'Detroit Trap: roh, schnell und aggressiv',d_pk:'Drum-Kits und Sounds für Produzenten',wm:(n,f)=>'Hallo! Ich möchte den Beat "'+n+'" ('+f+') kaufen. Schickst du mir den Link und die Aktion?',wn:'Hallo! Sagt mir Bescheid, wenn die Drumspacks da sind.'}};
+const lang=()=>{const l=(document.documentElement.lang||(typeof L==='string'?L:'es')).slice(0,2);return UI[l]?l:'en';};
+const u=k=>{const t=UI[lang()]||UI.en;return t[k]!==undefined?t[k]:UI.en[k];};
+const tt=k=>{try{return T(k);}catch(e){return '';}};
+const svg=(p,st)=>'<svg viewBox="0 0 24 24"'+(st?' fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"':'')+'>'+p+'</svg>';
+const F=[{k:'bb',n:'Boom Bap',c:'#b5835a'},{k:'tr',n:'Trap',c:'#a78bfa'},{k:'dl',n:'Drumless',c:'#5fc9a8'},{k:'dt',n:'Detroit Trap',c:'#ff6b6b'},{k:'pk',n:'Drumspack',c:'#ffc531'}];
+const FN=k=>(F.find(f=>f.k===k)||{}).n||k;
+const cnt=k=>(BEATS[k]||[]).length;
+const FOLDER='<svg viewBox="0 0 120 96" aria-hidden="true"><path class="bk" d="M6 14a8 8 0 0 1 8-8h30l12 12h50a8 8 0 0 1 8 8v58a8 8 0 0 1-8 8H14a8 8 0 0 1-8-8z"/><path class="fr" d="M6 34a8 8 0 0 1 8-8h92a8 8 0 0 1 8 8v52a8 8 0 0 1-8 8H14a8 8 0 0 1-8-8z"/></svg>';
+let root=null,E={},view='home',q='',sort='def',wasVis=false;
+const ICO='<path d="M5 8h14l-1 12H6zM9 8V6a3 3 0 0 1 6 0v2"/>';
+function build(){if(root)return;const tail=document.querySelector('.wrap.tail');if(!tail)return;
+  root=document.createElement('section');root.className='card';root.id='s-mk';root.setAttribute('aria-label','Marketplace');
+  root.innerHTML='<div class="mkh"><button type="button" class="mkx" data-a="back" hidden>'+svg('<path d="M15 5l-7 7 7 7"/>',1)+'</button><div class="mkl"><b>MARKETPLACE</b><small></small></div>'
+   +'<a class="mkx mkst" target="_blank" rel="noopener noreferrer" href="'+STORE+'">'+svg('<path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.5L21 8H6"/><circle cx="10" cy="20" r="1.4"/><circle cx="17" cy="20" r="1.4"/>',1)+'</a></div>'
+   +'<div class="mkpromo"><span><b>BUY 1</b> GET 1 FREE</span><span class="best"><b>BUY 2</b> GET 2 FREE</span><span><b>BUY 3</b> GET 3 FREE</span></div>'
+   +'<label class="mksr">'+svg('<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>',1)+'<input type="search" autocomplete="off" spellcheck="false"></label>'
+   +'<div class="mkpl" hidden><span class="mkv"><i></i></span><span class="mkn"><b></b><small></small></span><button type="button" class="mkp" data-a="pl"></button><a class="mkbuy" target="_blank" rel="noopener noreferrer" href="#"></a><i class="mkpr"></i></div>'
+   +'<div class="mkbody"></div>';
+  const tm=document.getElementById('temas');if(tm)tail.insertBefore(root,tm);else tail.appendChild(root);
+  E={back:root.querySelector('[data-a=back]'),title:root.querySelector('.mkl b'),sub:root.querySelector('.mkl small'),inp:root.querySelector('.mksr input'),body:root.querySelector('.mkbody'),pl:root.querySelector('.mkpl'),st:root.querySelector('.mkst')};
+  root.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a;if(a==='back')home();else if(a==='pl')togglePlay();});
+  E.inp.addEventListener('input',()=>{q=E.inp.value;render();});labels();render();}
+function labels(){if(!root)return;E.sub.textContent=u('sub');E.inp.placeholder=u('search');E.st.setAttribute('aria-label',u('store'));E.pl.querySelector('.mkbuy').textContent=u('buy');E.back.setAttribute('aria-label',u('back'));}
+function go(k){view=k;q='';E.inp.value='';render();const r=root.getBoundingClientRect();if(r.top<0||r.top>innerHeight*.5)try{scrollTo({top:Math.max(0,r.top+scrollY-70),behavior:'smooth'});}catch(e){}}
+function home(){view='home';q='';if(E.inp)E.inp.value='';render();}
+function sortArr(a){const RI=window._RANKI;if(sort==='def'&&RI)a.sort((x,y)=>(RI[x.slug]??1e9)-(RI[y.slug]??1e9));else if(sort==='az')a.sort((x,y)=>x.name.localeCompare(y.name));else if(sort==='bu')a.sort((x,y)=>x.bpm-y.bpm);else if(sort==='bd')a.sort((x,y)=>y.bpm-x.bpm);return a;}
+function render(){if(!root)return;const inF=view!=='home',B=E.body;B.textContent='';E.back.hidden=!inF;
+  E.title.textContent=inF?FN(view).toUpperCase():'MARKETPLACE';
+  const sq=q.trim().toLowerCase();
+  if(view==='home'&&!sq){const h=document.createElement('p');h.className='mkhint';h.textContent=u('hint');B.appendChild(h);
+    const g=document.createElement('div');g.className='mkg';
+    F.forEach(f=>{const n=cnt(f.k),b=document.createElement('button');b.type='button';b.className='mkf'+(f.k==='pk'?' soon':'');b.style.setProperty('--c',f.c);
+      b.innerHTML='<span class="mkfi">'+FOLDER+'<i class="mkc"></i></span><b></b><small></small><em></em>';
+      b.querySelector('.mkc').textContent=f.k==='pk'?'—':n;b.querySelector('b').textContent=f.n;b.querySelector('small').textContent=u('d_'+f.k);
+      b.querySelector('em').textContent=f.k==='pk'?u('soon'):n+' '+(n===1?u('beat1'):u('beats'));b.onclick=()=>go(f.k);g.appendChild(b);});B.appendChild(g);return;}
+  if(view==='pk'&&!sq){const c=document.createElement('div');c.className='mkpk';c.style.setProperty('--c','#ffc531');
+    c.innerHTML='<span class="mkfi">'+FOLDER+'<i class="mkc">—</i></span><b></b><p></p><div class="mkpb"><a class="w" target="_blank" rel="noopener noreferrer"></a><a class="s" target="_blank" rel="noopener noreferrer"></a></div>';
+    c.querySelector('b').textContent=u('packT');c.querySelector('p').textContent=u('packB');
+    const w=c.querySelector('.w');w.textContent=u('notify');w.href=WA+'?text='+encodeURIComponent(u('wn'));
+    const s=c.querySelector('.s');s.textContent=u('store');s.href=STORE;B.appendChild(c);return;}
+  let a=ALLB_().filter(x=>(view==='home'||x.k===view)&&(!sq||x.name.toLowerCase().includes(sq)||FN(x.k).toLowerCase().includes(sq)||String(x.bpm)===sq||(typeof MOODS!=='undefined'&&(MOODS[x.slug]||[]).some(m=>{try{return moodL(m).toLowerCase().includes(sq)}catch(e){return false}}))));
+  sortArr(a);
+  const bar=document.createElement('div');bar.className='mkbar';const ct=document.createElement('span');ct.textContent=a.length+' '+(a.length===1?u('beat1'):u('beats'));
+  const se=document.createElement('select');se.setAttribute('aria-label','Orden');[['def','lsSortDef'],['az','lsSortAz'],['bu','lsSortBu'],['bd','lsSortBd']].forEach(([k,l])=>{const o=document.createElement('option');o.value=k;o.textContent=tt(l);se.appendChild(o);});se.value=sort;se.onchange=()=>{sort=se.value;render();};
+  bar.append(ct,se);B.appendChild(bar);
+  const hd=document.createElement('div');hd.className='lhead';hd.innerHTML='<span></span><span class="lhb"></span><span class="lhd">⏱</span><span></span>';hd.children[0].textContent=tt('lsBeat');hd.children[1].textContent=tt('lsBpm');B.appendChild(hd);
+  const L2=document.createElement('div');L2.className='tlist mkrows';L2.setAttribute('role','list');B.appendChild(L2);
+  if(!a.length){const p=document.createElement('p');p.className='lnone';p.textContent=tt('lsNone');B.appendChild(p);}else fillRows(L2,a);}
+/* beat elegido + comprar */
+function cur(){try{if(typeof started!=='undefined'&&started&&BEATS[cs]&&BEATS[cs][ci]){const b=BEATS[cs][ci];return {k:cs,i:ci,slug:b[0],name:b[1]};}}catch(e){}return null;}
+function togglePlay(){try{if(started&&(playing||bState==='paused'))toggle();else{const c=cur();if(c)playBeat(c.k,c.i);}}catch(e){}tick();}
+function tick(){if(!root)return;const vis=root.offsetParent!==null;if(vis&&!wasVis){labels();render();}wasVis=vis;if(!vis)return;
+  const c=cur(),p=E.pl;p.hidden=!c;if(!c)return;
+  let on=false;try{on=!!playing;}catch(e){}
+  p.classList.toggle('pl',on);p.style.setProperty('--c',(F.find(f=>f.k===c.k)||{}).c||'#fff');
+  p.querySelector('.mkn b').textContent=c.name;p.querySelector('.mkn small').textContent=FN(c.k);
+  p.querySelector('.mkp').innerHTML=svg(on?'<path d="M6 4h4v16H6zM14 4h4v16h-4z"/>':'<path d="M7 4l13 8-13 8z"/>');
+  const bu=p.querySelector('.mkbuy');bu.href=WA+'?text='+encodeURIComponent(u('wm')(c.name,FN(c.k)));
+  try{const sk=document.getElementById('seek');p.querySelector('.mkpr').style.width=(sk?(sk.style.getPropertyValue('--p')||'0%'):'0%');}catch(e){}}
+/* refrescos: idioma, ranking */
+new MutationObserver(()=>{if(root){labels();render();}}).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+try{const o=window.renderTL;if(typeof o==='function')window.renderTL=function(){const r=o.apply(this,arguments);try{if(root&&root.offsetParent!==null)render();}catch(e){}return r;};}catch(e){}
+function init(){build();setInterval(tick,350);}
+window._mkRender=render;
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
+})();
+/*MKJS-END*/
 </script>
 </body>
 </html>
