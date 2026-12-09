@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://abacus.jasoncameron.dev; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; frame-src 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://connect.facebook.net https://gc.zgo.at; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://www.facebook.com https://*.goatcounter.com; media-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://abacus.jasoncameron.dev https://*.goatcounter.com https://www.facebook.com https://connect.facebook.net; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; frame-src 'none'; upgrade-insecure-requests">
 <script data-sec>if(window.top!==window.self){try{window.top.location=window.self.location.href;}catch(e){document.documentElement.style.display="none";}}</script>
 
 <meta name="viewport" content="width=device-width, initial-scale=0.9, minimum-scale=0.9, viewport-fit=cover">
@@ -5858,6 +5858,49 @@ it:{edBrwB:'Mostra o nascondi i tuoi beat',edMixB:'Mostra o nascondi il mixer',e
 de:{edBrwB:'Deine Beats ein- oder ausblenden',edMixB:'Mixer ein- oder ausblenden',edToolS:'Werkzeug: auswählen',edToolC:'Werkzeug: schneiden',edToolD:'Werkzeug: löschen',edScroll:'Timeline des Editors'}};
 function run(){const l=(document.documentElement.lang||'es').slice(0,2),d=L[l]||L.en;for(const id in d){const e=document.getElementById(id);if(!e)continue;e.setAttribute('aria-label',d[id]);if(id==='edScroll'){e.tabIndex=0;e.setAttribute('role','region');}else if(!e.title)e.title=d[id];}}
 run();setTimeout(run,1200);new MutationObserver(run).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});})();</script>
+<style id="atmxc">#atmxB{position:fixed;left:8px;right:8px;bottom:78px;z-index:99999;max-width:460px;margin:0 auto;background:#111;border:1px solid #333;border-radius:12px;padding:12px 14px;color:#eee;font:13px/1.4 Inter,system-ui,sans-serif;box-shadow:0 8px 30px #000a}#atmxB p{margin:0 0 10px}#atmxB div{display:flex;gap:8px;justify-content:flex-end}#atmxB button{min-height:40px;padding:0 16px;border-radius:8px;border:1px solid #444;background:#1c1c1c;color:#eee;font:600 13px Inter,system-ui,sans-serif;cursor:pointer}#atmxB button[data-v=si]{background:#fff;color:#000;border-color:#fff}</style>
+<script id="atmx">
+(()=>{
+const CFG={pixel:'',goat:''}; /* pegar aqui el ID del Pixel de Meta y el codigo de GoatCounter */
+const NS='atmosfericbeats-studio',AB='https://abacus.jasoncameron.dev/hit/'+NS+'/';
+const L={es:{t:'Usamos el Pixel de Meta para medir y mejorar mis anuncios. Solo se activa si aceptás.',a:'Aceptar',r:'Rechazar',c:'Cookies'},
+en:{t:'I use the Meta Pixel to measure and improve my ads. It only turns on if you accept.',a:'Accept',r:'Decline',c:'Cookies'},
+pt:{t:'Uso o Pixel da Meta para medir e melhorar meus anúncios. Só ativa se você aceitar.',a:'Aceitar',r:'Recusar',c:'Cookies'},
+fr:{t:'J’utilise le Pixel Meta pour mesurer mes publicités. Il ne s’active que si vous acceptez.',a:'Accepter',r:'Refuser',c:'Cookies'},
+it:{t:'Uso il Pixel di Meta per misurare le mie pubblicità. Si attiva solo se accetti.',a:'Accetta',r:'Rifiuta',c:'Cookie'},
+de:{t:'Ich nutze das Meta-Pixel zur Messung meiner Anzeigen. Es wird nur bei Zustimmung aktiv.',a:'Akzeptieren',r:'Ablehnen',c:'Cookies'}};
+const lang=()=>{let l='es';try{l=localStorage.getItem('atmos_sala_lang')||(navigator.language||'es').slice(0,2)}catch(e){}return L[l]?l:'en'};
+const ls=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){}};
+const prod=/(github\.io|atmstudiobeats\.online)$/.test(location.hostname);
+const slug=x=>String(x||'directo').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,30)||'directo';
+const hit=k=>{if(!prod)return;try{fetch(AB+k,{mode:'cors',keepalive:true}).catch(()=>{})}catch(e){}};
+/* origen de la visita (1 vez por sesion) */
+try{if(!sessionStorage.getItem('atmx_s')){sessionStorage.setItem('atmx_s','1');
+ const q=new URLSearchParams(location.search);let src=q.get('utm_source')||q.get('src');
+ if(!src&&document.referrer){try{src=new URL(document.referrer).hostname.replace(/^(www|l|m)\./,'').split('.')[0]}catch(e){}}
+ hit('visita-'+slug(src))}}catch(e){}
+/* GoatCounter sin cookies (solo si hay codigo) */
+if(CFG.goat&&prod){const g=document.createElement('script');g.async=true;g.dataset.goatcounter='https://'+CFG.goat+'.goatcounter.com/count';g.src='https://gc.zgo.at/count.js';document.head.appendChild(g)}
+/* Pixel de Meta con consentimiento */
+let px=false;
+const loadPx=()=>{if(px||!CFG.pixel||!prod)return;px=true;
+ !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+ fbq('init',CFG.pixel);fbq('track','PageView')};
+const bar=()=>{if(!CFG.pixel)return;const d=document.getElementById('atmxB');if(d)d.remove();const t=L[lang()];
+ const b=document.createElement('div');b.id='atmxB';b.setAttribute('role','dialog');b.setAttribute('aria-label',t.c);
+ b.innerHTML='<p></p><div><button type="button" data-v="no"></button><button type="button" data-v="si"></button></div>';
+ b.querySelector('p').textContent=t.t;const [n,y]=b.querySelectorAll('button');n.textContent=t.r;y.textContent=t.a;
+ b.onclick=e=>{const v=e.target.dataset&&e.target.dataset.v;if(!v)return;ls('atmos_consent',v);b.remove();if(v==='si')loadPx()};
+ document.body.appendChild(b)};
+if(CFG.pixel){const c=ls('atmos_consent');if(c==='si')loadPx();else if(!c)setTimeout(bar,1500);
+ const f=document.querySelector('.scopy');if(f){const a=document.createElement('a');a.href='#';a.textContent=' · '+L[lang()].c;a.onclick=e=>{e.preventDefault();bar()};f.appendChild(a)}}
+/* clics de conversion */
+document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href]');if(!a)return;const h=a.href;
+ if(/beatstars\.com/.test(h)){hit('clic-beatstars');if(px&&window.fbq)fbq('track','InitiateCheckout')}
+ else if(/wa\.me/.test(h)){hit('clic-whatsapp');if(px&&window.fbq)fbq('track','Lead')}
+ else if(/ig\.me|instagram\.com/.test(h)){hit('clic-instagram');if(px&&window.fbq)fbq('track','Contact')}},true);
+})();
+</script>
 <script id="fsjs">/* ===== Limpieza de beat captado por el mic (grabar sin auriculares) =====
    Cancelación de eco offline con la referencia exacta de lo que sonó por el parlante:
    1) retardo por GCC-PHAT, 2) filtro adaptativo NLMS por subbandas con varios taps (cubre parlante + cuarto),
