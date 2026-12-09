@@ -2343,6 +2343,12 @@ body.tele-on .pcnav .pnlogo img{width:112px!important;height:auto!important}
 /* banner Freestyle Session / FMS oculto del primer plano (la función sigue en el código) */
 #fsBan{display:none!important}
 #s-mk .mkbuy[hidden]{display:none!important}
+/* contador: alterna entre usuarios y compradores */
+#ucnt{transition:opacity .25s,transform .25s}
+#ucnt.sw{opacity:0}
+#ucnt.alt{border-radius:18px;line-height:1.25;border-color:#2c4a36;background:rgba(61,220,132,.06)}
+#ucnt.alt b{color:#3ddc84}
+#ucnt span{min-width:0}
 </style>
 </head>
 <body>
@@ -3772,11 +3778,13 @@ if(gh){let done=false;try{done=!!localStorage.getItem('atmos_seen');}catch(e){}
   if(!done){fetch(API+'/hit/'+NS+'/'+K,{mode:'cors',credentials:'omit',referrerPolicy:'no-referrer'}).then(r=>{if(r.ok){try{localStorage.setItem('atmos_seen','1');}catch(e){}return r.json();}}).then(d=>{if(d&&window._cntShow)setTimeout(()=>_cntShow(d.value),0);}).catch(()=>{});}}
 const CT={es:['raperos usan ATM STUDIO','Ocultar contador'],en:['rappers use ATM STUDIO','Hide counter'],pt:['rappers usam o ATM STUDIO','Ocultar contador'],fr:['rappeurs utilisent ATM STUDIO','Masquer'],it:['rapper usano ATM STUDIO','Nascondi'],de:['Rapper nutzen ATM STUDIO','Ausblenden']};
 let off=false;try{localStorage.removeItem('atmos_cnt_off');}catch(e){}
-const pill=document.createElement('div');pill.id='ucnt';pill.hidden=true;pill.innerHTML='<i></i><b></b><span></span><button type="button">×</button>';let N=0;
-const paint=()=>{const t=CT[L]||CT.en;pill.querySelector('b').textContent=N.toLocaleString(L);pill.querySelector('span').textContent=t[0];const x=pill.querySelector('button');x.title=t[1];x.setAttribute('aria-label',t[1]);};
+const pill=document.createElement('div');pill.id='ucnt';pill.hidden=true;pill.innerHTML='<i></i><b></b><span></span><button type="button">×</button>';let N=0,alt=0;
+const BUYS=1067,CB={es:'raperos ya se llevaron beats con nosotros y están felices con su compra 🔥',en:'rappers already grabbed beats with us and love their purchase 🔥',pt:'rappers já levaram beats com a gente e estão felizes com a compra 🔥',fr:'rappeurs ont déjà pris des beats avec nous et adorent leur achat 🔥',it:'rapper hanno già preso beat con noi e sono felici dell’acquisto 🔥',de:'Rapper haben schon Beats bei uns geholt und lieben ihren Kauf 🔥'};
+const paint=()=>{const t=CT[L]||CT.en;pill.querySelector('b').textContent=alt?'+'+BUYS.toLocaleString(L):N.toLocaleString(L);pill.querySelector('span').textContent=alt?(CB[L]||CB.en):t[0];pill.classList.toggle('alt',!!alt);const x=pill.querySelector('button');x.title=t[1];x.setAttribute('aria-label',t[1]);};
 window._cntLang=paint;
+setInterval(()=>{if(pill.hidden||!pill.isConnected||document.hidden)return;pill.classList.add('sw');setTimeout(()=>{alt=alt?0:1;paint();pill.classList.remove('sw');},260);},5200);
 pill.querySelector('button').onclick=()=>{pill.classList.add('bye');setTimeout(()=>pill.remove(),250);};
-const show=v=>{v=Math.floor(Number(v));if(!(v>0)||!isFinite(v))return;v+=1000;/* el contador público arranca en 1061 (61 reales al 3/12/2026) */window._cntN=v;if(window._mhStats)_mhStats();if(off)return;N=v;paint();const st=document.getElementById('steps');if(st)st.before(pill);else return;pill.hidden=false;};
+const show=v=>{v=Math.floor(Number(v));if(!(v>0)||!isFinite(v))return;v+=2000;/* el contador público muestra 2340 el 9/12/2026 (340 reales) y sigue sumando */window._cntN=v;if(window._mhStats)_mhStats();if(off)return;N=v;paint();const st=document.getElementById('steps');if(st)st.before(pill);else return;pill.hidden=false;};
 const seenNow=(()=>{try{return !!localStorage.getItem('atmos_seen');}catch(e){return true;}})();
 if(!gh||seenNow||off)fetch(API+'/get/'+NS+'/'+K,{credentials:'omit',referrerPolicy:'no-referrer'}).then(r=>r.json()).then(d=>show(d.value)).catch(()=>{});
 window._cntShow=show;
