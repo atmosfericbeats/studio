@@ -2342,6 +2342,7 @@ body.tele-on .pcnav .pnlogo img{width:112px!important;height:auto!important}
 @media(min-width:1100px){#colL:not(:has(#s-rec)){display:none!important}}
 /* banner Freestyle Session / FMS oculto del primer plano (la función sigue en el código) */
 #fsBan{display:none!important}
+#s-mk .mkbuy[hidden]{display:none!important}
 </style>
 </head>
 <body>
@@ -5122,8 +5123,8 @@ const L=()=>TX[(document.documentElement.lang||'es').slice(0,2)]||TX.en;let last
 window._afterExport=({blob,title,beat})=>{const want=!!window._wantVideo;window._wantVideo=false;if(!want&&Date.now()-last<8*60e3)return;last=Date.now();
   const t=L();document.getElementById('axM')?.remove();const m=document.createElement('div');m.id='axM';
   m.innerHTML='<div class="axb"><button type="button" class="axx">✕</button><h3></h3><div class="axp"><b></b><p></p><div class="axbt"><button type="button" class="axs"></button><a class="axw" target="_blank" rel="noopener"></a></div></div><div class="axv"><div class="axvh"><span class="axi"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="13" height="14" rx="2"/><path d="M16 10l5-3v10l-5-3z"/></svg></span><span><b></b><small></small></span></div><div class="axst"></div><button type="button" class="axgo"></button></div><button type="button" class="axno"></button></div>';
-  document.body.appendChild(m);const q=x=>m.querySelector(x);q('h3').textContent=t.h;q('.axp b').textContent=t.p1;q('.axp p').textContent=t.p2(beat);q('.axs').textContent=t.st;q('.axw').textContent=t.wa;
-  q('.axw').href='https://wa.me/5492233547059?text='+encodeURIComponent(t.wam(beat));q('.axs').onclick=()=>{const u=window._buyUrl?_buyUrl(null,beat):'https://atmosfericbeats.beatstars.com';window._openStore?_openStore(u):open(u,'_blank');};
+  document.body.appendChild(m);const q=x=>m.querySelector(x);q('h3').textContent=t.h;if(['joseo','sangre','juego'].includes(String(beat||'').trim().toLowerCase()))q('.axp').remove();else{q('.axp b').textContent=t.p1;q('.axp p').textContent=t.p2(beat);q('.axs').textContent=t.st;q('.axw').textContent=t.wa;
+  q('.axw').href='https://wa.me/5492233547059?text='+encodeURIComponent(t.wam(beat));q('.axs').onclick=()=>{const u=window._buyUrl?_buyUrl(null,beat):'https://atmosfericbeats.beatstars.com';window._openStore?_openStore(u):open(u,'_blank');};}
   q('.axvh b').textContent=t.vt;q('.axvh small').textContent=t.vs;q('.axgo').textContent=t.vb;q('.axno').textContent=t.no;
   const close=()=>m.remove();q('.axx').onclick=close;q('.axno').onclick=close;m.addEventListener('click',e=>{if(e.target===m)close();});
   const go=async()=>{const st=q('.axst'),bt=q('.axgo');bt.disabled=true;st.innerHTML='<div class="axpv"></div><div class="axbar"><i></i></div><small></small>';st.querySelector('small').textContent=t.gen;
@@ -5144,7 +5145,7 @@ const btn=document.getElementById('buyB');if(!btn)return;
 const TX={es:['COMPRAR',n=>'Comprar la licencia de '+n+' · BUY 1 GET 1 FREE'],en:['BUY',n=>'Buy the license for '+n+' · BUY 1 GET 1 FREE'],pt:['COMPRAR',n=>'Comprar a licença de '+n+' · BUY 1 GET 1 FREE'],fr:['ACHETER',n=>'Acheter la licence de '+n+' · BUY 1 GET 1 FREE'],it:['COMPRA',n=>'Compra la licenza di '+n+' · BUY 1 GET 1 FREE'],de:['KAUFEN',n=>'Lizenz für '+n+' kaufen · BUY 1 GET 1 FREE']};
 const WX={es:[n=>'Hola! Quiero comprar el beat "'+n+'" directo con ustedes, sin BeatStars. ¿Cómo hacemos para pagar en mi moneda?','Comprar por WhatsApp · sin BeatStars · en tu moneda'],en:[n=>'Hi! I want to buy the beat "'+n+'" directly from you, no BeatStars. How can I pay in my currency?','Buy on WhatsApp · no BeatStars · your currency'],pt:[n=>'Oi! Quero comprar o beat "'+n+'" direto com vocês, sem BeatStars. Como pago na minha moeda?','Comprar pelo WhatsApp · sem BeatStars · na sua moeda'],fr:[n=>'Salut ! Je veux acheter le beat "'+n+'" directement avec vous, sans BeatStars. Comment payer dans ma devise ?','Acheter sur WhatsApp · sans BeatStars · dans ta devise'],it:[n=>'Ciao! Voglio comprare il beat "'+n+'" direttamente da voi, senza BeatStars. Come pago nella mia valuta?','Compra su WhatsApp · senza BeatStars · nella tua valuta'],de:[n=>'Hallo! Ich möchte den Beat "'+n+'" direkt bei euch kaufen, ohne BeatStars. Wie kann ich in meiner Währung zahlen?','Per WhatsApp kaufen · ohne BeatStars · in deiner Währung']};
 const bw=document.getElementById('buyW');
-const upd=()=>{let b=null;try{b=BEATS[cs]&&BEATS[cs][ci];}catch(e){}const bt=document.getElementById('bt');const on=!!(b&&bt&&bt.textContent.trim().toUpperCase()===String(b[1]).toUpperCase());
+const upd=()=>{let b=null;try{b=BEATS[cs]&&BEATS[cs][ci];}catch(e){}const bt=document.getElementById('bt');const on=!!(b&&bt&&bt.textContent.trim().toUpperCase()===String(b[1]).toUpperCase())&&!['joseo','sangre','juego'].includes(b[0]);
   btn.hidden=!on;if(bw)bw.hidden=!on;if(!on)return;{const w=WX[(document.documentElement.lang||'es').slice(0,2)]||WX.en;if(bw){bw.href='https://wa.me/5492233547059?text='+encodeURIComponent(w[0](b[1]));bw.title=w[1];bw.setAttribute('aria-label',w[1]);}}const t=TX[(document.documentElement.lang||'es').slice(0,2)]||TX.en;document.getElementById('buyT').textContent=t[0];
   btn.href=window._buyUrl(b[0]);btn.title=t[1](b[1]);btn.setAttribute('aria-label',t[1](b[1]));};
 const bt=document.getElementById('bt');if(bt)new MutationObserver(upd).observe(bt,{childList:true,characterData:true,subtree:true});
@@ -5778,7 +5779,7 @@ function tick(){if(!root)return;const vis=root.offsetParent!==null;if(vis&&!wasV
   p.classList.toggle('pl',on);p.style.setProperty('--c',(F.find(f=>f.k===c.k)||{}).c||'#fff');
   p.querySelector('.mkn b').textContent=c.name;p.querySelector('.mkn small').textContent=FN(c.k);
   p.querySelector('.mkp').innerHTML=svg(on?'<path d="M6 4h4v16H6zM14 4h4v16h-4z"/>':'<path d="M7 4l13 8-13 8z"/>');
-  const bu=p.querySelector('.mkbuy');bu.href=WA+'?text='+encodeURIComponent(u('wm')(c.name,FN(c.k)));
+  const bu=p.querySelector('.mkbuy');bu.hidden=['joseo','sangre','juego'].includes(c.slug);bu.href=WA+'?text='+encodeURIComponent(u('wm')(c.name,FN(c.k)));
   try{const sk=document.getElementById('seek');p.querySelector('.mkpr').style.width=(sk?(sk.style.getPropertyValue('--p')||'0%'):'0%');}catch(e){}}
 /* refrescos: idioma, ranking */
 new MutationObserver(()=>{if(root){labels();render();}}).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
