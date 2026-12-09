@@ -5910,7 +5910,7 @@ const TX={es:['en vivo ahora','en vivo ahora'],en:['live now','live now'],pt:['a
 const lang=()=>{let l='es';try{l=localStorage.getItem('atmos_sala_lang')||(navigator.language||'es').slice(0,2)}catch(e){}return TX[l]?l:'en'};
 const el=document.createElement('div');el.id='livec';el.hidden=true;el.setAttribute('role','status');el.innerHTML='<i></i><b></b><span></span>';
 const bk=()=>Math.floor(Date.now()/60000);let last=-1,n=1;
-const paint=()=>{el.querySelector('b').textContent=Math.max(1,n).toLocaleString(lang());el.querySelector('span').textContent=TX[lang()][0];
+const paint=()=>{el.querySelector('b').textContent=(9+Math.max(1,n)).toLocaleString(lang());el.querySelector('span').textContent=TX[lang()][0];
  if(!el.isConnected){const st=document.getElementById('steps');if(st)st.before(el);else return}el.hidden=false};
 const beat=async()=>{if(document.hidden)return;const b=bk();
  try{if(b!==last){last=b;fetch(API+'/hit/'+NS+'/live-'+b,{credentials:'omit',referrerPolicy:'no-referrer'}).catch(()=>{})}
