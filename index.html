@@ -4028,10 +4028,10 @@ const API='https://abacus.jasoncameron.dev',NS='atmosfericbeats-studio',K='usuar
 const gh=/(github\.io|atmstudiobeats\.online)$/.test(location.hostname);
 if(gh){let done=false;try{done=!!localStorage.getItem('atmos_seen');}catch(e){}
   if(!done){fetch(API+'/hit/'+NS+'/'+K,{mode:'cors',credentials:'omit',referrerPolicy:'no-referrer'}).then(r=>{if(r.ok){try{localStorage.setItem('atmos_seen','1');}catch(e){}return r.json();}}).then(d=>{if(d&&window._cntShow)setTimeout(()=>_cntShow(d.value),0);}).catch(()=>{});}}
-const CT={es:['raperos usan ATM STUDIO','Ocultar contador'],en:['rappers use ATM STUDIO','Hide counter'],pt:['rappers usam o ATM STUDIO','Ocultar contador'],fr:['rappeurs utilisent ATM STUDIO','Masquer'],it:['rapper usano ATM STUDIO','Nascondi'],de:['Rapper nutzen ATM STUDIO','Ausblenden']};
+const CT={es:['raperos usan la app','Ocultar contador'],en:['rappers use the app','Hide counter'],pt:['rappers usam o app','Ocultar contador'],fr:['rappeurs utilisent l’app','Masquer'],it:['rapper usano l’app','Nascondi'],de:['Rapper nutzen die App','Ausblenden']};
 let off=false;try{localStorage.removeItem('atmos_cnt_off');}catch(e){}
 const pill=document.createElement('div');pill.id='ucnt';pill.hidden=true;pill.innerHTML='<i></i><b></b><span></span><button type="button">×</button>';let N=0,alt=0;
-const BUYS=1067,CB={es:'raperos ya se llevaron beats con nosotros y están felices con su compra 🔥',en:'rappers already grabbed beats with us and love their purchase 🔥',pt:'rappers já levaram beats com a gente e estão felizes com a compra 🔥',fr:'rappeurs ont déjà pris des beats avec nous et adorent leur achat 🔥',it:'rapper hanno già preso beat con noi e sono felici dell’acquisto 🔥',de:'Rapper haben schon Beats bei uns geholt und lieben ihren Kauf 🔥'};
+const BUYS=1067,CB={es:'raperos ya compraron 🔥',en:'rappers already bought 🔥',pt:'rappers já compraram 🔥',fr:'rappeurs ont déjà acheté 🔥',it:'rapper hanno già comprato 🔥',de:'Rapper haben schon gekauft 🔥'};
 const paint=()=>{const t=CT[L]||CT.en;pill.querySelector('b').textContent=alt?'+'+BUYS.toLocaleString(L):N.toLocaleString(L);pill.querySelector('span').textContent=alt?(CB[L]||CB.en):t[0];pill.classList.toggle('alt',!!alt);const x=pill.querySelector('button');x.title=t[1];x.setAttribute('aria-label',t[1]);};
 window._cntLang=paint;
 setInterval(()=>{if(pill.hidden||!pill.isConnected||document.hidden)return;pill.classList.add('sw');setTimeout(()=>{alt=alt?0:1;paint();pill.classList.remove('sw');},260);},5200);
@@ -6493,6 +6493,9 @@ d.innerHTML=knob(-50)+'<div class="mid"><b>ATM STUDIO</b><small><span class="led
 ref.parentNode.insertBefore(d,ref);
 })();
 </script>
+<style id="smt">#hstat>#livec,#hstat>#ucnt{font-size:9px!important;line-height:1.15!important;gap:5px!important;letter-spacing:0!important}#hstat>#livec b,#hstat>#ucnt b{font-size:9.5px!important}#hstat>#livec i,#hstat>#ucnt i{width:5px!important;height:5px!important}#hstat{gap:2px!important}
+#livec,#ucnt{font-size:10px}
+@media(min-width:1100px){#hstat>#livec,#hstat>#ucnt{font-size:10.5px!important}}</style>
 <script id="fsjs">/* ===== Limpieza de beat captado por el mic (grabar sin auriculares) =====
    Cancelación de eco offline con la referencia exacta de lo que sonó por el parlante:
    1) retardo por GCC-PHAT, 2) filtro adaptativo NLMS por subbandas con varios taps (cubre parlante + cuarto),
