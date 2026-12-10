@@ -4312,7 +4312,7 @@ function go(k,noScroll){k=GO[k]||k;if(!ORD.includes(k))return;const prev=cur;cur
   if(k==='rec'){const v=$('vox');if(v)requestAnimationFrame(()=>_siv.call(v,{block:'start'}));}else if(prev!==k)top();}
 /* deslizar a los costados para cambiar de sección (celu/tablet) */
 (()=>{let sx=0,sy=0,st=0,ok=false;
- const EX='.deck,.dcard,input[type=range],select,button.vopt,[contenteditable],.edarea,#edScroll,#edMini,.edtb2,.edinsp,.tlbox,.shrpop,.vmenu,.lmenu,.mbar,.fbar,[data-noswipe]';
+ const EX='.deck,.dcard,input[type=range],select,button.vopt,[contenteditable],.edarea,#edScroll,#edMini,.edtb2,.edinsp,.tlbox,#tele,.shrpop,.vmenu,.lmenu,.mbar,.fbar,[data-noswipe]';
  const hs=el=>{for(let n=el;n&&n!==document.body;n=n.parentElement){const cs=getComputedStyle(n);if((cs.overflowX==='auto'||cs.overflowX==='scroll')&&n.scrollWidth>n.clientWidth+4)return true;}return false;};
  document.addEventListener('touchstart',e=>{ok=false;if(!document.body.classList.contains('pg')||e.touches.length!==1)return;const t=e.target;
    if(cur==='edit'||(window._isRec&&_isRec()))return;const ae=document.activeElement;if(ae&&(ae.tagName==='TEXTAREA'||(ae.tagName==='INPUT'&&ae.type!=='range')))return;
@@ -6348,7 +6348,7 @@ body.tele-fl #tele.tlmin{overflow:hidden}
 .tlrz{position:absolute;right:0;bottom:0;width:26px;height:26px;cursor:nwse-resize;touch-action:none;z-index:2;background:linear-gradient(135deg,transparent 52%,#888 52%,#888 58%,transparent 58%,transparent 70%,#888 70%,#888 76%,transparent 76%)}
 body.tele-fl #tele.tlmin .tlrz{display:none}
 </style>
-<script id="telj">
+<script id="tel3j">
 (()=>{const $=i=>document.getElementById(i);const KEY='atmos_telwin';const t=$('tele');if(!t)return;
 document.body.appendChild(t);
 let S={};try{S=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){}
@@ -6361,8 +6361,9 @@ const rz=document.createElement('i');rz.className='tlrz';t.append(rz);
 const labels=()=>{const l=L[lg()]||L.es;head.title=l[0];$('tlMin').setAttribute('aria-label',l[1]);$('tlMin').title=l[1];$('tlX').setAttribute('aria-label',l[2]);$('tlX').title=l[2]};labels();
 new MutationObserver(labels).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const root=document.documentElement;const VW=()=>root.clientWidth||innerWidth,VH=()=>root.clientHeight||innerHeight;
 const mobile=()=>innerWidth<700;
-const apply=()=>{const vw=innerWidth,vh=innerHeight;
+const apply=()=>{const vw=VW(),vh=VH();
  let w=S.w||(mobile()?vw-16:440);w=Math.max(250,Math.min(w,vw-8));
  let h=S.h||(mobile()?170:210);h=Math.max(90,Math.min(h,vh-170));
  t.style.width=w+'px';t.style.setProperty('--tlh',h+'px');
@@ -6371,14 +6372,21 @@ const apply=()=>{const vw=innerWidth,vh=innerHeight;
  x=Math.max(4,Math.min(x,vw-w-4));y=Math.max(4,Math.min(y,vh-Math.min(th,60)-4));
  t.style.left=x+'px';t.style.top=y+'px';t.classList.toggle('tlmin',!!S.min)};
 const redo=()=>{const b=$('tmode')&&$('tmode').querySelector('button.on');if(b&&!t.hidden)b.click()};
-let drag=null;
-head.addEventListener('pointerdown',e=>{if(e.target.closest('.tlwb'))return;drag={ox:e.clientX,oy:e.clientY,x:parseFloat(t.style.left)||0,y:parseFloat(t.style.top)||0};head.classList.add('drag');try{head.setPointerCapture(e.pointerId)}catch(x){}e.preventDefault()});
-head.addEventListener('pointermove',e=>{if(!drag)return;S.x=drag.x+e.clientX-drag.ox;S.y=drag.y+e.clientY-drag.oy;apply()});
-const endD=()=>{if(!drag)return;drag=null;head.classList.remove('drag');save()};head.addEventListener('pointerup',endD);head.addEventListener('pointercancel',endD);
+const kOf=()=>{const l0=parseFloat(t.style.left)||0,r0=t.getBoundingClientRect().left;t.style.left=(l0+20)+'px';const k=(t.getBoundingClientRect().left-r0)/20;t.style.left=l0+'px';return k>0.2&&k<5?k:1};
+/* arrastre: touch + mouse */
+const bind=(el,start,move,end)=>{let on=false;
+ el.addEventListener('touchstart',e=>{if(e.touches.length!==1){on=false;return}on=!!start(e.touches[0],e);if(on){e.stopPropagation();if(e.cancelable)e.preventDefault()}},{passive:false});
+ el.addEventListener('touchmove',e=>{if(!on)return;move(e.touches[0]);e.stopPropagation();if(e.cancelable)e.preventDefault()},{passive:false});
+ const te=e=>{if(!on)return;on=false;e.stopPropagation();end()};el.addEventListener('touchend',te,{passive:false});el.addEventListener('touchcancel',te,{passive:false});
+ el.addEventListener('mousedown',e=>{if(e.button!==0)return;if(!start(e,e))return;e.preventDefault();e.stopPropagation();const mv=ev=>move(ev),up=()=>{document.removeEventListener('mousemove',mv);document.removeEventListener('mouseup',up);end()};document.addEventListener('mousemove',mv);document.addEventListener('mouseup',up)})};
+let d=null;
+bind(head,(pt,e)=>{if(e.target.closest&&e.target.closest('.tlwb'))return false;const r=t.getBoundingClientRect();d={px:pt.clientX,py:pt.clientY,l:r.left,t:r.top,k:kOf()};head.classList.add('drag');return true},
+ pt=>{S.x=(d.l+pt.clientX-d.px)/d.k;S.y=(d.t+pt.clientY-d.py)/d.k;apply()},
+ ()=>{head.classList.remove('drag');save()});
 let rs=null;
-rz.addEventListener('pointerdown',e=>{rs={ox:e.clientX,oy:e.clientY,w:t.offsetWidth,h:parseFloat(getComputedStyle(t).getPropertyValue('--tlh'))||210};try{rz.setPointerCapture(e.pointerId)}catch(x){}e.preventDefault();e.stopPropagation()});
-rz.addEventListener('pointermove',e=>{if(!rs)return;S.w=rs.w+e.clientX-rs.ox;S.h=rs.h+e.clientY-rs.oy;apply()});
-const endR=()=>{if(!rs)return;rs=null;save();redo()};rz.addEventListener('pointerup',endR);rz.addEventListener('pointercancel',endR);
+bind(rz,(pt)=>{rs={px:pt.clientX,py:pt.clientY,w:parseFloat(t.style.width)||t.offsetWidth,h:parseFloat(getComputedStyle(t).getPropertyValue('--tlh'))||210,k:kOf()};return true},
+ pt=>{S.w=rs.w+(pt.clientX-rs.px)/rs.k;S.h=rs.h+(pt.clientY-rs.py)/rs.k;apply()},
+ ()=>{save();redo()});
 $('tlMin').onclick=e=>{e.stopPropagation();S.min=!S.min;save();apply();if(!S.min)redo()};
 $('tlX').onclick=e=>{e.stopPropagation();const b=$('tmode')&&$('tmode').querySelector('button[data-m="edit"]');if(b)b.click()};
 new MutationObserver(()=>{if(!t.hidden){apply();setTimeout(redo,60)}}).observe(t,{attributes:true,attributeFilter:['hidden']});
