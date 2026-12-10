@@ -4359,7 +4359,7 @@ fr:{m:'Ton texte',e:'Éditer',r:'Mode lecture',intro:'Intro avant d’entrer',pa
 it:{m:'Il tuo testo',e:'Modifica',r:'Modalità lettura',intro:'Intro prima di entrare',pace:'Ogni riga dura',p1:'1 battuta',p2:'2 battute',bars:'battute',empty:'Non hai ancora scritto niente. Vai su Testo e scrivi le tue barre.',in:'Entri tra',hint:'Il testo scorre col beat in base al BPM. Tocca una riga per saltarci.',nob:'Scegli un beat',set:'Impostazioni',untitled:'Senza titolo'},
 de:{m:'Dein Text',e:'Bearbeiten',r:'Lesemodus',intro:'Intro vor deinem Einsatz',pace:'Jede Zeile dauert',p1:'1 Takt',p2:'2 Takte',bars:'Takte',empty:'Du hast noch nichts geschrieben. Geh zu Text und schreib deine Bars.',in:'Einsatz in',hint:'Der Text läuft mit dem Beat nach BPM. Tipp eine Zeile an, um dorthin zu springen.',nob:'Wähl einen Beat',set:'Einstellungen',untitled:'Ohne Titel'}};
 const t=k=>(TT[L]||TT.en)[k];
-let st={m:'edit',intro:4,pace:1};try{st=Object.assign(st,JSON.parse(localStorage.getItem('atmos_tele')||'{}'));}catch(e){}
+let st={m:'edit',intro:4,pace:1};try{st=Object.assign(st,JSON.parse(localStorage.getItem('atmos_tele')||'{}'));}catch(e){}st.m='edit';
 const sv=()=>{try{localStorage.setItem('atmos_tele',JSON.stringify(st));}catch(e){}};
 const box=$('tele'),mode=$('tmode'),wrap=$('tllines'),tlbox=$('tlbox');if(!box)return;
 let lines=[],els=[],last=-2,raf=0;
@@ -5279,7 +5279,7 @@ $('lyDict').onclick=()=>{if(dict){stopD();return;}if(!SR){toast(t('nD'));return;
   try{r.start();dict=r;$('lyDict').classList.add('on');paint();ta.focus();}catch(e){stopD();}};
 /* leer y grabar */
 const goRec=()=>{if(document.body.classList.contains('pg')&&window._pgGo)_pgGo('rec');else{const v=document.getElementById('vox')||document.getElementById('s-rec');v&&v.scrollIntoView({behavior:'smooth',block:'center'});}};
-$('lyRead').onclick=()=>{const b=document.querySelector('#tmode button[data-m="read"]');if(b)b.click();if(document.body.classList.contains('pg')&&window._pgGo)_pgGo('rec');else{const tl=document.getElementById('tele');tl&&tl.scrollIntoView({behavior:'smooth',block:'start'});}};
+$('lyRead').onclick=()=>{const on=document.body.classList.contains('tele-fl');const b=document.querySelector('#tmode button[data-m="'+(on?'edit':'read')+'"]');if(b)b.click();};
 $('lyRec').onclick=goRec;
 })();
 
@@ -6385,6 +6385,10 @@ new MutationObserver(()=>{if(!t.hidden){apply();setTimeout(redo,60)}}).observe(t
 addEventListener('resize',()=>{if(!t.hidden)apply()});addEventListener('orientationchange',()=>setTimeout(()=>{if(!t.hidden)apply()},250));
 apply();
 })();
+</script>
+<script id="tel2j">
+(()=>{const sync=()=>{const b=document.getElementById('lyRead');if(b)b.classList.toggle('on',document.body.classList.contains('tele-fl'))};
+new MutationObserver(sync).observe(document.body,{attributes:true,attributeFilter:['class']});sync()})();
 </script>
 <script id="fsjs">/* ===== Limpieza de beat captado por el mic (grabar sin auriculares) =====
    Cancelación de eco offline con la referencia exacta de lo que sonó por el parlante:
