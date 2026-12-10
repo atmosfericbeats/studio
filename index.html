@@ -3336,6 +3336,7 @@ function renderLChips(){const c=$('lchips');if(!c)return;c.innerHTML='';[['all',
 function renderTL(){const el=$('tlist');if(!el)return;const fv=favs();const q=LST.q.trim().toLowerCase();
   let a=ALLB_().filter(x=>(LST.st==='all'||(LST.st==='fav'?fv.includes(x.slug):x.k===LST.st))&&(!q||x.name.toLowerCase().includes(q)||LBL[x.k].toLowerCase().includes(q)||String(x.bpm)===q||(MOODS[x.slug]||[]).some(m=>moodL(m).toLowerCase().includes(q))));
   if(LST.sort==='def'&&window._RANKI){const RI=window._RANKI;a.sort((x,y)=>(RI[x.slug]??1e9)-(RI[y.slug]??1e9));}else if(LST.sort==='az')a.sort((x,y)=>x.name.localeCompare(y.name));else if(LST.sort==='bu')a.sort((x,y)=>x.bpm-y.bpm);else if(LST.sort==='bd')a.sort((x,y)=>y.bpm-x.bpm);
+  {const C=window._COV||{};a.sort((x,y)=>(C[x.slug]?0:1)-(C[y.slug]?0:1));}
   $('lnone').hidden=a.length>0;fillRows(el,a);}
 function fillRows(el,a){el.innerHTML='';const fv=favs();const _tk=el._tk=(el._tk||0)+1; /*perf-v1*/
   const _row=x=>{const m=META[x.slug]||[0,'5'.repeat(NB)];
@@ -3659,7 +3660,7 @@ applyLang();
   const saveCrate=()=>{try{localStorage.setItem('atmos_crate',JSON.stringify(crate))}catch(e){};markFav();};
   const F={st:'all',vib:0,mood:'',crate:false};let deck=[],pos=0,mode='dig',dragX=0;
   function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
-  let order=shuffle(all.slice());
+  let order=shuffle(all.slice());/*covfirst-v1*/order=order.filter(x=>window._COV&&_COV[x.slug]).concat(order.filter(x=>!(window._COV&&_COV[x.slug])));
   function build(){deck=order.filter(x=>(F.st==='all'||x.k===F.st)&&(!F.mood||x.moods.includes(F.mood))&&(!F.crate||crate.includes(x.slug)));if(pos>=deck.length)pos=0;render();}
   function chip(lbl,on,c,fn){const b=document.createElement('button');b.type='button';b.textContent=lbl;if(on)b.classList.add('on');b.style.setProperty('--c',c||'var(--acc)');b.onclick=fn;return b;}
   let ddOpen='';
