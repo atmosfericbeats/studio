@@ -1,4 +1,4 @@
-const V='studio-v226',SHELL=['./','index.html','fonts/Inter.woff2','fonts/Anton-Regular.woff2','fonts/PermanentMarker-Regular.woff2','logo-atm.png?v=49','logo-t.png','logo-mark.png?v=49','icon-192.png?v=49','icon-512.png?v=49'];
+const V='studio-v227',SHELL=['./','index.html','fonts/Inter.woff2','fonts/Anton-Regular.woff2','fonts/PermanentMarker-Regular.woff2','logo-atm.png?v=49','logo-t.png','logo-mark.png?v=49','icon-192.png?v=49','icon-512.png?v=49'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(SHELL)).then(()=>self.skipWaiting()));});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==V).map(k=>caches.delete(k)))).then(()=>self.clients.claim()));});
 self.addEventListener('fetch',e=>{const r=e.request;if(r.method!=='GET')return;const u=new URL(r.url);if(u.origin!==location.origin)return;
