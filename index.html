@@ -2105,6 +2105,8 @@ body.pg[data-pg="beats"] main.wrap>#appdl.inbeats{display:grid!important;width:1
 <link rel="preload" href="fonts/Anton-Regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="logo-atm.png?v=49" as="image">
 <style id="perf">.trow{content-visibility:auto;contain-intrinsic-size:auto 58px}.tlist{contain:layout paint}img{image-rendering:auto}@media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}</style>
+<!--cov-s--><script>window._COV={"90s-vibes":1,"boss":1,"break":1,"clandestino":1,"danger":1,"dark-matter":1,"dusty":1,"good-vibes":1,"homerun":1,"latest":1,"money-villain":1,"no-signal":1,"offshore":1,"past":1,"sinister":1,"thug-life":1,"villain-era":1};</script><!--cov-e-->
+<style id="cov-v1">.vinyl .lbl.cov{width:116px;height:116px;padding:0;background-color:#10100f;background-size:cover;background-position:center;font-size:0;box-shadow:0 0 0 3px #090908,0 0 0 4px rgba(199,184,154,.55),0 8px 22px rgba(0,0,0,.65)}.vinyl .lbl.cov::after{width:10px;height:10px;background:#0a0909;box-shadow:0 0 0 2px rgba(199,184,154,.6)}.trow.cov .tcv .tv{inset:3px;background:var(--cv) center/cover no-repeat,#131211;box-shadow:0 0 0 1px #282725}.trow.cov .tcv::after{content:"";position:absolute;left:50%;top:50%;width:6px;height:6px;border-radius:50%;background:#090908;transform:translate(-50%,-50%);box-shadow:0 0 0 1px rgba(199,184,154,.5);pointer-events:none}.dock[data-cv] .pbtn::before{width:64%;height:64%;background:var(--dcv) center/cover no-repeat,#131211;box-shadow:0 0 0 1px rgba(199,184,154,.5)}</style>
 <style id="fscss">/*FSCSS-START*/
 #fsBan{position:relative;overflow:hidden;display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:14px;margin:4px 0 14px;padding:16px 16px;border-radius:18px;border:1px solid rgba(209,51,72,.45);background:radial-gradient(120% 140% at 0% 0%,rgba(209,47,69,.28),transparent 55%),linear-gradient(135deg,#140709,#070706 60%);cursor:pointer;color:#f3ede2;text-align:left;width:100%;font-family:Inter,sans-serif;box-shadow:0 10px 30px -14px rgba(209,39,62,.6)}
 #fsBan::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,transparent 0 14px,rgba(243,237,226,.025) 14px 15px);pointer-events:none}
@@ -3334,7 +3336,7 @@ function renderTL(){const el=$('tlist');if(!el)return;const fv=favs();const q=LS
   $('lnone').hidden=a.length>0;fillRows(el,a);}
 function fillRows(el,a){el.innerHTML='';const fv=favs();const _tk=el._tk=(el._tk||0)+1; /*perf-v1*/
   const _row=x=>{const m=META[x.slug]||[0,'5'.repeat(NB)];
-    const r=document.createElement('div');r.className='beat trow';r.setAttribute('role','listitem');r.dataset.k=x.k;r.dataset.idx=x.i;r.style.setProperty('--c',isFms(x.slug)?'#d1243b':COLR[x.k]);if(isFms(x.slug))r.classList.add('fms');r.tabIndex=0;
+    const r=document.createElement('div');r.className='beat trow';r.setAttribute('role','listitem');r.dataset.k=x.k;r.dataset.idx=x.i;if(window._COV&&_COV[x.slug]){r.classList.add('cov');r.style.setProperty('--cv','url(cv/'+x.slug+'.webp)');}r.style.setProperty('--c',isFms(x.slug)?'#d1243b':COLR[x.k]);if(isFms(x.slug))r.classList.add('fms');r.tabIndex=0;
     const cv=document.createElement('span');cv.className='tcv';cv.innerHTML='<i class="tv"></i><svg class="tpl" viewBox="0 0 24 24"><path d="M8 5l11 7-11 7z"/></svg><svg class="tpa" viewBox="0 0 24 24"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg><span class="teq"><i></i><i></i><i></i></span>';
     const tx=document.createElement('span');tx.className='ttx';const nm=document.createElement('b');nm.className='t';nm.textContent=x.name;{const hb=hotTag(x.slug);if(hb)nm.prepend(hb);const fb=fmsTag(x.slug);if(fb)nm.prepend(fb);}const sb=document.createElement('small');
     const tg=document.createElement('em');tg.textContent=LBL[x.k];const vb=document.createElement('span');vb.className='tmd';vb.textContent=(MOODS[x.slug]||[]).map(moodL).join(' · ');
@@ -3683,7 +3685,7 @@ applyLang();
     const m=META[x.slug]||[0,'5'.repeat(NB)];
     const d=document.createElement('div');d.className='dcard'+(back?' back':'');d.dataset.slug=x.slug;d.style.setProperty('--c',isFms(x.slug)?'#d1243b':COL[x.k]);if(isFms(x.slug))d.classList.add('fms');
     const tg=document.createElement('div');tg.className='tag';const b=document.createElement('b');b.textContent=LBL[x.k];const i1=document.createElement('i');i1.textContent='≈ '+x.bpm+' BPM';tg.append(b,i1);{const fb=fmsTag(x.slug);if(fb)tg.append(fb);const hb=hotTag(x.slug);if(hb)tg.append(hb);}
-    const v=document.createElement('div');v.className='vinyl';const l=document.createElement('div');l.className='lbl';l.textContent=x.name;v.append(l);
+    const v=document.createElement('div');v.className='vinyl';const l=document.createElement('div');l.className='lbl';l.textContent=x.name;if(window._COV&&_COV[x.slug]){l.classList.add('cov');l.style.backgroundImage='url(cv/'+x.slug+'.webp)';l.textContent='';l.setAttribute('role','img');l.setAttribute('aria-label',x.name);} v.append(l);
     const h=document.createElement('h4');h.textContent=x.name;
     const mt=document.createElement('div');mt.className='dmeta';const sv=document.createElement('span');sv.className='dmoods';x.moods.forEach(m=>{const q=document.createElement('i');q.textContent=moodL(m);q.style.setProperty('--m',MOODC[m]);sv.append(q);});
     const du=document.createElement('span');du.textContent=fmtT(m[0]);mt.append(sv,du);
@@ -6504,6 +6506,7 @@ ref.parentNode.insertBefore(d,ref);
 <style id="smt">#hstat>#livec,#hstat>#ucnt{font-size:9px!important;line-height:1.15!important;gap:5px!important;letter-spacing:0!important}#hstat>#livec b,#hstat>#ucnt b{font-size:9.5px!important}#hstat>#livec i,#hstat>#ucnt i{width:5px!important;height:5px!important}#hstat{gap:2px!important}
 #livec,#ucnt{font-size:10px}
 @media(min-width:1100px){#hstat>#livec,#hstat>#ucnt{font-size:10.5px!important}}</style>
+<script>(()=>{const bt=document.getElementById('bt'),dk=document.querySelector('.dock');if(!bt||!dk)return;const up=()=>{const s=(bt.textContent||'').trim().toLowerCase().replace(/\s+/g,'-');if(window._COV&&_COV[s]){dk.dataset.cv='1';dk.style.setProperty('--dcv','url(cv/'+s+'.webp)');}else{delete dk.dataset.cv;dk.style.removeProperty('--dcv');}};new MutationObserver(up).observe(bt,{childList:true,characterData:true,subtree:true});up();})();</script>
 <script id="fsjs">/* ===== Limpieza de beat captado por el mic (grabar sin auriculares) =====
    Cancelación de eco offline con la referencia exacta de lo que sonó por el parlante:
    1) retardo por GCC-PHAT, 2) filtro adaptativo NLMS por subbandas con varios taps (cubre parlante + cuarto),
