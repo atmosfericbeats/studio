@@ -5092,7 +5092,7 @@ $('vatSw').onclick=()=>{A.on=!A.on;sv();paint();};$('vatKey').onchange=e=>{A.key
 window._vatLang=paint;paint();})();
 
 /* ===== compartir la app ===== */
-(()=>{const U='https://atmstudiobeats.online/'+(()=>{try{let r=localStorage.getItem('atmos_rid');if(!r){r=Math.random().toString(36).slice(2,12);localStorage.setItem('atmos_rid',r)}return '?ref='+r}catch(e){return ''}})();
+(()=>{const U='https://atmstudiobeats.online/'+(()=>{try{let r=localStorage.getItem('atmos_rid2');if(!r){r=Math.random().toString(36).slice(2,12);localStorage.setItem('atmos_rid2',r)}return '?ref='+r}catch(e){return ''}})();
 const TT={es:['Compartí ATM STUDIO','Pasale la app a tus amigos raperos. Es gratis.','Copiar','¡Link copiado!','Más opciones','Mirá esta app para raperos 🎤 Elegís un beat, escribís tu letra y grabás tu tema, gratis: ATM STUDIO'],
 en:['Share ATM STUDIO','Send the app to your rapper friends. It’s free.','Copy','Link copied!','More','Check this app for rappers 🎤 Pick a beat, write your lyrics and record your track, free: ATM STUDIO'],
 pt:['Compartilhe o ATM STUDIO','Mande o app pros seus amigos rappers. É grátis.','Copiar','Link copiado!','Mais','Olha esse app pra rappers 🎤 Escolhe um beat, escreve a letra e grava sua faixa, grátis: ATM STUDIO'],
@@ -5928,10 +5928,10 @@ window._livecLang=paint;
 (()=>{
 const NS='atmosfericbeats-studio',API='https://abacus.jasoncameron.dev',prod=/(github\.io|atmstudiobeats\.online)$/.test(location.hostname);
 const ls=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){}};
-const rid=()=>{let r=ls('atmos_rid');if(!r){r=Math.random().toString(36).slice(2,12);ls('atmos_rid',r)}return r};
+const rid=()=>{let r=ls('atmos_rid2');if(!r){r=Math.random().toString(36).slice(2,12);ls('atmos_rid2',r)}return r};
 /* amigo que entra con un link de referido: cuenta 1 vez por dispositivo */
 try{const q=new URLSearchParams(location.search).get('ref');
- if(q&&/^[a-z0-9]{6,16}$/.test(q)&&q!==ls('atmos_rid')&&!ls('atmos_ref_in')&&prod){ls('atmos_ref_in',q);fetch(API+'/hit/'+NS+'/ref-'+q,{credentials:'omit',referrerPolicy:'no-referrer'}).catch(()=>{})}}catch(e){}
+ if(q&&/^[a-z0-9]{6,16}$/.test(q)&&q!==ls('atmos_rid2')&&!ls('atmos_ref_in')&&prod){{const t0=Date.now();let act=false,sent=false;['pointerdown','touchstart','keydown','scroll'].forEach(ev=>addEventListener(ev,()=>{act=true},{passive:true}));const iv=setInterval(()=>{if(sent){clearInterval(iv);return}if(!act||document.hidden||Date.now()-t0<20000)return;sent=true;clearInterval(iv);ls('atmos_ref_in',q);fetch(API+'/hit/'+NS+'/r2-'+q,{credentials:'omit',referrerPolicy:'no-referrer'}).catch(()=>{})},3000)}}}catch(e){}
 const shr=document.getElementById('shr');if(!shr)return;
 const C=atob('QVRNU1RVRElP'); /* codigo del cupon en BeatStars */
 const X={es:{p:'🎁 Pasale tu link a 2 amigos raperos. Cuando entren los dos, te llevás un cupón de 20% OFF en la tienda.',n:n=>n+'/2 amigos entraron',u:'🎉 ¡Entraron tus 2 amigos! Tu cupón de 20% OFF:',c:'Copiar',k:'¡Código copiado!',g:'Usar en la tienda'},
@@ -5941,7 +5941,7 @@ fr:{p:'🎁 Envoie ton lien à 2 potes rappeurs. Quand les deux sont entrés, tu
 it:{p:'🎁 Manda il tuo link a 2 amici rapper. Quando entrano entrambi, ricevi un coupon del 20% per il negozio.',n:n=>n+'/2 amici sono entrati',u:'🎉 Sono entrati i tuoi 2 amici! Il tuo coupon 20%:',c:'Copia',k:'Codice copiato!',g:'Usa nel negozio'},
 de:{p:'🎁 Schick deinen Link an 2 Rapper-Freunde. Wenn beide beitreten, bekommst du einen 20%-Gutschein für den Shop.',n:n=>n+'/2 Freunde beigetreten',u:'🎉 Deine 2 Freunde sind beigetreten! Dein 20%-Gutschein:',c:'Kopieren',k:'Code kopiert!',g:'Im Shop einlösen'}};
 const lang=()=>{let l='es';try{l=localStorage.getItem('atmos_sala_lang')||(navigator.language||'es').slice(0,2)}catch(e){}return X[l]?l:'en'};
-let N=ls('atmos_refs_ok')==='1'?2:0;
+let N=ls('atmos_refs_ok2')==='1'?2:0;
 const boxes=[];const mk=host=>{const d=document.createElement('div');d.className='refB';host.appendChild(d);boxes.push(d);return d};
 mk(shr);
 const fill=box=>{const t=X[lang()];
@@ -5956,9 +5956,9 @@ if(pop){new MutationObserver(()=>{if(!pop.querySelector('.refB')){fill(mk(pop))}
 /* consulta cuantos amigos entraron con MI link */
 let busy=false;
 const poll=async()=>{if(!prod||N>=2||busy||document.hidden)return;busy=true;
- try{const r=await fetch(API+'/get/'+NS+'/ref-'+rid(),{credentials:'omit',referrerPolicy:'no-referrer'});
+ try{const r=await fetch(API+'/get/'+NS+'/r2-'+rid(),{credentials:'omit',referrerPolicy:'no-referrer'});
   const v=r.ok?Math.floor(Number((await r.json()).value))||0:0;const n=Math.min(2,v);
-  if(n!==N){N=n;if(N>=2){ls('atmos_refs_ok','1');paint();setTimeout(()=>{const t=document.getElementById('shrTop');if(t&&(!pop||pop.hidden))t.click()},400)}else paint()}}
+  if(n!==N){N=n;if(N>=2){ls('atmos_refs_ok2','1');paint();setTimeout(()=>{const t=document.getElementById('shrTop');if(t&&(!pop||pop.hidden))t.click()},400)}else paint()}}
  catch(e){}busy=false};
 paint();setTimeout(poll,2500);setInterval(poll,45000);
 document.addEventListener('visibilitychange',poll);
