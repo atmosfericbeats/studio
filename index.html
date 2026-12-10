@@ -4388,7 +4388,7 @@ function paint(){mode.querySelector('small').textContent=t('m');
   $('tlIntroL').textContent=t('intro')+' ('+t('bars')+')';$('tlPaceL').textContent=t('pace');$('tliv').textContent=st.intro;
   box.querySelectorAll('[data-p]').forEach(b=>{b.textContent=t('p'+b.dataset.p);b.classList.toggle('on',+b.dataset.p===st.pace);});
   $('tlhint').textContent=t('hint');$('tlsetL').textContent=t('set');recPaint();
-  const on=st.m==='read';box.hidden=!on;document.body.classList.toggle('tele-on',on);
+  const on=st.m==='read';box.hidden=!on;document.body.classList.toggle('tele-fl',on);
   cancelAnimationFrame(raf);if(on){build();loop();}}
 mode.querySelectorAll('button').forEach(b=>b.onclick=()=>{st.m=b.dataset.m;sv();paint();});
 box.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{st.pace=+b.dataset.p;sv();paint();});
@@ -4398,7 +4398,7 @@ $('tltrack').onclick=e=>{if(!started||!dur)return;const r=e.currentTarget.getBou
 document.addEventListener('visibilitychange',()=>{if(document.hidden)cancelAnimationFrame(raf);else if(st.m==='read'){cancelAnimationFrame(raf);loop();}});
 function recPaint(){const on=$('vox').classList.contains('on');const b=$('tlrec');b.classList.toggle('on',on);b.querySelector('span').textContent=T(on?'voxStop':'voxRec');$('tlrc').textContent=on?$('vclock').textContent:'';}
 let wasRec=false;
-function toTop(){if(st.m!=='read')return;const s=$('steps');const off=(s?s.getBoundingClientRect().height:0)+8;const y=box.getBoundingClientRect().top+scrollY-off;scrollTo({top:Math.max(0,y),behavior:'smooth'});}
+function toTop(){return;if(st.m!=='read')return;const s=$('steps');const off=(s?s.getBoundingClientRect().height:0)+8;const y=box.getBoundingClientRect().top+scrollY-off;scrollTo({top:Math.max(0,y),behavior:'smooth'});}
 $('tlrec').onclick=()=>{if(!$('vox').classList.contains('on'))toTop();$('vrec').click();};
 new MutationObserver(()=>{const on=$('vox').classList.contains('on');if(on&&!wasRec)toTop();wasRec=on;recPaint();}).observe($('vox'),{attributes:true,attributeFilter:['class']});
 new MutationObserver(recPaint).observe($('vclock'),{childList:true,characterData:true,subtree:true});
@@ -6328,6 +6328,62 @@ const row=()=>{const m=$('edMini'),a=$('edAddL'),h=$('edEmpty');if(!m||!a||!h||a
 row();_recDock();
 let k=0;const iv=setInterval(()=>{row();_recDock();if(++k>20)clearInterval(iv)},400);
 addEventListener('resize',()=>_recDock());
+})();
+</script>
+<style id="tels">
+#tele{margin:0!important}
+#tele[hidden]{display:none!important}
+body.tele-fl.pg[data-pg] #tele:not([hidden]),body.tele-fl #tele:not([hidden]){display:block!important}
+body.tele-fl #tele{position:fixed;z-index:1000;box-sizing:border-box;overflow:hidden auto;max-height:calc(100vh - 12px);box-shadow:0 22px 60px rgba(0,0,0,.75),0 0 0 1px #333;border-radius:18px;touch-action:pan-y;padding:12px!important;min-width:250px}
+body.tele-fl #tele #tlbox{height:var(--tlh,210px)!important;min-height:90px}
+body.tele-fl #tele .tlhead{cursor:grab;touch-action:none;-webkit-user-select:none;user-select:none;align-items:center;margin-bottom:8px!important}
+body.tele-fl #tele .tlhead.drag{cursor:grabbing}
+body.tele-fl #tele .tlhead b{flex:1;min-width:0}
+.tlgrip{flex:none;width:14px;height:18px;background:radial-gradient(circle,#777 1.4px,transparent 1.6px) 0 0/7px 6px;opacity:.9}
+.tlwb{flex:none;display:flex;gap:6px}
+.tlwb button{all:unset;box-sizing:border-box;cursor:pointer;width:28px;height:28px;border-radius:9px;border:1px solid #333;background:#161616;color:#ddd;display:grid;place-items:center;font:700 14px/1 Inter,sans-serif}
+.tlwb button:hover{background:#fff;color:#000}
+body.tele-fl #tele.tlmin>*:not(.tlhead){display:none!important}
+body.tele-fl #tele.tlmin{overflow:hidden}
+.tlrz{position:absolute;right:0;bottom:0;width:26px;height:26px;cursor:nwse-resize;touch-action:none;z-index:2;background:linear-gradient(135deg,transparent 52%,#888 52%,#888 58%,transparent 58%,transparent 70%,#888 70%,#888 76%,transparent 76%)}
+body.tele-fl #tele.tlmin .tlrz{display:none}
+</style>
+<script id="telj">
+(()=>{const $=i=>document.getElementById(i);const KEY='atmos_telwin';const t=$('tele');if(!t)return;
+document.body.appendChild(t);
+let S={};try{S=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){}
+const head=t.querySelector('.tlhead');if(!head)return;
+const L={es:['Mover la ventana','Minimizar','Cerrar lectura'],en:['Move window','Minimize','Close reading'],pt:['Mover janela','Minimizar','Fechar leitura'],fr:['Déplacer la fenêtre','Réduire','Fermer la lecture'],it:['Sposta finestra','Riduci','Chiudi lettura'],de:['Fenster verschieben','Minimieren','Lesen schließen']};
+const lg=()=>(document.documentElement.lang||'es').slice(0,2);
+const grip=document.createElement('i');grip.className='tlgrip';head.prepend(grip);
+const wb=document.createElement('span');wb.className='tlwb';wb.innerHTML='<button type="button" id="tlMin">\u2013</button><button type="button" id="tlX">\u2715</button>';head.append(wb);
+const rz=document.createElement('i');rz.className='tlrz';t.append(rz);
+const labels=()=>{const l=L[lg()]||L.es;head.title=l[0];$('tlMin').setAttribute('aria-label',l[1]);$('tlMin').title=l[1];$('tlX').setAttribute('aria-label',l[2]);$('tlX').title=l[2]};labels();
+new MutationObserver(labels).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const mobile=()=>innerWidth<700;
+const apply=()=>{const vw=innerWidth,vh=innerHeight;
+ let w=S.w||(mobile()?vw-16:440);w=Math.max(250,Math.min(w,vw-8));
+ let h=S.h||(mobile()?170:210);h=Math.max(90,Math.min(h,vh-170));
+ t.style.width=w+'px';t.style.setProperty('--tlh',h+'px');
+ const th=t.offsetHeight||300;
+ let x=S.x!=null?S.x:(mobile()?(vw-w)/2:vw-w-24),y=S.y!=null?S.y:(mobile()?64:100);
+ x=Math.max(4,Math.min(x,vw-w-4));y=Math.max(4,Math.min(y,vh-Math.min(th,60)-4));
+ t.style.left=x+'px';t.style.top=y+'px';t.classList.toggle('tlmin',!!S.min)};
+const redo=()=>{const b=$('tmode')&&$('tmode').querySelector('button.on');if(b&&!t.hidden)b.click()};
+let drag=null;
+head.addEventListener('pointerdown',e=>{if(e.target.closest('.tlwb'))return;drag={ox:e.clientX,oy:e.clientY,x:parseFloat(t.style.left)||0,y:parseFloat(t.style.top)||0};head.classList.add('drag');try{head.setPointerCapture(e.pointerId)}catch(x){}e.preventDefault()});
+head.addEventListener('pointermove',e=>{if(!drag)return;S.x=drag.x+e.clientX-drag.ox;S.y=drag.y+e.clientY-drag.oy;apply()});
+const endD=()=>{if(!drag)return;drag=null;head.classList.remove('drag');save()};head.addEventListener('pointerup',endD);head.addEventListener('pointercancel',endD);
+let rs=null;
+rz.addEventListener('pointerdown',e=>{rs={ox:e.clientX,oy:e.clientY,w:t.offsetWidth,h:parseFloat(getComputedStyle(t).getPropertyValue('--tlh'))||210};try{rz.setPointerCapture(e.pointerId)}catch(x){}e.preventDefault();e.stopPropagation()});
+rz.addEventListener('pointermove',e=>{if(!rs)return;S.w=rs.w+e.clientX-rs.ox;S.h=rs.h+e.clientY-rs.oy;apply()});
+const endR=()=>{if(!rs)return;rs=null;save();redo()};rz.addEventListener('pointerup',endR);rz.addEventListener('pointercancel',endR);
+$('tlMin').onclick=e=>{e.stopPropagation();S.min=!S.min;save();apply();if(!S.min)redo()};
+$('tlX').onclick=e=>{e.stopPropagation();const b=$('tmode')&&$('tmode').querySelector('button[data-m="edit"]');if(b)b.click()};
+new MutationObserver(()=>{if(!t.hidden){apply();setTimeout(redo,60)}}).observe(t,{attributes:true,attributeFilter:['hidden']});
+addEventListener('resize',()=>{if(!t.hidden)apply()});addEventListener('orientationchange',()=>setTimeout(()=>{if(!t.hidden)apply()},250));
+apply();
 })();
 </script>
 <script id="fsjs">/* ===== Limpieza de beat captado por el mic (grabar sin auriculares) =====
