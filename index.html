@@ -4045,7 +4045,7 @@ if(gh){let done=false;try{done=!!localStorage.getItem('atmos_seen');}catch(e){}
 const CT={es:['raperos usan la app','Ocultar contador'],en:['rappers use the app','Hide counter'],pt:['rappers usam o app','Ocultar contador'],fr:['rappeurs utilisent l’app','Masquer'],it:['rapper usano l’app','Nascondi'],de:['Rapper nutzen die App','Ausblenden']};
 let off=false;try{localStorage.removeItem('atmos_cnt_off');}catch(e){}
 const pill=document.createElement('div');pill.id='ucnt';pill.hidden=true;pill.innerHTML='<i></i><b></b><span></span><button type="button">×</button>';let N=0,alt=0;
-const BUYS=1067,CB={es:'raperos ya compraron 🔥',en:'rappers already bought 🔥',pt:'rappers já compraram 🔥',fr:'rappeurs ont déjà acheté 🔥',it:'rapper hanno già comprato 🔥',de:'Rapper haben schon gekauft 🔥'};
+const BUYS=1067,CB={es:'Compraron Beats 🔥',en:'Bought Beats 🔥',pt:'Compraram Beats 🔥',fr:'Ont acheté des Beats 🔥',it:'Hanno comprato Beats 🔥',de:'Haben Beats gekauft 🔥'};
 const paint=()=>{const t=CT[L]||CT.en;pill.querySelector('b').textContent=alt?'+'+BUYS.toLocaleString(L):N.toLocaleString(L);pill.querySelector('span').textContent=alt?(CB[L]||CB.en):t[0];pill.classList.toggle('alt',!!alt);const x=pill.querySelector('button');x.title=t[1];x.setAttribute('aria-label',t[1]);};
 window._cntLang=paint;
 setInterval(()=>{if(pill.hidden||!pill.isConnected||document.hidden)return;pill.classList.add('sw');setTimeout(()=>{alt=alt?0:1;paint();pill.classList.remove('sw');},260);},5200);
