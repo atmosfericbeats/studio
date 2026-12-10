@@ -2101,6 +2101,10 @@ body.pg[data-pg="beats"] main.wrap>#appdl.inbeats{display:grid!important;width:1
 
 </style>
 <style id="seocss">#seoa{max-width:780px;margin:28px auto 96px;padding:0 20px;color:#85827c;font:400 13px/1.6 Inter,system-ui,sans-serif}#seoa h2{font:400 20px/1.2 Anton,Impact,sans-serif;letter-spacing:.5px;color:#c5c0b7;margin:0 0 10px;text-transform:uppercase}#seoa h3{font:600 13px/1.4 Inter,sans-serif;color:#aca8a0;margin:14px 0 4px}#seoa p{margin:0 0 8px}#seoa a{color:#b4b0a8;text-decoration:underline}body.pg #seoa{display:none!important}body.pg[data-pg="info"][data-mt="faq"] #seoa{display:block!important;margin:18px auto 30px}</style><script type="application/ld+json" id="ld-site">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://atmstudiobeats.online/#website","url":"https://atmstudiobeats.online/","name":"ATM STUDIO","alternateName":["ATM STUDIO Beats","ATMOSFERIC x TECNICS"],"inLanguage":"es","publisher":{"@id":"https://atmstudiobeats.online/#org"}},{"@type":"Organization","@id":"https://atmstudiobeats.online/#org","name":"ATMOSFERIC x TECNICS","url":"https://atmstudiobeats.online/","logo":"https://atmstudiobeats.online/favicon-192.png","sameAs":["https://atmosfericbeats.beatstars.com","https://instagram.com/atmosfericbeats","https://instagram.com/tecnicsbeats","https://www.youtube.com/@atmosfericbeats","https://www.youtube.com/@TecnicsBoomBap"]}]}</script><meta name="twitter:title" content="ATM STUDIO · Beats boom bap y trap gratis para raperos"><meta name="twitter:description" content="Elegí el beat, escribí tu letra y grabá tu toma. Gratis para raperos."><meta name="google-site-verification" content="Mw-mIyDFmLoCfiILXLT1VQbIDLxJpGngTsHdnwcJEJE"><meta name="google-site-verification" content="xogSHi7BpO8IQETWsIlSJPaVJn7yN7deHIJF1JcSlE8">
+<link rel="preload" href="fonts/Inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/Anton-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="logo-atm.png?v=49" as="image">
+<style id="perf">.trow{content-visibility:auto;contain-intrinsic-size:auto 58px}.tlist{contain:layout paint}img{image-rendering:auto}@media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}</style>
 <style id="fscss">/*FSCSS-START*/
 #fsBan{position:relative;overflow:hidden;display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:14px;margin:4px 0 14px;padding:16px 16px;border-radius:18px;border:1px solid rgba(209,51,72,.45);background:radial-gradient(120% 140% at 0% 0%,rgba(209,47,69,.28),transparent 55%),linear-gradient(135deg,#140709,#070706 60%);cursor:pointer;color:#f3ede2;text-align:left;width:100%;font-family:Inter,sans-serif;box-shadow:0 10px 30px -14px rgba(209,39,62,.6)}
 #fsBan::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,transparent 0 14px,rgba(243,237,226,.025) 14px 15px);pointer-events:none}
@@ -3328,8 +3332,8 @@ function renderTL(){const el=$('tlist');if(!el)return;const fv=favs();const q=LS
   let a=ALLB_().filter(x=>(LST.st==='all'||(LST.st==='fav'?fv.includes(x.slug):x.k===LST.st))&&(!q||x.name.toLowerCase().includes(q)||LBL[x.k].toLowerCase().includes(q)||String(x.bpm)===q||(MOODS[x.slug]||[]).some(m=>moodL(m).toLowerCase().includes(q))));
   if(LST.sort==='def'&&window._RANKI){const RI=window._RANKI;a.sort((x,y)=>(RI[x.slug]??1e9)-(RI[y.slug]??1e9));}else if(LST.sort==='az')a.sort((x,y)=>x.name.localeCompare(y.name));else if(LST.sort==='bu')a.sort((x,y)=>x.bpm-y.bpm);else if(LST.sort==='bd')a.sort((x,y)=>y.bpm-x.bpm);
   $('lnone').hidden=a.length>0;fillRows(el,a);}
-function fillRows(el,a){el.innerHTML='';const fv=favs();
-  a.forEach(x=>{const m=META[x.slug]||[0,'5'.repeat(NB)];
+function fillRows(el,a){el.innerHTML='';const fv=favs();const _tk=el._tk=(el._tk||0)+1; /*perf-v1*/
+  const _row=x=>{const m=META[x.slug]||[0,'5'.repeat(NB)];
     const r=document.createElement('div');r.className='beat trow';r.setAttribute('role','listitem');r.dataset.k=x.k;r.dataset.idx=x.i;r.style.setProperty('--c',isFms(x.slug)?'#d1243b':COLR[x.k]);if(isFms(x.slug))r.classList.add('fms');r.tabIndex=0;
     const cv=document.createElement('span');cv.className='tcv';cv.innerHTML='<i class="tv"></i><svg class="tpl" viewBox="0 0 24 24"><path d="M8 5l11 7-11 7z"/></svg><svg class="tpa" viewBox="0 0 24 24"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg><span class="teq"><i></i><i></i><i></i></span>';
     const tx=document.createElement('span');tx.className='ttx';const nm=document.createElement('b');nm.className='t';nm.textContent=x.name;{const hb=hotTag(x.slug);if(hb)nm.prepend(hb);const fb=fmsTag(x.slug);if(fb)nm.prepend(fb);}const sb=document.createElement('small');
@@ -3342,7 +3346,9 @@ function fillRows(el,a){el.innerHTML='';const fv=favs();
     const w=document.createElement('span');w.className='bw';for(let q2=0;q2<NB;q2++){const u=document.createElement('i');u.style.height=(18+(+m[1][q2]||1)*9)+'%';w.appendChild(u);}
     r.append(cv,tx,bp,du,fvb,w);
     const go=()=>{if(started&&cs===x.k&&ci===x.i&&(playing||bState==='paused'))toggle();else playBeat(x.k,x.i);};
-    r.onclick=go;r.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go();}};el.appendChild(r);});
+    r.onclick=go;r.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go();}};el.appendChild(r);};
+  const _N=28,_rest=a.slice(_N);a.slice(0,_N).forEach(_row);
+  const _idle=window.requestIdleCallback||(f=>setTimeout(f,30));const _more=()=>{if(el._tk!==_tk)return;_rest.splice(0,24).forEach(_row);if(typeof mark==='function')mark();if(_rest.length)_idle(_more,{timeout:400});};if(_rest.length)_idle(_more,{timeout:400});
   if(typeof mark==='function')mark();}
 window._listLang=()=>{const q=$('lq');if(q)q.placeholder=T('lsSearch');const s=$('lsort');if(s){const v=LST.sort;s.innerHTML='';[['def','lsSortDef'],['az','lsSortAz'],['bu','lsSortBu'],['bd','lsSortBd']].forEach(([k,l])=>{const o=document.createElement('option');o.value=k;o.textContent=T(l);s.appendChild(o);});s.value=v;}renderLChips();renderTL();};
 (()=>{const q=$('lq'),s=$('lsort');if(q)q.addEventListener('input',()=>{LST.q=q.value;renderTL();});if(s)s.onchange=()=>{LST.sort=s.value;renderTL();};})();
@@ -3692,7 +3698,7 @@ applyLang();
     if(!deck.length){const e=document.createElement('div');e.className='dempty';e.textContent=T('dEmpty');dk.append(e);syncIco();return;}
     const nx=deck[(pos+1)%deck.length];if(deck.length>1)dk.append(card(nx,true));
     const c=card(deck[pos],false);c.id='dtop';dk.append(c);attach(c);syncIco();tickW();
-    clearTimeout(window._pfT);window._pfT=setTimeout(()=>{[0,1].forEach(o=>{const y=deck[(pos+o)%deck.length];if(y)_prefetch(y.slug);});},o0?400:1500);o0=true;}
+    clearTimeout(window._pfT);window._pfT=setTimeout(()=>{((navigator.connection&&(navigator.connection.saveData||/2g/.test(navigator.connection.effectiveType||'')))?[0]:[0,1]).forEach(o=>{const y=deck[(pos+o)%deck.length];if(y)_prefetch(y.slug);});},o0?400:1500);o0=true;}
   let o0=false;
   function syncIco(){const x=deck[pos];const on=x&&isCur(x)&&playing;$('dIco').innerHTML=on?PAUSE:PLAY;const t=$('dtop');if(t)t.classList.toggle('spin',on);}
   function tickW(){const t=$('dtop'),x=deck[pos];if(!t||!x)return;const bars=t.querySelectorAll('.dwave i');const p=isCur(x)&&dur?pos_()/dur:0;const n=Math.round(p*bars.length);bars.forEach((b,i)=>b.classList.toggle('dn',i<n));}
