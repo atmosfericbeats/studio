@@ -3384,7 +3384,7 @@ function ensureCtx(){
 /* beats más escuchados (analítica de la app, actualizado 04/12/2026) */
 let HOTB={};const HOT_LBL=[null,['HOT','🔥'],['TOP 2','⚡'],['TOP 3','⭐']];
 function setHot(list){HOTB={};(list||[]).slice(0,3).forEach((sl,i)=>{if(sl)HOTB[sl]=i+1;});}
-setHot(['new-era','reals','rare']);try{const c=JSON.parse(localStorage.getItem('atmos_hot')||'null');if(c&&Array.isArray(c.top))setHot(c.top);}catch(e){}
+setHot(['past','sinister','lurk']);try{const c=JSON.parse(localStorage.getItem('atmos_hot')||'null');if(c&&Array.isArray(c.top))setHot(c.top);}catch(e){}
 function isFms(s){return s==='joseo'||s==='sangre'||s==='juego';}
 function fmsTag(slug){if(!isFms(slug))return null;const e=document.createElement('span');e.className='fmsb';e.innerHTML='<i aria-hidden="true">🎤</i><b>FMS OFICIAL</b>';const L0=(document.documentElement.lang||'es').slice(0,2);e.title=({es:'Beat oficial de FMS',pt:'Beat oficial da FMS',fr:'Beat officiel FMS',it:'Beat ufficiale FMS',de:'Offizieller FMS-Beat'})[L0]||'Official FMS beat';return e;}
 function hotTag(slug){const r=HOTB[slug];if(!r)return null;const l=HOT_LBL[r];const e=document.createElement('span');e.className='hotb r'+r;
