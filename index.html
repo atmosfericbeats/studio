@@ -3745,7 +3745,7 @@ applyLang();
     if(vox.parentElement!==box)box.append(vox,lib);box.hidden=false;
     if(!L.parentElement)m.insertBefore(L,m.firstChild);
     L.append($('s-ctx'),$('s-theme'));
-    if(md==='pc')L.append(box);else m.insertBefore(box,$('s-beats'));};
+    if(md==='pc')L.append(box);else m.insertBefore(box,$('s-beats'));window._recDock&&_recDock();};
   addEventListener('resize',f);f();})();
 /* ===== video para historias ===== */
 (()=>{
@@ -4259,7 +4259,7 @@ function arrange(){const p=P();if(isPC()&&V!=='a'){V='a';try{localStorage.setIte
   else if(V==='b'){main.prepend(daw);main.append(side);side.append(p.rec,p.beats,p.ideas);dwLast='';dawRender();}
   else{buildRail();main.prepend(rail);main.append(drw);drw.append(p.beats,p.ideas,p.rec);openDr(drTab);}
   ['ctx','theme'].forEach(k=>{const e=$('s-'+k);if(e&&p.ideas&&e.parentElement!==p.ideas)p.ideas.append(e);});
-  setTimeout(()=>{if(window._digLang)_digLang();},50);}
+  window._recDock&&_recDock();setTimeout(()=>{if(window._digLang)_digLang();},50);}
 function syncUI(){setTimeout(()=>window._posSw&&_posSw(),0);sw.querySelector('.vbtn .vic').innerHTML=ICO[V];sw.querySelector('.vlb').textContent=T('v_'+V);menu.querySelector('.vh').textContent=T('vHead');{const r=$('rsLay');if(r)r.querySelector('span').textContent=T('rsL');}
   menu.querySelectorAll('.vopt').forEach(b=>{const k=b.dataset.v;b.classList.toggle('on',k===V);b.querySelector('b').textContent=T('v_'+k);b.querySelector('small').textContent=T('vd_'+k);});
   tip.querySelector('b').textContent=T('vTipT');tip.querySelector('span').textContent=T('vTipB');tip.querySelector('button').textContent=T('vTipOk');
@@ -6279,6 +6279,55 @@ const go=()=>{const ua=navigator.userAgent;const ios=/iphone|ipad|ipod/i.test(ua
  if(document.body.classList.contains('pg')&&window._pgGo){_pgGo('beats');setTimeout(run,250)}else run()};
 let k=0;const iv=setInterval(()=>{if(mount()||++k>40)clearInterval(iv)},250);mount();
 new MutationObserver(paint).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+})();
+</script>
+<style id="recs">
+@media(min-width:1100px){
+.wrap.tail>#s-rec{margin:16px 0 0!important;padding:18px 22px 22px!important;grid-column:1/-1!important;width:100%!important;max-width:none!important;box-sizing:border-box;align-self:stretch}
+.wrap.tail>#s-rec .vox{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:18px;row-gap:10px;align-items:start;margin:0!important;padding:0!important;border:0!important;background:none!important}
+.wrap.tail>#s-rec .vox>*{margin:0!important;min-width:0}
+.wrap.tail>#s-rec .vox>.vh{grid-column:1/-1;grid-row:1;padding-bottom:4px}
+.wrap.tail>#s-rec .vox>.vhint{display:none!important}
+.wrap.tail>#s-rec .vox>.vbl{grid-column:1;grid-row:2;align-self:end}
+.wrap.tail>#s-rec .vox>.vsel{grid-column:1;grid-row:3}
+.wrap.tail>#s-rec .vox>.bvol{grid-column:1;grid-row:4}
+.wrap.tail>#s-rec .vox>.inm{grid-column:2;grid-row:2/4}
+.wrap.tail>#s-rec .vox>.rtips{grid-column:2;grid-row:4}
+.wrap.tail>#s-rec .vox>.vat{grid-column:3;grid-row:2/5}
+.wrap.tail>#s-rec .vox>.cint{grid-column:1;grid-row:5}
+.wrap.tail>#s-rec .vox>.mxopen{grid-column:2;grid-row:5}
+.wrap.tail>#s-rec .vox>.mont{grid-column:3;grid-row:5}
+.wrap.tail>#s-rec .vox>.vrow{grid-column:1/-1;grid-row:6;display:flex!important;flex-direction:row;gap:12px}
+.wrap.tail>#s-rec .vox>.vrow>*{flex:1;min-height:56px}
+.wrap.tail>#s-rec .vox>.vrow>.vrec{flex:2}
+.wrap.tail>#s-rec #vlib{margin-top:18px!important;padding-top:16px;border-top:1px solid #222}
+.wrap.tail>#s-rec #vtakes{flex-wrap:wrap;gap:10px}
+.wrap.tail>#s-rec #vtakes>*{flex:1 1 380px}
+}
+@media(min-width:1300px){
+.wrap.tail>#s-rec .vox{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr) minmax(0,1.3fr) minmax(0,1.05fr) minmax(0,.95fr)}
+.wrap.tail>#s-rec .vox>.cint{grid-column:4;grid-row:2}
+.wrap.tail>#s-rec .vox>.mxopen{grid-column:4;grid-row:3}
+.wrap.tail>#s-rec .vox>.mont{grid-column:4;grid-row:4}
+.wrap.tail>#s-rec .vox>.vrow{grid-column:5;grid-row:2/5;flex-direction:column;align-self:stretch}
+.wrap.tail>#s-rec .vox>.vrow>.vrec{flex:3;min-height:110px}
+.wrap.tail>#s-rec .vox>.vrow>.vup{flex:1;min-height:52px}
+}
+.edrow{display:flex;align-items:center;gap:14px;margin-top:10px}
+.edrow>.edempty{flex:1;margin:0!important}
+.edrow>#edAddL{width:auto;flex:none;margin:0 0 0 auto;padding:7px 12px 7px 8px;border-radius:999px;border-style:solid;font-size:11px;gap:7px;white-space:nowrap}
+.edrow>#edAddL span{width:20px;height:20px;font-size:15px}
+</style>
+<script id="recj">
+(()=>{const $=i=>document.getElementById(i);
+window._recDock=()=>{if(innerWidth<1100)return;const r=$('s-rec'),e=$('s-edit');if(!r||!e||!e.parentElement)return;
+ if(r.parentElement!==e.parentElement||r.previousElementSibling!==e){e.after(r)}r.hidden=false;
+ const v=$('vox'),l=$('vlib');if(v&&v.parentElement!==r)r.append(v);if(l&&l.parentElement!==r)r.append(l)};
+const row=()=>{const m=$('edMini'),a=$('edAddL'),h=$('edEmpty');if(!m||!a||!h||a.parentElement.classList.contains('edrow'))return !!(a&&a.parentElement.classList.contains('edrow'));
+ const w=document.createElement('div');w.className='edrow';m.after(w);w.append(h,a);return true};
+row();_recDock();
+let k=0;const iv=setInterval(()=>{row();_recDock();if(++k>20)clearInterval(iv)},400);
+addEventListener('resize',()=>_recDock());
 })();
 </script>
 <script id="fsjs">/* ===== Limpieza de beat captado por el mic (grabar sin auriculares) =====
