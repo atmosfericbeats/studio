@@ -2630,7 +2630,7 @@ body.pg[data-pg="edit"] #pgnav{display:none!important}
   <div class="lang lsel" id="lsel"><button type="button" class="lbtn" id="lbtn" aria-haspopup="listbox" aria-expanded="false" aria-label="Idioma / Language"><i class="flg" id="lflg"></i><span id="lcode"></span><svg class="car" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button><div class="lmenu" id="lmenu" role="listbox" hidden><button type="button" role="option" data-l="es"><i class="flg"><svg viewBox="0 0 30 20"><rect width="30" height="20" fill="#c60b1e"/><rect y="5" width="30" height="10" fill="#ffc400"/></svg></i><span>Español</span><b class="ck">✓</b></button><button type="button" role="option" data-l="en"><i class="flg"><svg viewBox="0 0 30 20"><rect width="30" height="20" fill="#fff"/><rect y="0.000" width="30" height="1.538" fill="#b22234"/><rect y="3.077" width="30" height="1.538" fill="#b22234"/><rect y="6.154" width="30" height="1.538" fill="#b22234"/><rect y="9.231" width="30" height="1.538" fill="#b22234"/><rect y="12.308" width="30" height="1.538" fill="#b22234"/><rect y="15.385" width="30" height="1.538" fill="#b22234"/><rect y="18.462" width="30" height="1.538" fill="#b22234"/><rect width="12.5" height="10.77" fill="#3c3b6e"/></svg></i><span>English</span><b class="ck">✓</b></button><button type="button" role="option" data-l="pt"><i class="flg"><svg viewBox="0 0 30 20"><rect width="30" height="20" fill="#009c3b"/><path d="M15 2.5L27.5 10 15 17.5 2.5 10z" fill="#ffdf00"/><circle cx="15" cy="10" r="4.3" fill="#002776"/></svg></i><span>Português</span><b class="ck">✓</b></button><button type="button" role="option" data-l="fr"><i class="flg"><svg viewBox="0 0 30 20"><rect width="10" height="20" fill="#0055a4"/><rect x="10" width="10" height="20" fill="#fff"/><rect x="20" width="10" height="20" fill="#ef4135"/></svg></i><span>Français</span><b class="ck">✓</b></button><button type="button" role="option" data-l="it"><i class="flg"><svg viewBox="0 0 30 20"><rect width="10" height="20" fill="#009246"/><rect x="10" width="10" height="20" fill="#fff"/><rect x="20" width="10" height="20" fill="#ce2b37"/></svg></i><span>Italiano</span><b class="ck">✓</b></button><button type="button" role="option" data-l="de"><i class="flg"><svg viewBox="0 0 30 20"><rect width="30" height="7" fill="#000"/><rect y="6.6" width="30" height="7" fill="#dd0000"/><rect y="13.3" width="30" height="6.7" fill="#ffce00"/></svg></i><span>Deutsch</span><b class="ck">✓</b></button></div></div>
 </div>
 <section class="hero" id="hero" aria-label="ATM STUDIO"><h2 id="heroT"></h2><p id="heroS"></p><div class="hchips"><span id="hc1"></span><span id="hc2"></span><span id="hc3"></span></div></section>
-<nav class="steps" id="steps" aria-label="Pasos"><button type="button" data-go="beats"><i>1</i><span data-i="st1"></span></button><button type="button" data-go="pad"><i>2</i><span data-i="st3"></span></button><button type="button" data-go="vox"><i>3</i><span data-i="st4"></span></button><button type="button" data-go="edit" class="stx"><i><svg viewBox="0 0 24 24"><path d="M4 8h3M4 16h3M10 5v14M14 8v8M18 10v4"/></svg></i><span class="pgl" data-pk="4"></span></button><button type="button" data-go="temas" class="stx"><i><svg viewBox="0 0 24 24"><path d="M4 5h16M4 12h16M4 19h10"/></svg></i><span class="pgl" data-pk="2"></span></button><button type="button" data-go="mk" class="stx"><i><svg viewBox="0 0 24 24"><path d="M5 8h14l-1 12H6zM9 8V6a3 3 0 0 1 6 0v2"/></svg></i><span class="pgl" data-pk="5"></span></button><button type="button" data-go="info" class="stx"><i><svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg></i><span class="pgl" data-pk="3"></span></button></nav>
+<nav class="steps" id="steps" aria-label="Pasos"><button type="button" data-go="beats"><i>1</i><span data-i="st1"></span></button><button type="button" data-go="pad"><i>2</i><span data-i="st3"></span></button><button type="button" data-go="edit" class="stx"><i><svg viewBox="0 0 24 24"><path d="M4 8h3M4 16h3M10 5v14M14 8v8M18 10v4"/></svg></i><span class="pgl" data-pk="4"></span></button><button type="button" data-go="mk" class="stx"><i><svg viewBox="0 0 24 24"><path d="M5 8h14l-1 12H6zM9 8V6a3 3 0 0 1 6 0v2"/></svg></i><span class="pgl" data-pk="5"></span></button><button type="button" data-go="info" class="stx"><i><svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg></i><span class="pgl" data-pk="3"></span></button></nav>
 
 <main class="wrap">
   <section class="card" id="s-ctx" data-sec="ctx">
@@ -3741,7 +3741,7 @@ applyLang();
   const L=document.createElement('div');L.id='colL';
   let last='';
   const f=()=>{const w=innerWidth,md=w>=1500?'wide':w>=1100?'pc':'mob';if(md===last)return;last=md;
-    if(md==='mob'){if(vox.parentElement!==pad)pad.append(vox,lib);box.hidden=true;[$('s-ctx'),$('s-theme')].forEach(e=>m.appendChild(e));if(L.parentElement)L.remove();box.remove();m.insertBefore(box,m.firstChild);applyOrder();return;}
+    if(md==='mob'){if(vox.parentElement!==pad)pad.append(vox,lib);box.hidden=true;[$('s-ctx'),$('s-theme')].forEach(e=>m.appendChild(e));if(L.parentElement)L.remove();box.remove();m.insertBefore(box,m.firstChild);applyOrder();window._mobDock&&_mobDock();return;}
     if(vox.parentElement!==box)box.append(vox,lib);box.hidden=false;
     if(!L.parentElement)m.insertBefore(L,m.firstChild);
     L.append($('s-ctx'),$('s-theme'));
@@ -4283,7 +4283,7 @@ setTimeout(()=>{arrange();syncUI();let seen=false;try{seen=!!localStorage.getIte
 
 /* ===== modo páginas (celular y tablet, vista Estudio) ===== */
 (()=>{
-const ORD=['beats','pad','rec','edit','temas','mk','info'];
+const ORD=['beats','pad','edit','mk','info'];
 const GO={beats:'beats',pad:'pad',vox:'rec',edit:'edit',temas:'temas',mk:'mk',info:'info'};
 const PT={es:['Anterior','Siguiente','Temas','Más','Editor','Market'],en:['Back','Next','Songs','More','Editor','Market'],pt:['Anterior','Próximo','Temas','Mais','Editor','Market'],fr:['Retour','Suivant','Sons','Plus','Éditeur','Market'],it:['Indietro','Avanti','Brani','Altro','Editor','Market'],de:['Zurück','Weiter','Songs','Mehr','Editor','Market']};
 const pt=i=>(PT[L]||PT.en)[i];
@@ -4307,7 +4307,8 @@ function paint(){const i=ORD.indexOf(cur);const pv=ORD[i-1],nx=ORD[i+1];
   if(on())sb.forEach(b=>b.classList.toggle('on',GO[b.dataset.go]===cur));}
 function apply(){const o=on();document.body.classList.toggle('pg',o);document.body.dataset.pg=cur;paint();}
 function top(){const st=$('steps');const y=st?Math.max(0,st.getBoundingClientRect().top+scrollY-8):0;scrollTo({top:y,behavior:'instant'});}
-function go(k,noScroll){k=GO[k]||k;if(!ORD.includes(k))return;const prev=cur;cur=k;try{localStorage.setItem('atmos_pg',k);}catch(e){}apply();
+function go(k,noScroll){k=GO[k]||k;const sub=k==='rec'?'s-rec':k==='temas'?'temas':null;if(sub)k='edit';if(!ORD.includes(k))return;const prev=cur;cur=k;try{localStorage.setItem('atmos_pg',k);}catch(e){}apply();
+  if(sub){if(window._mobDock)_mobDock();if(noScroll)return;setTimeout(()=>{const e=$(sub);if(e)_siv.call(e,{block:'start',behavior:'smooth'});},prev!==k?120:0);return;}
   if(noScroll)return;
   if(k==='rec'){const v=$('vox');if(v)requestAnimationFrame(()=>_siv.call(v,{block:'start'}));}else if(prev!==k)top();}
 /* deslizar a los costados para cambiar de sección (celu/tablet) */
@@ -4324,9 +4325,9 @@ function go(k,noScroll){k=GO[k]||k;if(!ORD.includes(k))return;const prev=cur;cur
    if(dt>650||Math.abs(dx)<90||Math.abs(dx)<Math.abs(dy)*2.5)return;const i=ORD.indexOf(cur),k=ORD[i+(dx<0?1:-1)];if(!k)return;
    document.body.dataset.swd=dx<0?'l':'r';go(k);setTimeout(()=>{delete document.body.dataset.swd;},400);},{passive:true});})();
 function pageOf(el){if(!el||!el.closest)return null;
-  if(el.closest('#vox,#vlib,#vtakes'))return 'rec';
+  if(el.closest('#vox,#vlib,#vtakes,#s-rec'))return 'edit';
   if(el.closest('#s-beats'))return 'beats';
-  if(el.closest('#s-pad'))return cur==='rec'?'rec':'pad';if(el.closest('#s-edit'))return 'edit';if(el.closest('#temas'))return 'temas';
+  if(el.closest('#s-pad'))return 'pad';if(el.closest('#s-edit'))return 'edit';if(el.closest('#temas'))return 'edit';
   if(el.closest('#s-mk'))return 'mk';if(tail&&tail.contains(el))return 'info';return null;}
 const _siv=Element.prototype.scrollIntoView;
 Element.prototype.scrollIntoView=function(...a){try{if(on()){const k=pageOf(this);if(k&&k!==cur)go(k,true);}}catch(e){}return _siv.apply(this,a);};
@@ -6401,6 +6402,29 @@ new MutationObserver(sync).observe(document.body,{attributes:true,attributeFilte
 <script id="firstj">
 (()=>{try{history.scrollRestoration='manual'}catch(e){}
 if(!location.hash){const top=()=>{try{scrollTo(0,0)}catch(e){}};top();addEventListener('load',()=>{top();setTimeout(top,300)});addEventListener('pageshow',top)}})();
+</script>
+<style id="dk2c">
+body.pg[data-pg="edit"] .wrap.tail>#s-rec,body.pg[data-pg="edit"] .wrap.tail>#temas{display:block!important}
+body.pg:not([data-pg="edit"]) .wrap.tail>#s-rec{display:none!important}
+body.pg .wrap.tail>#s-rec{margin:10px 8px 0!important;padding:14px!important;border-radius:14px}
+body.pg .wrap.tail>#s-rec .vox{margin-top:0}
+body.pg[data-pg="edit"] .wrap.tail>#temas{margin:10px 8px 0!important}
+</style>
+<script id="dk2j">
+(()=>{const $=i=>document.getElementById(i);
+window._mobDock=()=>{try{
+ const b=document.body;if(!b.classList.contains('pg'))return;
+ const box=$('s-rec'),ed=$('s-edit'),tm=$('temas'),vox=$('vox'),lib=$('vlib');if(!box||!ed||!vox)return;
+ if(vox.parentElement!==box)box.append(vox,lib);
+ box.hidden=false;
+ const tail=ed.parentElement;
+ if(box.previousElementSibling!==ed)tail.insertBefore(box,ed.nextSibling);
+ if(tm&&tm.previousElementSibling!==box)tail.insertBefore(tm,box.nextSibling);
+}catch(e){}};
+new MutationObserver(()=>_mobDock()).observe(document.body,{attributes:true,attributeFilter:['class']});
+addEventListener('resize',()=>requestAnimationFrame(_mobDock));
+_mobDock();
+})();
 </script>
 <script id="fsjs">/* ===== Limpieza de beat captado por el mic (grabar sin auriculares) =====
    Cancelación de eco offline con la referencia exacta de lo que sonó por el parlante:
