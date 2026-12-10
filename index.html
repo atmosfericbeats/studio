@@ -4285,7 +4285,7 @@ setTimeout(()=>{arrange();syncUI();let seen=false;try{seen=!!localStorage.getIte
 (()=>{
 const ORD=['beats','pad','edit','mk','info'];
 const GO={beats:'beats',pad:'pad',vox:'rec',edit:'edit',temas:'temas',mk:'mk',info:'info'};
-const PT={es:['Anterior','Siguiente','Temas','Más','Editor','Market'],en:['Back','Next','Songs','More','Editor','Market'],pt:['Anterior','Próximo','Temas','Mais','Editor','Market'],fr:['Retour','Suivant','Sons','Plus','Éditeur','Market'],it:['Indietro','Avanti','Brani','Altro','Editor','Market'],de:['Zurück','Weiter','Songs','Mehr','Editor','Market']};
+const PT={es:['Anterior','Siguiente','Temas','Más','Editor','Marketplace'],en:['Back','Next','Songs','More','Editor','Marketplace'],pt:['Anterior','Próximo','Temas','Mais','Editor','Marketplace'],fr:['Retour','Suivant','Sons','Plus','Éditeur','Marketplace'],it:['Indietro','Avanti','Brani','Altro','Editor','Marketplace'],de:['Zurück','Weiter','Songs','Mehr','Editor','Marketplace']};
 const pt=i=>(PT[L]||PT.en)[i];
 const NAME=k=>({beats:T('st1'),pad:T('st3'),rec:T('st4'),edit:pt(4),temas:pt(2),mk:'Marketplace',info:pt(3)})[k];
 let cur='beats';
@@ -6427,6 +6427,13 @@ _mobDock();
 })();
 </script>
 <style id="nfc">#vsw,.vsw,#vmenu,#vtip,.vtip{display:none!important}.wrap.top>.lsel{margin-left:auto}</style>
+<style id="stp5">
+body.pg .steps{grid-template-columns:1fr 1fr 1fr 1.6fr 1fr!important;gap:4px!important;padding:6px 8px!important;max-width:680px;justify-content:center;box-sizing:border-box;width:100%}
+body.pg .steps button{min-width:0;align-items:center!important;justify-content:center!important;text-align:center;padding:5px 1px!important;letter-spacing:.2px!important;font-size:9.5px!important}
+body.pg .steps button span{overflow:visible!important;text-overflow:clip!important;max-width:none!important;width:100%;text-align:center;line-height:1.1}
+body.pg .steps button i{margin:0 auto}
+@media(min-width:600px){body.pg .steps button{font-size:11px!important;letter-spacing:.5px!important}}
+</style>
 <script id="fsjs">/* ===== Limpieza de beat captado por el mic (grabar sin auriculares) =====
    Cancelación de eco offline con la referencia exacta de lo que sonó por el parlante:
    1) retardo por GCC-PHAT, 2) filtro adaptativo NLMS por subbandas con varios taps (cubre parlante + cuarto),
