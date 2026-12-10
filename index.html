@@ -4288,7 +4288,7 @@ const GO={beats:'beats',pad:'pad',vox:'rec',edit:'edit',temas:'temas',mk:'mk',in
 const PT={es:['Anterior','Siguiente','Temas','Más','Editor','Market'],en:['Back','Next','Songs','More','Editor','Market'],pt:['Anterior','Próximo','Temas','Mais','Editor','Market'],fr:['Retour','Suivant','Sons','Plus','Éditeur','Market'],it:['Indietro','Avanti','Brani','Altro','Editor','Market'],de:['Zurück','Weiter','Songs','Mehr','Editor','Market']};
 const pt=i=>(PT[L]||PT.en)[i];
 const NAME=k=>({beats:T('st1'),pad:T('st3'),rec:T('st4'),edit:pt(4),temas:pt(2),mk:'Marketplace',info:pt(3)})[k];
-let cur='beats';try{const v=localStorage.getItem('atmos_pg');if(ORD.includes(v))cur=v;}catch(e){}
+let cur='beats';
 const on=()=>innerWidth<1100&&document.body.classList.contains('mlyA');
 const tail=document.querySelector('.wrap.tail');
 const nav=document.createElement('nav');nav.id='pgnav';nav.setAttribute('aria-label','Páginas');
@@ -6389,6 +6389,10 @@ apply();
 <script id="tel2j">
 (()=>{const sync=()=>{const b=document.getElementById('lyRead');if(b)b.classList.toggle('on',document.body.classList.contains('tele-fl'))};
 new MutationObserver(sync).observe(document.body,{attributes:true,attributeFilter:['class']});sync()})();
+</script>
+<script id="firstj">
+(()=>{try{history.scrollRestoration='manual'}catch(e){}
+if(!location.hash){const top=()=>{try{scrollTo(0,0)}catch(e){}};top();addEventListener('load',()=>{top();setTimeout(top,300)});addEventListener('pageshow',top)}})();
 </script>
 <script id="fsjs">/* ===== Limpieza de beat captado por el mic (grabar sin auriculares) =====
    Cancelación de eco offline con la referencia exacta de lo que sonó por el parlante:
