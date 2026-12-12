@@ -602,5 +602,25 @@ html body .tag b[data-g=bb],html body .tag b[data-g=bb] *{background:#d9694f26!i
 html body .tag b[data-g=tr]{background:#a995ee26!important;border:1px solid #a995ee99!important;color:#b7b2a9!important}
 </style>
 <script id="palJ">(function(){function g(){document.querySelectorAll(".tag b").forEach(function(b){var t=(b.textContent||"").toUpperCase();var v=/TRAP|DETROIT|DRILL/.test(t)?"tr":/BOOM|OLD|BAP|90|DRUM/.test(t)?"bb":"";if(b.dataset.g!==v){v?b.dataset.g=v:delete b.dataset.g}})}setInterval(g,700);g()})();</script>
+<style id="r293">
+/* v293 · diseño por dispositivo (fase 1). Solo CSS; no toca lógica, precios ni audio */
+@media (min-width:1800px){
+html body .wrap,html body .wrap.top,html body .wrap.tail{max-width:1780px!important;margin-left:auto!important;margin-right:auto!important}
+}
+@media (max-width:430px) and (max-height:800px){
+html body #deck.deck{height:440px!important;min-height:440px!important}
+}
+@media (min-width:1100px) and (max-width:1180px),(min-width:1100px) and (max-width:1320px) and (pointer:coarse){
+html body main.wrap:not(#_){grid-template-columns:84px minmax(0,1fr) 440px!important}
+html body .pcnav>button{font-size:0!important;gap:0!important;justify-content:center!important;padding-left:0!important;padding-right:0!important}
+html body .pcnav>button svg{width:22px!important;height:22px!important}
+html body .pcnav .pnsoc{display:none!important}
+html body .pcnav .pnlogo img{width:56px!important;height:auto!important}
+}
+@media (min-width:701px) and (max-width:1099px){
+html body .wrap{max-width:760px!important;margin-left:auto!important;margin-right:auto!important}
+html body #deck.deck{height:500px!important;min-height:500px!important}
+}
+</style>
 </body>
 </html>
