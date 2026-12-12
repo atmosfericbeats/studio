@@ -622,5 +622,23 @@ html body .wrap{max-width:760px!important;margin-left:auto!important;margin-righ
 html body #deck.deck{height:500px!important;min-height:500px!important}
 }
 </style>
+<style id="r294">
+/* v294 · accesibilidad y tacto (fase 2). Solo CSS + etiquetas; no cambia lógica */
+@media (pointer:coarse){
+html body #acctBtn,html body #dlTop,html body #shrTop,html body #lbtn{min-width:49px!important;min-height:49px!important}
+html body #steps .stx{min-height:49px!important}
+html body .dock .nx{min-width:49px!important;min-height:49px!important}
+html body #dShuf,html body #dFull,html body .dbuy,html body #mDig,html body #mList,html body .lyb.mv{min-height:49px!important}
+}
+@media (max-width:700px){
+html body #steps .stx span,html body #steps .pgl,html body #steps .artl{font-size:10.5px!important}
+html body .mkf em,html body .hwp .mid small,html body .strip small,html body .strip em,html body .pgn small,html body .pgp small,html body .mkt small,html body .mkt span,html body .mkt em,html body .mkt i.mhb,html body .fddb small,html body .cname,html body .dcap,html body .vwb small,html body .vwb b,html body .tier,html body .edb span,html body .edmt{font-size:11px!important}
+}
+@media (max-width:759px){html{zoom:.9!important}}</style>
+<script id="r294j">(function(){function run(){try{document.querySelectorAll('#secs .sblk').forEach(function(b){var t=b.querySelector('textarea.st'),n=b.querySelector('.sn');if(t&&n&&!t.getAttribute('aria-label'))t.setAttribute('aria-label',n.textContent.trim())});var q=document.getElementById('lq');if(q&&!q.getAttribute('aria-label'))q.setAttribute('aria-label',q.getAttribute('placeholder')||'Buscar');document.querySelectorAll('.pcnav>button').forEach(function(b){if(!b.title){var x=(b.textContent||'').trim();if(x)b.title=x}})}catch(e){}}
+var tm;function sch(){clearTimeout(tm);tm=setTimeout(run,250)}
+function start(){run();var s=document.getElementById('secs');if(s)new MutationObserver(sch).observe(s,{childList:true});setTimeout(run,1500)}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start()})();
+</script>
 </body>
 </html>
